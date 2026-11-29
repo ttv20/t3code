@@ -20,9 +20,8 @@ import {
   NATIVE_REVIEW_DIFF_CONTENT_WIDTH,
   reviewCommentDiffText,
 } from "./nativeReviewDiffAdapter";
-import type { ReviewInlineComment } from "./reviewCommentSelection";
-import { REVIEW_MONO_FONT_FAMILY } from "./reviewDiffRendering";
 import { buildReviewParsedDiff } from "./reviewModel";
+import type { ReviewInlineComment } from "./reviewCommentSelection";
 
 export interface ReviewCommentColors {
   readonly background: ColorValue;
@@ -212,7 +211,6 @@ export const ReviewCommentCard = memo(function ReviewCommentCard(props: {
             className="font-mono"
             style={{
               color: props.colors.text,
-              fontFamily: REVIEW_MONO_FONT_FAMILY,
               fontSize: codeSurface.fontSize,
               lineHeight: codeSurface.rowHeight,
             }}

@@ -127,6 +127,8 @@ import IconTicket from "@tabler/icons-react-native/IconTicket";
 import IconTool from "@tabler/icons-react-native/IconTool";
 import IconTrash from "@tabler/icons-react-native/IconTrash";
 import IconTypography from "@tabler/icons-react-native/IconTypography";
+import IconLetterCase from "@tabler/icons-react-native/IconLetterCase";
+import IconSitemap from "@tabler/icons-react-native/IconSitemap";
 import IconUpload from "@tabler/icons-react-native/IconUpload";
 import IconUserCheck from "@tabler/icons-react-native/IconUserCheck";
 import IconUserCircle from "@tabler/icons-react-native/IconUserCircle";
@@ -144,7 +146,6 @@ import { withUniwind } from "uniwind";
 import IconMessageCircleQuestion from "@tabler/icons-react-native/IconMessageCircleQuestion";
 import IconShare from "@tabler/icons-react-native/IconShare";
 import IconShieldQuestion from "@tabler/icons-react-native/IconShieldQuestion";
-import IconSitemap from "@tabler/icons-react-native/IconSitemap";
 
 const ANDROID_ICON_BY_SF_SYMBOL = {
   plusminus: IconPlusMinus,
@@ -290,6 +291,7 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   "ellipsis.bubble": IconMessageDots,
   robot: IconRobot,
   "text.word.spacing": IconLetterSpacing,
+  textformat: IconLetterCase,
   "textformat.size": IconTypography,
   "textformat.size.larger": IconTextIncrease,
   "textformat.size.smaller": IconTextDecrease,

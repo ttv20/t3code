@@ -1,3 +1,4 @@
+import { mediaReferenceFileName } from "@t3tools/client-runtime/media-reference";
 import { splitPullRequestBody } from "@t3tools/client-runtime/pull-request-markdown";
 import { useContext, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
@@ -60,7 +61,7 @@ export function PullRequestDescription(props: {
     .map((attachment) => {
       return {
         ...pullRequestImageSource(attachment.uri, mediaContext),
-        name: new URL(attachment.uri).pathname.split("/").pop() || gt("Image"),
+        name: mediaReferenceFileName({ kind: "url", url: attachment.uri }) || gt("Image"),
       };
     });
   const canCollapse = collapse !== undefined && bodyHeight > COLLAPSED_HEIGHT;

@@ -24,6 +24,7 @@ import * as Schema from "effect/Schema";
 import { videoMimeType } from "@t3tools/shared/video";
 import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
 import {
+  filePreviewKind,
   isWorkspaceBrowserPreviewPath,
   isWorkspaceImagePreviewPath,
   mediaMimeTypeFromExtension,
@@ -34,6 +35,9 @@ import { environmentSession } from "../../state/session";
 import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
 import { LoadingScreen } from "../../components/LoadingScreen";
 import { AppBar } from "../../components/ui/AppBar";
+import { DelimitedFilePreview } from "./DelimitedFilePreview";
+import { AudioFilePreview } from "./AudioFilePreview";
+import { EpubFilePreview } from "./EpubFilePreview";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { FilePreviewModal, type FilePreviewSource } from "../../components/ui/FilePreviewModal";
 
@@ -62,8 +66,6 @@ import {
 } from "../layout/AdaptiveWorkspaceLayout";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { ThreadRouteScreen } from "../threads/ThreadRouteScreen";
-import { AudioFilePreview } from "./AudioFilePreview";
-import { DelimitedFilePreview } from "./DelimitedFilePreview";
 import { FileMarkdownPreview } from "./FileMarkdownPreview";
 import {
   basename,
@@ -222,6 +224,7 @@ function defaultViewMode(path: string | null): FileViewMode {
       isWorkspaceImagePreviewPath(path) ||
       isVideoPreviewFile(path) ||
       isAudioPreviewFile(path) ||
+      filePreviewKind({ name: path }) === "epub" ||
       filePreviewDelimiter({ name: path }) !== null)
     ? "preview"
     : "source";
@@ -285,9 +288,11 @@ function FileContent(props: {
   const isImageFile = isWorkspaceImagePreviewPath(props.relativePath);
   const isVideoFile = isVideoPreviewFile(props.relativePath);
   const isAudioFile = isAudioPreviewFile(props.relativePath);
+  const isEpubFile = filePreviewKind({ name: props.relativePath }) === "epub";
   const needsAssetUrl =
     isVideoFile ||
     isAudioFile ||
+    isEpubFile ||
     (props.activeMode === "preview" && (isImageFile || isBrowserFile));
 
   if (needsAssetUrl && props.previewFailure !== null) {
@@ -319,6 +324,9 @@ function FileContent(props: {
       <AudioFilePreview uri={props.previewUri} onRetry={props.onRetryPreview} />
     );
   }
+
+  if (isEpubFile)
+    return <EpubFilePreview uri={props.previewUri} name={basename(props.relativePath)} />;
 
   if (props.activeMode === "preview" && isImageFile) {
     if (isSvgImagePreviewFile(props.relativePath)) {
@@ -357,7 +365,11 @@ function FileContent(props: {
         </FilePreviewNotice>
       ) : null}
       {props.activeMode === "preview" && delimiter ? (
-        <DelimitedFilePreview table={parseDelimitedPreview(props.fileContents, delimiter)} />
+        <DelimitedFilePreview
+          table={parseDelimitedPreview(props.fileContents, delimiter, {
+            inputComplete: !props.truncated,
+          })}
+        />
       ) : props.activeMode === "preview" && isMarkdown ? (
         <FileMarkdownPreview
           cwd={props.cwd}
@@ -703,6 +715,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
   const [fullScreenPreview, setFullScreenPreview] = useState<FilePreviewSource | null>(null);
   const isVideoFile = relativePath !== null && isVideoPreviewFile(relativePath);
   const isAudioFile = relativePath !== null && !isVideoFile && isAudioPreviewFile(relativePath);
+  const isEpubFile = relativePath !== null && filePreviewKind({ name: relativePath }) === "epub";
   const isBrowserFile =
     relativePath !== null && !isVideoFile && isWorkspaceBrowserPreviewPath(relativePath);
   const isImageFile =
@@ -714,6 +727,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
       isImageFile ||
       isVideoFile ||
       isAudioFile ||
+      isEpubFile ||
       filePreviewDelimiter({ name: relativePath }) !== null);
   const activeMode =
     relativePath !== null && modeOverride?.path === relativePath
@@ -722,7 +736,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
         ? "source"
         : defaultViewMode(relativePath);
   const resolvedActiveMode =
-    isVideoFile || isAudioFile ? "preview" : canPreview ? activeMode : "source";
+    isVideoFile || isAudioFile || isEpubFile ? "preview" : canPreview ? activeMode : "source";
   // Metadata is needed only to distinguish directories; file contents can load concurrently.
   const needsFileContents = needsWorkspaceFileContents({
     relativePath,
@@ -755,7 +769,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
   const assetPreviewPath =
     !metadataPending &&
     directoryPath === null &&
-    (isBrowserFile || isImageFile || isVideoFile || isAudioFile)
+    (isBrowserFile || isImageFile || isVideoFile || isAudioFile || isEpubFile)
       ? relativePath
       : null;
   const assetPreview = useWorkspaceFileAssetUrlState({
@@ -914,7 +928,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
 
   const fileMenuActions = (() => {
     if (relativePath === null) return [];
-    const canToggleMode = canPreview && !isImageFile && !isVideoFile && !isAudioFile;
+    const canToggleMode = canPreview && !isImageFile && !isVideoFile && !isAudioFile && !isEpubFile;
     return [
       canToggleMode
         ? ({
@@ -1023,14 +1037,14 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
           } as const)
         : null,
       resolvedActiveMode === "preview" &&
-      (isBrowserFile || isImageFile || isVideoFile || isAudioFile)
+      (isBrowserFile || isImageFile || isVideoFile || isAudioFile || isEpubFile)
         ? ({
             id: "refresh",
             title: gt("Refresh", { $context: "verb, reloads the file" }),
             icon: "arrow.clockwise",
             inline: false,
             onPress: async () => {
-              if (isVideoFile || isAudioFile) await assetPreview.refresh();
+              if (isVideoFile || isAudioFile || isEpubFile) await assetPreview.refresh();
               setPreviewRevision((current) => current + 1);
             },
           } as const)

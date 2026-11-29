@@ -2,7 +2,11 @@ import { createUiMessageResolver } from "@t3tools/client-runtime/i18n";
 import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
-import { getProviderSummary, getProviderVersionAdvisoryPresentation } from "./providerStatus";
+import {
+  getProviderReinstallCommand,
+  getProviderSummary,
+  getProviderVersionAdvisoryPresentation,
+} from "./providerStatus";
 
 const provider: ServerProvider = {
   instanceId: ProviderInstanceId.make("codex"),
@@ -167,4 +171,46 @@ describe("provider status copy", () => {
       detail: "Complete this authentication method on the server.",
     });
   });
+});
+
+it("offers a reinstall only for an install that lost its platform package", () => {
+  const broken: ServerProvider = {
+    ...provider,
+    version: null,
+    status: "error",
+    message:
+      "Codex app-server provider probe failed: Error: Missing optional dependency @openai/codex-linux-x64.",
+    versionAdvisory: {
+      status: "unknown",
+      currentVersion: null,
+      latestVersion: null,
+      updateCommand: "npm install -g @openai/codex@latest",
+      canUpdate: true,
+      checkedAt: provider.checkedAt,
+      message: null,
+    },
+  };
+  expect(getProviderReinstallCommand(broken)).toBe("npm install -g @openai/codex@latest");
+  expect(getProviderReinstallCommand({ ...broken, message: "spawn codex EACCES" })).toBeNull();
+  expect(getProviderReinstallCommand({ ...broken, version: "0.167.2" })).toBeNull();
+  expect(
+    getProviderReinstallCommand({
+      ...broken,
+      versionAdvisory: { ...broken.versionAdvisory!, canUpdate: false },
+    }),
+  ).toBeNull();
+  for (const latestVersionStatus of ["broken", "unsupported"] as const) {
+    expect(
+      getProviderReinstallCommand({
+        ...broken,
+        compatibilityAdvisory: {
+          status: "unknown",
+          latestVersionStatus,
+          recommendedRange: null,
+          recommendedVersion: null,
+          message: null,
+        },
+      }),
+    ).toBeNull();
+  }
 });

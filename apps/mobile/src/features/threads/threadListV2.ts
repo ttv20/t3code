@@ -8,7 +8,6 @@ import { threadSearchMatchKey } from "@t3tools/client-runtime/state/thread-searc
 import { sortInboxThreadsByReturn } from "@t3tools/client-runtime/state/thread-inbox";
 import { sortWorkingThreadsBySend } from "@t3tools/client-runtime/state/thread-inbox";
 import { createInboxReturnTracker } from "@t3tools/client-runtime/state/thread-inbox";
-import { resolveThreadProviderStack } from "@t3tools/client-runtime/state/models";
 import { isThreadWorking } from "@t3tools/client-runtime/state/thread-inbox";
 import { msg } from "gt-react-native";
 import {
@@ -22,6 +21,7 @@ import {
   threadWokeAt,
   hasUnseenRunFailure,
 } from "@t3tools/client-runtime/state/thread-settled";
+import { resolveThreadConnectionStatus } from "@t3tools/client-runtime/state/models";
 import {
   resolveSettledThreadTimestamp,
   resolveThreadActivityTimestamp,
@@ -32,7 +32,7 @@ import {
 import { isListedThreadLineage, type EnvironmentId, type ProjectId } from "@t3tools/contracts";
 import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
 import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@t3tools/shared/paletteSearch";
-import type { ThreadListProvider } from "../../state/thread-list-environments";
+
 import type { ThreadMoveAvailability } from "./threadOrder";
 import { relativeTime } from "../../lib/time";
 import type { PendingNewTask } from "../../state/use-pending-new-tasks";
@@ -46,23 +46,10 @@ import {
 
 export const threadListInboxReturns = createInboxReturnTracker();
 
-export function resolveThreadListV2ProviderDrivers(
-  thread: Pick<EnvironmentThreadShell, "providerInstanceHistory" | "modelSelection" | "runtime">,
-  providers: ReadonlyArray<ThreadListProvider> | undefined,
-): ReadonlyArray<string> {
-  if (providers === undefined) return [];
-  const stack = resolveThreadProviderStack(thread);
-  const drivers = stack.flatMap((instanceId) => {
-    const driver = providers.find((provider) => provider.instanceId === instanceId)?.driver;
-    return driver === undefined ? [] : [driver];
-  });
-  const currentDriver = providers.find(
-    (provider) => provider.instanceId === stack[stack.length - 1],
-  )?.driver;
-  return currentDriver === undefined ? [] : drivers;
-}
-
 export type ThreadListV2Status =
+  | "connecting"
+  | "reconnecting"
+  | "offline"
   | "approval"
   | "input"
   | "request"
@@ -291,6 +278,8 @@ export function resolveThreadListV2Status(
     | "pendingGuestMessageCount"
     | "runtime"
     | "blockedOnThreadWait"
+    | "connectionPhase"
+    | "pendingBackgroundTasks"
   >,
 ): ThreadListV2Status {
   if (thread.hasPendingApprovals || thread.pendingSubagentRequest === "approval") {
@@ -303,6 +292,8 @@ export function resolveThreadListV2Status(
   if ((thread.pendingGuestMessageCount ?? 0) > 0) {
     return "request";
   }
+  const connectionStatus = resolveThreadConnectionStatus(thread);
+  if (connectionStatus !== null) return connectionStatus;
   if (thread.runtime?.status === "running" && thread.blockedOnThreadWait === true) {
     return "waiting";
   }
@@ -319,6 +310,18 @@ export function resolveThreadListV2Status(
     return thread.runtime.lastErrorClass === "usage_limit" ? "limited" : "failed";
   }
   return "ready";
+}
+
+export function threadListV2ShowMoreAccessibilityLabel(
+  hiddenCount: number,
+  resolve: MessageResolver = m,
+): string {
+  return resolve(
+    msg(
+      "{count, plural, one {Show {count} more settled thread} other {Show {count} more settled threads}}",
+    ),
+    { count: Math.min(hiddenCount, THREAD_LIST_V2_SETTLED_PAGE_COUNT) },
+  );
 }
 
 export function threadListV2RowAccessibilityLabel(

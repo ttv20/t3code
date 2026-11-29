@@ -1,5 +1,6 @@
 import { createUiTranslator, type UiLocale } from "@t3tools/client-runtime/i18n";
 import { getReactI18nCache } from "@generaltranslation/react-core/pure";
+import { useGT } from "gt-react-native";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";
@@ -40,7 +41,7 @@ vi.mock("@effect/atom-react", async () => {
 });
 
 import { UiLanguageContext } from "../i18n";
-import { I18nProvider, useGT } from "./I18nProvider";
+import { I18nProvider } from "./I18nProvider";
 
 function SettingsLabels() {
   const gt = useGT();

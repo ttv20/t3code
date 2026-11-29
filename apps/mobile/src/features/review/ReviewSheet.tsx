@@ -63,8 +63,7 @@ import { useReviewFileVisibility } from "./reviewFileVisibility";
 import { resolveSelectedReviewFileId } from "./reviewPaneSelection";
 import { useNativeReviewDiffBridge } from "./useNativeReviewDiffBridge";
 import { useReviewCommentSelectionController } from "./useReviewCommentSelectionController";
-
-import type { usePullRequestFileFilter } from "../pull-requests/usePullRequestFileFilter";
+import type { useHideTestFilesPreference } from "../pull-requests/usePullRequestFileFilter";
 
 function ReviewHeader(
   props: Parameters<typeof useReviewHeaderPresentation>[0] & {
@@ -73,7 +72,7 @@ function ReviewHeader(
     readonly showChangedFilesToggle: boolean;
     readonly selectedRepositoryKey: string | null;
     readonly onSelectRepository: (key: string | null) => void;
-    readonly fileFilter: ReturnType<typeof usePullRequestFileFilter>;
+    readonly fileFilter: ReturnType<typeof useHideTestFilesPreference>;
     readonly onSelectSection: (sectionId: string) => void;
     readonly onReturnToThread: () => void;
   },

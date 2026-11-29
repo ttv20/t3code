@@ -12,7 +12,7 @@ import {
   type AndroidHomeFabLayout as SharedAndroidHomeFabLayout,
 } from "./AndroidHomeFab.shared";
 import { useWorkspaceState } from "../../state/workspace";
-import { FabScrollContext } from "./FabScrollContext";
+import { FabScrollContext, FabTopContext } from "./FabScrollContext";
 import { updateFabScroll } from "./fab-scroll";
 import { useAndroidControlSizing } from "../../components/ui/useAndroidControlSizing";
 import { WorkspaceTabsContext, useWorkspaceTabs } from "../layout/workspace/WorkspaceTabsContext";
@@ -43,7 +43,6 @@ export function AndroidHomeFabLayout(props: ComponentProps<typeof SharedAndroidH
   const workspace = useWorkspaceTabs();
   const bottomClearance = insets.bottom + FLOATING_TABS.bottom + FLOATING_TABS.edge + size;
   const context = floatingTabsEnabled && workspace ? { ...workspace, bottomClearance } : workspace;
-  const position = androidHomeFabPosition(insets.bottom, props.sidebar);
   const scrollState = useRef({ anchor: 0, expanded: true });
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
@@ -56,17 +55,26 @@ export function AndroidHomeFabLayout(props: ComponentProps<typeof SharedAndroidH
     scrollState.current = next;
   };
 
+  const showFab =
+    !props.disabled &&
+    (!props.sidebar || floatingTabsEnabled) &&
+    state.hasConnections &&
+    layoutWidth !== null;
+  const position = androidHomeFabPosition(insets.bottom, props.sidebar);
+  const fabPosition = { ...position, bottom: position.bottom + (props.bottomInset ?? 0) };
+  // Floating navigation already reports its row, FAB included, through bottomClearance.
+  const fabTop = showFab && !floatingTabsEnabled ? fabPosition.bottom + size : undefined;
+
   // Remount only the FAB when its font or pane changes to clear the cached expanded width.
   // Floating navigation shares this row; Material split views put New thread in the rail.
   return (
     <View className="flex-1" onLayout={(event) => setLayoutWidth(event.nativeEvent.layout.width)}>
       <WorkspaceTabsContext value={context}>
-        <FabScrollContext value={onScroll}>{props.children}</FabScrollContext>
+        <FabScrollContext value={onScroll}>
+          <FabTopContext value={fabTop}>{props.children}</FabTopContext>
+        </FabScrollContext>
       </WorkspaceTabsContext>
-      {!props.disabled &&
-      (!props.sidebar || floatingTabsEnabled) &&
-      state.hasConnections &&
-      layoutWidth !== null ? (
+      {showFab ? (
         <ScrollComposeButton
           key={`${appearance.baseFontSize}:${fontScale}:${layoutWidth}`}
           size={size}
@@ -79,7 +87,7 @@ export function AndroidHomeFabLayout(props: ComponentProps<typeof SharedAndroidH
                   right: FLOATING_TABS.edge,
                   bottom: insets.bottom + FLOATING_TABS.bottom,
                 }
-              : { ...position, bottom: position.bottom + (props.bottomInset ?? 0) }
+              : fabPosition
           }
         />
       ) : null}

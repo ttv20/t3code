@@ -17,7 +17,6 @@ import { Sheet } from "../../components/ui/Sheet";
 import { uuidv4 } from "../../lib/uuid";
 import { m } from "../../i18n/messages";
 import { insertComposerDraftContext } from "../../state/use-composer-drafts";
-import { REVIEW_MONO_FONT_FAMILY } from "../review/reviewDiffRendering";
 
 export function TerminalContextSheet(props: {
   text: string;
@@ -98,18 +97,10 @@ export function TerminalContextSheet(props: {
                     : "flex-row gap-3 px-3 py-2"
                 }
               >
-                <Text
-                  className="w-8 text-right text-sm text-foreground-muted"
-                  style={{ fontFamily: REVIEW_MONO_FONT_FAMILY }}
-                >
+                <Text className="w-8 text-right font-mono text-sm text-foreground-muted">
                   {index + 1}
                 </Text>
-                <Text
-                  className="flex-1 text-sm text-foreground"
-                  style={{ fontFamily: REVIEW_MONO_FONT_FAMILY }}
-                >
-                  {line || " "}
-                </Text>
+                <Text className="flex-1 font-mono text-sm text-foreground">{line || " "}</Text>
               </Pressable>
             ) /* oxlint-enable react/no-array-index-key */,
           )}

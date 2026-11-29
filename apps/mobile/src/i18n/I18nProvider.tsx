@@ -11,7 +11,6 @@ import {
   internalInitializeGTSRA as initializeGT,
 } from "@generaltranslation/react-core/pure";
 import {
-  createContext,
   Suspense,
   use,
   useDeferredValue,
@@ -27,10 +26,8 @@ import { setActiveLocale } from "./messages";
 import { View } from "react-native";
 
 import { mobilePreferencesAtom } from "../state/preferences";
+import { FormattingLocaleContext } from "./formattingLocale";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "./locales";
-
-// Screens import GT from here so the polyfills above always load first.
-export { useGT } from "gt-react-native";
 
 // Committed catalogs, so forks and offline installs never reach GT's CDN. English is the source.
 const CATALOGS: Readonly<Record<string, () => unknown>> = {
@@ -44,15 +41,10 @@ const CATALOGS: Readonly<Record<string, () => unknown>> = {
   de: () => require("./translations/de.json"),
   ja: () => require("./translations/ja.json"),
   ko: () => require("./translations/ko.json"),
+  pl: () => require("./translations/pl.json"),
   ru: () => require("./translations/ru.json"),
   sv: () => require("./translations/sv.json"),
 };
-
-const FormattingLocaleContext = createContext(DEFAULT_LOCALE);
-
-export function useFormattingLocale(): string {
-  return use(FormattingLocaleContext);
-}
 
 initializeGT({
   defaultLocale: DEFAULT_LOCALE,

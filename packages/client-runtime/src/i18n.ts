@@ -20,6 +20,7 @@ export const INTERFACE_LANGUAGES = [
   { value: "fr", label: nativeLanguageName("fr") },
   { value: "ja", label: nativeLanguageName("ja") },
   { value: "ko", label: nativeLanguageName("ko") },
+  { value: "pl", label: nativeLanguageName("pl") },
   { value: "pt-BR", label: nativeLanguageName("pt-BR") },
   { value: "ru", label: nativeLanguageName("ru") },
   { value: "sv", label: nativeLanguageName("sv") },
@@ -59,6 +60,7 @@ const UI_MESSAGES: Readonly<Record<UiLocale, Readonly<Record<string, string>>>> 
   fr: {},
   ja: {},
   ko: {},
+  pl: {},
   "pt-BR": {},
   ru: {},
   sv: {},
@@ -113,13 +115,14 @@ export function uiSearchTerms(locale: UiLocale, terms: readonly string[]): reado
 
 // Scheduling uses Gregorian dates in every language so calendar selections and
 // the server's date values describe the same day, including in Persian.
-export const UI_DATE_LOCALES = {
+const UI_DATE_LOCALES = {
   en: "en-US",
   de: "de-DE",
   es: "es-ES",
   fr: "fr-FR",
   ja: "ja-JP",
   ko: "ko-KR",
+  pl: "pl-PL",
   "pt-BR": "pt-BR",
   ru: "ru-RU",
   sv: "sv-SE",

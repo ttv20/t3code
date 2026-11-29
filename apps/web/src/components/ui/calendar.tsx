@@ -1,8 +1,8 @@
 import { DayPicker } from "@daypicker/react";
-import { ar, de, es, faIR, fr, he, ja, ko, ptBR, ru, sv, zhCN } from "@daypicker/react/locale";
-import { UI_DATE_LOCALES } from "@t3tools/client-runtime/i18n";
+import { ar, de, es, faIR, fr, he, ja, ko, pl, ptBR, ru, sv, zhCN } from "@daypicker/react/locale";
 import { ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon } from "lucide-react";
 import type * as React from "react";
+import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { cn } from "~/lib/utils";
 import { useUiLanguage } from "../../i18n";
 
@@ -42,15 +42,40 @@ const defaultComponents = {
   },
 };
 
+// DayPicker otherwise formats and labels with date-fns enUS, whatever the app language.
+function localizedFormatters(locale: string | undefined, timeZone: string | undefined) {
+  // DayPicker's grid is always Gregorian, so the month names must be too (fa-IR defaults to Persian).
+  const calendar = "gregory";
+  const caption = new Intl.DateTimeFormat(locale, {
+    month: "long",
+    year: "numeric",
+    calendar,
+    timeZone,
+  });
+  const monthDropdown = new Intl.DateTimeFormat(locale, { month: "short", calendar, timeZone });
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone });
+  const formatters = {
+    formatCaption: (month: Date) => caption.format(month),
+    formatMonthDropdown: (month: Date) => monthDropdown.format(month),
+  };
+  // Intl has no two-letter weekday, so English keeps DayPicker's own "Mo".
+  if (weekday.resolvedOptions().locale.startsWith("en")) return formatters;
+  return { ...formatters, formatWeekdayName: (day: Date) => weekday.format(day) };
+}
+
 export function Calendar({
   className,
   classNames,
   showOutsideDays = true,
   components: userComponents,
+  formatters: userFormatters,
+  labels: userLabels,
   mode = "single",
+  timeZone,
   ...props
 }: React.ComponentProps<typeof DayPicker>): React.ReactElement {
   const { locale, direction } = useUiLanguage();
+  const localized = localizedFormatters(useFormattingLocale(), timeZone);
   const defaultClassNames = {
     button_next: buttonClassNames,
     button_previous: buttonClassNames,
@@ -102,10 +127,8 @@ export function Calendar({
     classNames: mergedClassNames,
     components: mergedComponents,
     "data-slot": "calendar",
-    formatters: {
-      formatMonthDropdown: (date: Date) =>
-        date.toLocaleString(UI_DATE_LOCALES[locale], { month: "short" }),
-    } as React.ComponentProps<typeof DayPicker>["formatters"],
+    formatters: { ...localized, ...userFormatters },
+    labels: { labelGrid: localized.formatCaption, ...userLabels },
     mode,
     locale: {
       en: undefined,
@@ -117,6 +140,7 @@ export function Calendar({
       fr,
       ja,
       ko,
+      pl,
       "pt-BR": ptBR,
       ru,
       sv,
@@ -124,6 +148,7 @@ export function Calendar({
     }[locale],
     dir: direction,
     showOutsideDays,
+    timeZone,
     ...props,
   };
 
