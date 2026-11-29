@@ -31,6 +31,7 @@ import { ProviderIcon } from "../../components/ProviderIcon";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 
+import { useUiLanguage } from "../../i18n";
 import type { MessageResolver } from "../../i18n/messages";
 import { SettingsScreen } from "../settings/components/SettingsScreen";
 import { environmentPresentations } from "../../state/presentation";
@@ -87,6 +88,7 @@ function PaceGap({
   readonly timeLeft: number | null;
   readonly children: ReactNode;
 }) {
+  const { direction } = useUiLanguage();
   const [width, setWidth] = useState(0);
   const tickX =
     timeLeft === null || width < 6
@@ -96,6 +98,7 @@ function PaceGap({
     <View
       pointerEvents="none"
       className="absolute inset-0"
+      style={{ direction: "ltr", transform: [{ scaleX: direction === "rtl" ? -1 : 1 }] }}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
       {tickX === null
