@@ -349,6 +349,9 @@ describe("sidebar render isolation", () => {
         .map(([props]) => props.jumpLabel)
         .filter((label) => label !== null);
     const beforeHold = rowRenders();
+    await act(() =>
+      screen.getByRole("button", { name: "New thread", exact: true }).element().focus(),
+    );
     await userEvent.keyboard(`{${modifier}>}`);
     await act(() => vi.advanceTimersByTime(THREAD_JUMP_HINT_SHOW_DELAY_MS));
     expect(jumpLabelsSince(beforeHold), "holding Mod showed no jump hints").toHaveLength(2);
@@ -563,6 +566,14 @@ describe("sidebar thread menu on a phone", () => {
 
   it("closes the sheet when Add project opens the picker, as New thread does", async () => {
     await using _viewport = await usePhoneViewport();
+    using stack = new DisposableStack();
+    const initial = useComposerDraftStore.getState();
+    stack.defer(() => useComposerDraftStore.setState(initial, true));
+    useComposerDraftStore.setState({
+      draftsByThreadKey: {},
+      draftThreadsByThreadKey: {},
+      logicalProjectDraftThreadKeyByLogicalProjectKey: {},
+    });
     vi.mocked(useProjects).mockReturnValue([]);
     vi.mocked(useQuietThreadShells).mockReturnValue([]);
     vi.mocked(useThreadRouteTarget).mockReturnValue(null);
