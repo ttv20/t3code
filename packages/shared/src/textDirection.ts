@@ -5,6 +5,7 @@ export type TextDirection = "ltr" | "rtl";
 export const RTL_LETTER =
   /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC\u{10800}-\u{10FFF}\u{1E800}-\u{1EFFF}]/u;
 export const LETTER = /\p{L}/u;
+const WORD_SEPARATOR = /[\s\u200B\u2014]+/;
 
 export function hasRightToLeftLetter(text: string): boolean {
   return RTL_LETTER.test(text);
@@ -18,7 +19,7 @@ export function textDirection(text: string): TextDirection | undefined {
   if (!RTL_LETTER.test(text)) return LETTER.test(text) ? "ltr" : undefined;
   let rtlWords = 0;
   let ltrWords = 0;
-  for (const word of text.split(/\s+/)) {
+  for (const word of text.split(WORD_SEPARATOR)) {
     const letter = LETTER.exec(word)?.[0];
     if (!letter) continue;
     const direction = RTL_LETTER.test(letter) ? "rtl" : "ltr";

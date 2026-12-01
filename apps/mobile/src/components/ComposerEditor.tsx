@@ -39,7 +39,7 @@ import {
   useComposerDraftResetGeneration,
 } from "../state/use-composer-drafts";
 import { importComposerContextClipboard } from "../lib/composerContextClipboard";
-
+import { queuedEditAttachmentIds } from "../state/queued-run-edit";
 import { enrichedModelDetails, enrichedModelReference } from "../lib/enrichedLinkPresentation";
 
 import { useOpenThreadLink } from "../features/threads/useOpenThreadLink";
@@ -125,6 +125,7 @@ export function ComposerEditor({
         retained.context?.records.length ?? 0,
         environmentId,
         linkedEnvironments,
+        queuedEditAttachmentIds(draftKey),
       );
       if (signal.aborted) return;
       if (!result) {

@@ -23,9 +23,13 @@ import {
 import { useSelectWorkspaceTab } from "../layout/workspace/useSelectWorkspaceTab";
 import { currentWorkspaceSelections } from "../layout/workspace/workspace-selection-store";
 import { rememberedSettingsPage } from "../layout/workspace/workspace-tab-navigation";
-import { useWorkspaceTabs } from "../layout/workspace/WorkspaceTabsContext";
 import { usePaneRole } from "../../components/ui/Pane";
 import { useSavedRemoteConnections } from "../../state/use-remote-environment-registry";
+import {
+  useWorkspaceTabControls,
+  useWorkspaceTabsSelector,
+} from "../layout/workspace/WorkspaceTabsContext";
+
 import { hasCloudPublicConfig } from "../cloud/publicConfig";
 import { useAdaptiveWorkspaceLayout } from "../layout/adaptive-workspace-context";
 import type { SettingsPageTarget } from "./components/settings-page-targets";
@@ -78,7 +82,8 @@ export function SettingsListScreen(props: {
   readonly selected: string | null;
 }) {
   const gt = useGT();
-  const workspace = useWorkspaceTabs();
+  const workspace = useWorkspaceTabControls();
+  const settingsQuery = useWorkspaceTabsSelector((state) => state.tabs.settings.query);
   const environmentMenu = useSettingsEnvironmentMenu();
   return (
     <SettingsSidebarContext value={props.sidebar ? { selected: props.selected } : null}>
@@ -90,7 +95,7 @@ export function SettingsListScreen(props: {
           search={
             workspace
               ? {
-                  value: workspace.state.tabs.settings.query,
+                  value: settingsQuery ?? "",
                   onChangeText: (query) =>
                     workspace.dispatch({ type: "query", tab: "settings", query }),
                   placeholder: gt("Search settings"),
@@ -187,8 +192,8 @@ function SettingsList(props: { readonly connections: readonly SettingsListRow[] 
   const insets = useSafeAreaInsets();
   // UIKit insets the scroll view by its column's safe area, which this context can report as 0.
   const bottomSafeArea = useNativeColumnLayoutMetrics()?.safeArea.bottom ?? insets.bottom;
-  const workspace = useWorkspaceTabs();
-  const query = workspace?.state.tabs.settings.query ?? "";
+  const workspace = useWorkspaceTabControls();
+  const query = useWorkspaceTabsSelector((state) => state.tabs.settings.query) ?? "";
   const overflowRows = useOverflowRows();
   const indexSections = useSettingsIndexSections();
   const sections = filterSettingsSections(

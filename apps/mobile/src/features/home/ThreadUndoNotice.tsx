@@ -13,7 +13,10 @@ import {
   useNativeLayoutMetrics,
 } from "../../native/native-layout-metrics";
 import { workspaceSearchBottomClearance } from "../layout/workspace/workspace-tabs-state";
-import { useWorkspaceTabs } from "../layout/workspace/WorkspaceTabsContext";
+import {
+  useWorkspaceTabControls,
+  useWorkspaceTabsSelector,
+} from "../layout/workspace/WorkspaceTabsContext";
 import { FabTopContext } from "./FabScrollContext";
 import { HostPressurePill, type OpenThread } from "./HostPressurePill";
 import {
@@ -33,7 +36,8 @@ export function ThreadUndoNotice(props: {
   const insets = useSafeAreaInsets();
   const columnMetrics = useNativeColumnLayoutMetrics();
   const rootMetrics = useNativeLayoutMetrics();
-  const workspace = useWorkspaceTabs();
+  const workspace = useWorkspaceTabControls();
+  const threadsTab = useWorkspaceTabsSelector((state) => state.tabs.threads);
   const deviceType = useDeviceType();
   const keyboardHeight = useKeyboardState((keyboard) => keyboard.height);
   const fabTop = use(FabTopContext);
@@ -57,7 +61,7 @@ export function ThreadUndoNotice(props: {
   const foldedResting =
     rootMetrics?.hasHinge &&
     rootMetrics.horizontalSizeClass === "compact" &&
-    workspace?.state.tabs.threads.searchMode === "resting";
+    threadsTab?.searchMode === "resting";
   const bottom =
     Platform.OS === "ios"
       ? foldedResting

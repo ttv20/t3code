@@ -60,9 +60,7 @@
   "030b98b5a873a78a": "Worktree جاهز",
   "031a43a745f3478a": "حفظ الملف",
   "031c40bcf99edc3f": "Loading PDF...",
-  "032c2af56f844329": "{tokens} cache writes",
   "03382d081d7b67d2": "المفتاح العام DPoP الذي تم إنشاؤه ليس نقطة P-256 غير مضغوطة.",
-  "033b171a794d21df": "{count, plural, other {قائمة الانتظار المفتوحة، رسائل {count}}}",
   "0356ab8716efe1e5": "جارٍ إعادة التشغيل وإعادة الاتصال...",
   "035aab5e99159bd8": "{count, plural, one {… {hidden} character in the middle is not shown.} other {… {hidden} characters in the middle are not shown.}} The text ends with:",
   "035b0115bf807d00": "تحرك للأعلى",
@@ -975,7 +973,6 @@
   "2a3d2dc0ad92f7ce": "{count, plural, one {Tried to request {count} context merge} other {Tried to request {count} context merges}}",
   "2a4a08bcab31209e": "في وقت محدد",
   "2a546119bf3879ee": "الأرشيف",
-  "2a57181a9d128463": "{share} من التكلفة · رموز {tokens}",
   "2a61b633ec5035a5": "لا يوجد وكلاء بعد",
   "2a6969164260cdee": "طلبات الدمج  غير متاحة لهذا المشروع.",
   "2a708b0c5ffe07fe": "قراءة تشخيصات العملية وسجل الموارد وإجماليات الاستخدام.",
@@ -1563,29 +1560,6 @@
   "454d991748636c68": "تعذر على  استقبال دفق الجهاز. أعد الاتصال للمحاولة مرة أخرى.",
   "456c34b313b115b5": "{size, plural, one {stack of {size}} other {stack of {size}}}",
   "456cf23af9550082": "{provider} no longer lists {model}. Dictation stays off until you choose another model.",
-  "459a156e0efc23f2": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "singular": "جهاز واحد مفتوح",
-        "other": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            "أجهزة  ",
-            {
-              "i": 3,
-              "k": "_gt_value_3",
-              "v": "v"
-            },
-            " مفتوحة"
-          ]
-        }
-      },
-      "t": "p"
-    }
-  },
   "45a94c724845ec1d": "أخرى",
   "45aad6c8f5cc2158": "Runs go to",
   "45ab2f1cbdc47569": "عرض مخرجات الطرفية.",
@@ -1818,7 +1792,6 @@
   "5138b228d63979fe": "تسمية",
   "5142b3a21348886f": "إدخال",
   "5180a62fd93aac38": "No longer paired",
-  "518ca475a032d313": "Linked {terms}",
   "519cca2b702035a8": "تم إلغاء",
   "51a11a609473c784": "هل تريد تجاهل التغييرات؟",
   "51a1a709a4972f7e": "غفوة حتى إعادة التعيين",
@@ -3054,7 +3027,6 @@
   "856771739a545cd9": "الإجابة على الطلب السري",
   "856788740d1f9ab4": "{provider} is not authenticated. Open Source Control settings for setup guidance.",
   "856812e7e1fc445e": "Tool calls in chat",
-  "856d33dd50059360": "{count, plural, one {{label}, # stack layers through '#'{number}} other {{label}, # stack layers through '#'{number}}}",
   "8571e67ea1596019": "Continued",
   "85728e592594c929": "قم بالدخول",
   "857e92a89b6b6257": "{count, plural, one {Read {count} file} other {Read {count} files}}",
@@ -3674,29 +3646,6 @@
   "a1fcc064a5cece14": "Copy thread",
   "a20b495b9e6f82b9": "جارٍ البدء…",
   "a20d82a1341680de": "نموذج التبديل",
-  "a210f8081a5d0e42": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "singular": "واحد tab مفتوح",
-        "other": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            "علامات التبويب  ",
-            {
-              "i": 3,
-              "k": "_gt_value_3",
-              "v": "v"
-            },
-            " مفتوحة"
-          ]
-        }
-      },
-      "t": "p"
-    }
-  },
   "a22bd02596f10c6c": "Could not save the {provider} account.",
   "a242fe71fb5f579e": "{count} KB",
   "a250feff5c1708bf": "تعذر على  استعادة المسودة",
@@ -4239,7 +4188,6 @@
   "bb081b4501ebd5a7": "إرسال",
   "bb20729cac117bf8": "Source control action ''{action}'' failed during execution.",
   "bb2392ace5755e54": "The connection dropped before this finished.",
-  "bb24a2960c689a20": "هذا المحادثة غير متوفر في snapshot المحمول الحالي.",
   "bb279676d02c9773": "Finished recordings will be sent to {destination} for transcription. You can switch back to This device at any time.",
   "bb34eaf6ddc55a72": "هذا الحساب ليس له حدود للاشتراك.",
   "bb4fc62e86e58898": "exists",
@@ -4576,7 +4524,6 @@
   "ca66dfd18b39496e": "مهمة مجدولة جديدة",
   "ca91bde751481f6e": "لم يتم العثور على طريق",
   "ca958433a5eefdb2": "محادثة جديد في...",
-  "ca97b6934f016952": "Its CPU is overloaded (load {load} on {cpuCount} cores).",
   "caabad88e067f9ef": "جارٍ البحث في الملفات...",
   "cab70ed0237438ef": "Loading the step…",
   "cad38c8893ab98e4": "API key",
@@ -5618,7 +5565,6 @@
   "fa401f0a8315a530": "خطاف ويب path",
   "fa4dba951ad2aa73": "Unsupported ZIP64 directory.",
   "fa7ad42d8043440e": "العودة إلى المنزل",
-  "fa8c94215417c702": "لا توجد أسعار معروفة · رموز {tokens}",
   "fa9012d7acfe1205": "حل الصراعات",
   "fa957b46d53e473d": "حجم نص مخصص للمحادثة",
   "fa9fb00d3981d2f0": "النموذج المطلوب غير متوفر، لذلك يتم استخدام النموذج الافتراضي الخاص بك.",
@@ -5870,5 +5816,116 @@
   "f7ca8220d04e4523": "branch",
   "fd551a92f829316d": "Indefinitely",
   "fdaf7dc502b40e37": "مخفي",
-  "fdb76b85a4c28193": "Includes Nerd Font symbols"
+  "fdb76b85a4c28193": "Includes Nerd Font symbols",
+  "00de64d19d985ed3": "Keep it here",
+  "01b15b01b63e66c4": "Add it to open this thread.",
+  "028a5f6cf861a4da": "Make it a normal thread",
+  "08b9f06856f3c309": "Its CPU is overloaded (load {load} on {cpuCount, plural, one {{cpuCount} core} other {{cpuCount} cores}}).",
+  "0c15d90f20cb2f51": "Loading skipped activity…",
+  "16f8dc3158c3bb13": "This machine has no linked machines.",
+  "1acc1aa4f6d58bd2": "Turn on",
+  "1f72a25fddc7ab59": "{share} of cost · {tokens} {n, plural, one {token} other {tokens}}",
+  "26aeccb614ec69f1": "Accepted",
+  "38785e57e9d383b9": "Add project and move",
+  "3f20afb36f9e7ad5": "Asking linked machines…",
+  "44c60318d5f90913": "Not linked yet",
+  "47d674b1232b75b5": "{count, plural, =1 {Searched pull requests} other {Searched pull requests {count} times}}",
+  "4a791f69eb18bcd7": "This thread was moved here over a limited link",
+  "4ab74446797722c5": "{n, plural, one {{tokens} token written to cache} other {{tokens} tokens written to cache}}",
+  "4c31c24e9cbabe31": "{title} fork",
+  "50f243621ea03356": "Its agent can change only what {origin} started here and cannot use this machine's links, until you make it a normal thread.",
+  "59dd8214466eb9f2": "حول",
+  "5aa50c97d1573919": "Could not start the clone.",
+  "63b5ce60561d68ac": "This device may not create a link on {machine}. Link it from Settings on a device that can.",
+  "64f95b70a04aef95": "Connecting to {environment}",
+  "65ae00fc71156f86": "Load skipped activity",
+  "6b2743e5e1d65c18": "Only someone who can run agents on this machine can move it or decline.",
+  "6de54bd779ddbea2": "This copy is read-only.",
+  "6ef05430a4278089": "Open on {machine}",
+  "7016fc23e61e3575": "It may be deleted or not on {environment}.",
+  "71b73be0c5a65a98": "Accepted for {machine}",
+  "7417d72c5c18c78f": "Could not move to {machine}",
+  "7f7f6116f1c8f3a9": "مغلق",
+  "7fa8a4d836b4d075": "This machine has no linked machines. Link one in Settings on desktop or web.",
+  "8a86ede7e9633733": "This machine is not linked to {machine} yet. Moving the thread links them first, with a code this device creates there. Choose what agents here may do there.",
+  "8a9fd44539c96376": "{environment} is switched off",
+  "8b07116d3502d01d": "Environment not added",
+  "8f46ca44db8b107b": "Moving to {machine} when this turn ends",
+  "9f122f4c410241c0": "Move",
+  "a0e0e2640219f1b0": "اختر مشروعًا",
+  "a315f1af55e1949b": "Comments could not be loaded.",
+  "a87c05459518cd4a": "A message is still waiting to send from this device. Send or discard it first.",
+  "af227160f4ea1d2a": "Could not move the thread.",
+  "b06ef4b2859a190c": "Move this thread",
+  "b3cfe4fe095a5725": "A message is still waiting to send from this device. Send or discard it first.",
+  "b3da0064b6c4d977": "Sending a message keeps it here instead.",
+  "b5ff56c423bb517c": "Thread moved",
+  "bd9130b2a7ca2500": "{count, plural, =1 {Tried to search pull requests} other {Tried to search pull requests {count} times}}",
+  "be8cbe3b104ce8c6": {
+    "t": "Branch",
+    "i": 1,
+    "d": {
+      "b": {
+        "singular": "One tab open",
+        "other": {
+          "t": "C2",
+          "i": 2,
+          "c": [
+            {
+              "i": 3,
+              "k": "_gt_value_3",
+              "v": "v"
+            },
+            " tabs open"
+          ]
+        }
+      },
+      "t": "b"
+    }
+  },
+  "bf1d7ee7d6d7cea7": "Continue on another machine",
+  "bf40ed08f61a3624": {
+    "t": "Branch",
+    "i": 1,
+    "d": {
+      "b": {
+        "singular": "One device open",
+        "other": {
+          "t": "C2",
+          "i": 2,
+          "c": [
+            {
+              "i": 3,
+              "k": "_gt_value_3",
+              "v": "v"
+            },
+            " devices open"
+          ]
+        }
+      },
+      "t": "b"
+    }
+  },
+  "c3f86e567586e075": "This thread continues on {machine}",
+  "c8d660336f72b272": "جارٍ إعادة المحاولة...",
+  "c9df28d0ed60a48e": "Could not make it a normal thread",
+  "cc4f72bc59354e2e": "Thread not found",
+  "cc93bcdd28a2223e": "Could not cancel the move",
+  "d1c609a7014144ce": "Can't reach {environment}",
+  "d686b4f94fa6c0cd": "{count, plural, one {{label}, {count} stack layer through '#'{number}} other {{label}, {count} stack layers through '#'{number}}}",
+  "dcd7939cdfa2b1d1": "no known rates · {tokens} {n, plural, one {token} other {tokens}}",
+  "df81ee52b275f2cb": "Thread moved from",
+  "e23ad820b25becae": "The thread opens once it connects.",
+  "e4e02a383f25eee8": "Link and move",
+  "e7ba3939542e8ee1": "Moving to {machine}…",
+  "ebf7cdb4da8f6c59": "No project is available on this machine.",
+  "ef04b61d1fb828c5": "{count, plural, one {Open queue, {count} message} other {Open queue, {count} messages}}",
+  "ef9ea9003dc0a8db": "Turn it on to open this thread.",
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Searching pull requests} completed {Searched pull requests} failed {Failed to search pull requests} declined {Declined to search pull requests} stopped {Stopped searching pull requests} other {Searching pull requests}}",
+  "f174b5d3c91658f9": "The thread moves with its conversation and its code, including commits you have not pushed and uncommitted changes. This copy becomes read-only.",
+  "f5845b85e968be0a": "Connecting to {machine}…",
+  "f857fb59247dda45": "Move this thread to another machine?",
+  "f8cfb0a4af931a49": "المفضلة",
+  "fa7716793d9cd5e6": "from another machine",
+  "fcfb0114ed50457b": "It moves with its conversation and its code, uncommitted changes included. This copy becomes read-only."
 }

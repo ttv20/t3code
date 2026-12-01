@@ -12,7 +12,11 @@ import { UiLanguageContext } from "./i18n";
 export function UiLanguageProvider({ children }: { children: ReactNode }) {
   const language = useClientSettings((settings) => settings.interfaceLanguage);
   const directionPreference = useClientSettings((settings) => settings.interfaceDirection);
-  const locale = resolveUiLocale(language, navigator.languages);
+  const desktopLanguages = window.desktopBridge?.getPreferredSystemLanguages?.();
+  const locale = resolveUiLocale(
+    language,
+    desktopLanguages?.length ? desktopLanguages : navigator.languages,
+  );
   const direction = resolveUiDirection(locale, directionPreference);
   const value = { locale, direction, t: createUiTranslator(locale) };
 

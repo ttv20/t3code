@@ -60,9 +60,7 @@
   "030b98b5a873a78a": "Worktree prêt",
   "031a43a745f3478a": "Enregistrer le fichier",
   "031c40bcf99edc3f": "Chargement du PDF...",
-  "032c2af56f844329": "{tokens} écritures en cache",
   "03382d081d7b67d2": "La clé publique DPoP générée n’est pas un point P-256 non compressé.",
-  "033b171a794d21df": "{count, plural, one {Ouvrir la file d’attente, {count} message} other {Ouvrir la file d’attente, {count} messages}}",
   "0356ab8716efe1e5": "Redémarrage et reconnexion…",
   "035aab5e99159bd8": "{count, plural, one {… {hidden} caractère au milieu n’est pas affiché.} other {… {hidden} caractères au milieu ne sont pas affichés.}} Le texte se termine par :",
   "035b0115bf807d00": "Monter",
@@ -716,7 +714,7 @@
   "215994ea6db338ce": "{items} et {last}",
   "2159a4897d4a4d73": "{runtime, select, codex {Mettez à jour la CLI Codex vers la version {version} ou ultérieure pour utiliser {names}.} other {Mettez à jour {providerName} vers la version {version} ou ultérieure pour utiliser {names}.}}",
   "215fbed6f97db37d": "Bloqué",
-  "2172bc45e188ef06": "Lancer",
+  "2172bc45e188ef06": "Lire",
   "2177b9daf16f3d45": "Données du site",
   "217e1e7b60469736": "État du ticket, {state}",
   "21872f69ccbc711d": "Démarrage des serveurs MCP de {provider}",
@@ -974,7 +972,6 @@
   "2a3d2dc0ad92f7ce": "{count, plural, one {Tentative de demande de {count} fusion de contexte} other {Tentative de demande de {count} fusions de contexte}}",
   "2a4a08bcab31209e": "À une heure",
   "2a546119bf3879ee": "Archives",
-  "2a57181a9d128463": "{share} du coût · {tokens} tokens",
   "2a61b633ec5035a5": "Pas encore d’agent",
   "2a6969164260cdee": "Les pull requests ne sont pas disponibles pour ce projet.",
   "2a708b0c5ffe07fe": "Lire les diagnostics des processus, l’historique des ressources et les totaux d’utilisation.",
@@ -1562,28 +1559,6 @@
   "454d991748636c68": "Impossible de recevoir le flux de l’appareil. Reconnectez-vous pour réessayer.",
   "456c34b313b115b5": "{size, plural, one {pile de {size}} other {pile de {size}}}",
   "456cf23af9550082": "{provider} ne propose plus {model}. La dictée reste désactivée jusqu’à ce que vous choisissiez un autre modèle.",
-  "459a156e0efc23f2": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "singular": "Un appareil ouvert",
-        "other": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            {
-              "i": 3,
-              "k": "_gt_value_3",
-              "v": "v"
-            },
-            " appareils ouverts"
-          ]
-        }
-      },
-      "t": "p"
-    }
-  },
   "45a94c724845ec1d": "Autres",
   "45aad6c8f5cc2158": "Les exécutions vont dans",
   "45ab2f1cbdc47569": "Affichage de la sortie du terminal.",
@@ -1816,7 +1791,6 @@
   "5138b228d63979fe": "Libellé",
   "5142b3a21348886f": "Entrée",
   "5180a62fd93aac38": "Plus appairé",
-  "518ca475a032d313": "{terms} associées",
   "519cca2b702035a8": "Annulée",
   "51a11a609473c784": "Abandonner les modifications ?",
   "51a1a709a4972f7e": "Reporter jusqu’à la réinitialisation",
@@ -3051,7 +3025,6 @@
   "856771739a545cd9": "answer secret request",
   "856788740d1f9ab4": "{provider} n’est pas authentifié. Ouvrez les paramètres Gestion de versions pour savoir comment le configurer.",
   "856812e7e1fc445e": "Appels d’outils dans la discussion",
-  "856d33dd50059360": "{count, plural, one {{label}, {count} couche de pile jusqu’à '#'{number}} other {{label}, {count} couches de pile jusqu’à '#'{number}}}",
   "8571e67ea1596019": "A continué",
   "85728e592594c929": "Exécuter dans",
   "857e92a89b6b6257": "{count, plural, one {{count} fichier lu} other {{count} fichiers lus}}",
@@ -3670,28 +3643,6 @@
   "a1fcc064a5cece14": "Copier le fil",
   "a20b495b9e6f82b9": "Démarrage…",
   "a20d82a1341680de": "Changer de modèle",
-  "a210f8081a5d0e42": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "singular": "Un onglet ouvert",
-        "other": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            {
-              "i": 3,
-              "k": "_gt_value_3",
-              "v": "v"
-            },
-            " onglets ouverts"
-          ]
-        }
-      },
-      "t": "p"
-    }
-  },
   "a22bd02596f10c6c": "Impossible d’enregistrer le compte {provider}.",
   "a242fe71fb5f579e": "{count} Ko",
   "a250feff5c1708bf": "Impossible de restaurer le brouillon",
@@ -4232,7 +4183,6 @@
   "bb081b4501ebd5a7": "Envoyer",
   "bb20729cac117bf8": "L’action de gestion de versions « {action} » a échoué pendant l’exécution.",
   "bb2392ace5755e54": "La connexion a été interrompue avant la fin.",
-  "bb24a2960c689a20": "Ce fil n’est pas disponible dans l’instantané mobile actuel.",
   "bb279676d02c9773": "Les enregistrements terminés seront envoyés à {destination} pour transcription. Vous pouvez revenir à Cet appareil à tout moment.",
   "bb34eaf6ddc55a72": "Ce compte n’a pas de limites d’abonnement.",
   "bb4fc62e86e58898": "existe",
@@ -4569,7 +4519,6 @@
   "ca66dfd18b39496e": "Nouvelle tâche planifiée",
   "ca91bde751481f6e": "Route introuvable",
   "ca958433a5eefdb2": "Nouveau fil dans…",
-  "ca97b6934f016952": "Son processeur est surchargé (charge {load} sur {cpuCount} cœurs).",
   "caabad88e067f9ef": "Recherche de fichiers…",
   "cab70ed0237438ef": "Chargement de l’étape…",
   "cad38c8893ab98e4": "Clé API",
@@ -5493,7 +5442,7 @@
   "f60ed5fcf4fd471c": "{window} · {remaining} % restants",
   "f60f20f2831735fb": "ID du fil : {feedbackId}",
   "f62092fc584c5dcc": "{count, plural, one {Tentative de mise à jour de {count} pull request} other {Tentative de mise à jour de {count} pull requests}}",
-  "f6445a8627bd1674": "Ordinateur de bureau",
+  "f6445a8627bd1674": "Application de bureau",
   "f648c00c1c86f594": "« {title} » sera définitivement supprimé, y compris l’historique de son terminal.",
   "f653846a95cd6e8f": "Type",
   "f656939b7091369b": "Saisie de la page du navigateur",
@@ -5612,7 +5561,6 @@
   "fa401f0a8315a530": "Chemin du webhook",
   "fa4dba951ad2aa73": "Répertoire ZIP64 non pris en charge.",
   "fa7ad42d8043440e": "Retour à l’accueil",
-  "fa8c94215417c702": "aucun tarif connu · {tokens} tokens",
   "fa9012d7acfe1205": "Résoudre les conflits",
   "fa957b46d53e473d": "Custom chat text size",
   "fa9fb00d3981d2f0": "Le modèle demandé n’est pas disponible, votre modèle par défaut est donc utilisé.",
@@ -5864,5 +5812,116 @@
   "fdb76b85a4c28193": "Inclut les symboles Nerd Font",
   "77d16b9b4b86c88f": "Texte",
   "d3e95bb2b4934bbf": "Police",
-  "e6d2dc99ef49d071": "Police à chasse fixe"
+  "e6d2dc99ef49d071": "Police à chasse fixe",
+  "59dd8214466eb9f2": "Sujet",
+  "26aeccb614ec69f1": "Accepté",
+  "71b73be0c5a65a98": "Accepté pour {machine}",
+  "7f7f6116f1c8f3a9": "Fermé",
+  "47d674b1232b75b5": "{count, plural, =1 {Pull requests recherchées} other {Recherche de pull requests effectuée {count} fois}}",
+  "bd9130b2a7ca2500": "{count, plural, =1 {Tentative de recherche de pull requests} other {{count} tentatives de recherche de pull requests}}",
+  "08b9f06856f3c309": "Son processeur est surchargé (charge {load} sur {cpuCount, plural, one {{cpuCount} cœur} other {{cpuCount} cœurs}}).",
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Recherche de pull requests} completed {Pull requests recherchées} failed {Échec de la recherche de pull requests} declined {Recherche de pull requests refusée} stopped {Recherche de pull requests arrêtée} other {Recherche de pull requests}}",
+  "b06ef4b2859a190c": "Déplacer ce fil",
+  "be8cbe3b104ce8c6": {
+    "t": "Branch",
+    "i": 1,
+    "d": {
+      "b": {
+        "singular": "Un onglet ouvert",
+        "other": {
+          "t": "C2",
+          "i": 2,
+          "c": [
+            {
+              "i": 3,
+              "k": "_gt_value_3",
+              "v": "v"
+            },
+            " onglets ouverts"
+          ]
+        }
+      },
+      "t": "b"
+    }
+  },
+  "bf40ed08f61a3624": {
+    "t": "Branch",
+    "i": 1,
+    "d": {
+      "b": {
+        "singular": "Un appareil ouvert",
+        "other": {
+          "t": "C2",
+          "i": 2,
+          "c": [
+            {
+              "i": 3,
+              "k": "_gt_value_3",
+              "v": "v"
+            },
+            " appareils ouverts"
+          ]
+        }
+      },
+      "t": "b"
+    }
+  },
+  "a315f1af55e1949b": "Impossible de charger les commentaires.",
+  "bf1d7ee7d6d7cea7": "Continuer sur une autre machine",
+  "b3cfe4fe095a5725": "Un message attend encore d’être envoyé depuis cet appareil. Envoyez-le ou supprimez-le d’abord.",
+  "5aa50c97d1573919": "Impossible de lancer le clonage.",
+  "9f122f4c410241c0": "Déplacer",
+  "38785e57e9d383b9": "Ajouter le projet et déplacer",
+  "d686b4f94fa6c0cd": "{count, plural, one {{label}, {count} couche de pile jusqu’à '#'{number}} other {{label}, {count} couches de pile jusqu’à '#'{number}}}",
+  "3f20afb36f9e7ad5": "Interrogation des machines associées…",
+  "16f8dc3158c3bb13": "Cette machine n’a aucune machine liée.",
+  "fcfb0114ed50457b": "Il se déplace avec sa conversation et son code, modifications non validées comprises. Cette copie passe en lecture seule.",
+  "44c60318d5f90913": "Pas encore liée",
+  "63b5ce60561d68ac": "Cet appareil ne peut pas créer de lien sur {machine}. Liez-la depuis les Réglages sur un appareil autorisé.",
+  "8a86ede7e9633733": "Cette machine n’est pas encore liée à {machine}. Le déplacement du fil les lie d’abord, avec un code que cet appareil crée là-bas. Choisissez ce que les agents d’ici peuvent y faire.",
+  "ebf7cdb4da8f6c59": "Aucun projet n’est disponible sur cette machine.",
+  "e4e02a383f25eee8": "Lier et déplacer",
+  "f857fb59247dda45": "Déplacer ce fil vers une autre machine ?",
+  "6b2743e5e1d65c18": "Seule une personne autorisée à exécuter des agents sur cette machine peut le déplacer ou refuser.",
+  "4c31c24e9cbabe31": "Fork de {title}",
+  "0c15d90f20cb2f51": "Chargement de l’activité ignorée…",
+  "65ae00fc71156f86": "Charger l’activité ignorée",
+  "c9df28d0ed60a48e": "Impossible d’en faire un fil normal",
+  "4a791f69eb18bcd7": "Ce fil a été déplacé ici via un lien limité",
+  "50f243621ea03356": "Son agent ne peut modifier que ce que {origin} a lancé ici et ne peut pas utiliser les liens de cette machine tant que vous n’en faites pas un fil normal.",
+  "028a5f6cf861a4da": "En faire un fil normal",
+  "cc93bcdd28a2223e": "Impossible d’annuler le déplacement",
+  "8f46ca44db8b107b": "Déplacement vers {machine} à la fin de ce tour",
+  "e7ba3939542e8ee1": "Déplacement vers {machine}…",
+  "f5845b85e968be0a": "Connexion à {machine}…",
+  "c3f86e567586e075": "Ce fil se poursuit sur {machine}",
+  "7417d72c5c18c78f": "Impossible de déplacer vers {machine}",
+  "b3da0064b6c4d977": "Envoyer un message le garde ici.",
+  "6de54bd779ddbea2": "Cette copie est en lecture seule.",
+  "00de64d19d985ed3": "Le garder ici",
+  "6ef05430a4278089": "Ouvrir sur {machine}",
+  "af227160f4ea1d2a": "Impossible de déplacer le fil.",
+  "f174b5d3c91658f9": "Le fil est déplacé avec sa conversation et son code, y compris les commits non poussés et les modifications non commitées. Cette copie passe en lecture seule.",
+  "a87c05459518cd4a": "Un message attend encore d’être envoyé depuis cet appareil. Envoyez-le ou supprimez-le d’abord.",
+  "7fa8a4d836b4d075": "Cette machine n’a aucune machine associée. Associez-en une dans les Paramètres de l’app de bureau ou du web.",
+  "8b07116d3502d01d": "Environnement non ajouté",
+  "01b15b01b63e66c4": "Ajoutez-le pour ouvrir ce fil.",
+  "8a9fd44539c96376": "{environment} est désactivé",
+  "cc4f72bc59354e2e": "Fil introuvable",
+  "ef9ea9003dc0a8db": "Activez-le pour ouvrir ce fil.",
+  "7016fc23e61e3575": "Il a peut-être été supprimé ou n’est pas sur {environment}.",
+  "1acc1aa4f6d58bd2": "Activer",
+  "64f95b70a04aef95": "Connexion à {environment}",
+  "d1c609a7014144ce": "Impossible de joindre {environment}",
+  "e23ad820b25becae": "Le fil s’ouvrira dès la connexion.",
+  "c8d660336f72b272": "Nouvelle tentative…",
+  "f8cfb0a4af931a49": "Favoris",
+  "ef04b61d1fb828c5": "{count, plural, one {Ouvrir la file d’attente, {count} message} other {Ouvrir la file d’attente, {count} messages}}",
+  "df81ee52b275f2cb": "Fil déplacé depuis",
+  "b5ff56c423bb517c": "Fil déplacé",
+  "fa7716793d9cd5e6": "depuis une autre machine",
+  "a0e0e2640219f1b0": "Choisir un projet",
+  "1f72a25fddc7ab59": "{share} du coût · {tokens} {n, plural, one {token} other {tokens}}",
+  "4ab74446797722c5": "{n, plural, one {{tokens} token écrit en cache} other {{tokens} tokens écrits en cache}}",
+  "dcd7939cdfa2b1d1": "aucun tarif connu · {tokens} {n, plural, one {token} other {tokens}}"
 }

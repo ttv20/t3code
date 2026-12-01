@@ -300,14 +300,20 @@ const ReviewFileNavigatorRow = function ReviewFileNavigatorRow(props: {
       >
         {file.path}
       </Text>
-      <View className="mt-1 flex-row gap-2">
-        <Text className="text-2xs font-t3-bold text-adaptive-emerald-700-300">
-          +{formatDiffCount(file.additions)}
-        </Text>
-        <Text className="text-2xs font-t3-bold text-adaptive-rose-700-300">
-          -{formatDiffCount(file.deletions)}
-        </Text>
-      </View>
+      {file.additions > 0 || file.deletions > 0 ? (
+        <View className="mt-1 flex-row gap-2">
+          {file.additions > 0 ? (
+            <Text className="text-2xs font-t3-bold text-adaptive-emerald-700-300">
+              +{formatDiffCount(file.additions)}
+            </Text>
+          ) : null}
+          {file.deletions > 0 ? (
+            <Text className="text-2xs font-t3-bold text-adaptive-rose-700-300">
+              −{formatDiffCount(file.deletions)}
+            </Text>
+          ) : null}
+        </View>
+      ) : null}
     </PaneListItem>
   );
 };
@@ -481,6 +487,8 @@ export function ReviewSheet(props: ReviewSheetProps) {
     setIsPullRefreshing(false);
   };
   const isRefreshing = isPullRefreshing || isSelectedSectionPending || areFilePatchesPending;
+  const isFallbackLoadingStatus =
+    selectedSection?.isLoading === true && selectedSection.diff === null && !error;
   // A refresh that starts programmatically adds its height to the native top inset and
   // subtracts it when it ends. If topContentInset changes in between, the inset ends up
   // short and the content sits under the header, so the fallback ScrollView starts over.
@@ -770,6 +778,11 @@ export function ReviewSheet(props: ReviewSheetProps) {
                   <NativeReviewDiffView
                     collapsable={false}
                     testID="review-native-diff-view"
+                    loadingFallback={
+                      <View style={contentStatusContainerStyle}>
+                        <ContentStatus loading detail={gt("Loading diff…")} />
+                      </View>
+                    }
                     refreshing={
                       isPullRefreshing || isSelectedSectionPending || areFilePatchesPending
                     }
@@ -818,8 +831,9 @@ export function ReviewSheet(props: ReviewSheetProps) {
               className="flex-1"
               refreshControl={
                 // Fallback and empty states need refresh controls; only Android has an explicit refresh menu.
+                // While "Loading diff…" shows, a second spinner above it would push it down.
                 <RefreshControl
-                  refreshing={isRefreshing}
+                  refreshing={isPullRefreshing || (isRefreshing && !isFallbackLoadingStatus)}
                   onRefresh={() => void handlePullToRefresh()}
                 />
               }
@@ -834,8 +848,7 @@ export function ReviewSheet(props: ReviewSheetProps) {
                     )}
                   />
                 )
-              ) : error && selectedSection.diff === null ? null : selectedSection.isLoading &&
-                selectedSection.diff === null ? (
+              ) : error && selectedSection.diff === null ? null : isFallbackLoadingStatus ? (
                 <ContentStatus loading detail={gt("Loading diff…")} />
               ) : parsedDiff.kind === "empty" ? (
                 <ContentStatus

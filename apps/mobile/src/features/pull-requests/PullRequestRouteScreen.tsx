@@ -1459,6 +1459,9 @@ function PullRequestFileRouteContent({ route }: PullRequestFileRouteProps) {
                 refreshing={result.refreshing}
                 onPullToRefresh={result.onPullRefresh}
                 style={StyleSheet.absoluteFill}
+                loadingFallback={
+                  <PullRequestReadStatus pending error={null} terminology={terminology} />
+                }
                 rowsJson={bridge.rowsJson}
                 themeJson={bridge.themeJson}
                 styleJson={bridge.styleJson}

@@ -60,9 +60,7 @@
   "030b98b5a873a78a": "Worktree pronto",
   "031a43a745f3478a": "Salvar arquivo",
   "031c40bcf99edc3f": "Carregando PDF...",
-  "032c2af56f844329": "{tokens} gravações de cache",
   "03382d081d7b67d2": "A chave pública DPoP gerada não é um ponto P-256 não comprimido.",
-  "033b171a794d21df": "{count, plural, one {Abrir fila, {count} mensagem} other {Abrir fila, {count} mensagens}}",
   "0356ab8716efe1e5": "Reiniciando e reconectando…",
   "035aab5e99159bd8": "{count, plural, one {… {hidden} caractere do meio não é exibido.} other {… {hidden} caracteres do meio não são exibidos.}} O texto termina com:",
   "035b0115bf807d00": "Mover para cima",
@@ -716,7 +714,7 @@
   "215994ea6db338ce": "{items} e {last}",
   "2159a4897d4a4d73": "{runtime, select, codex {Atualize a CLI do Codex para {version} ou mais recente para usar {names}.} other {Atualize o {providerName} para {version} ou mais recente para usar {names}.}}",
   "215fbed6f97db37d": "Travado",
-  "2172bc45e188ef06": "Executar",
+  "2172bc45e188ef06": "Reproduzir",
   "2177b9daf16f3d45": "Dados do site",
   "217e1e7b60469736": "Estado da issue, {state}",
   "21872f69ccbc711d": "Iniciando servidores MCP do {provider}",
@@ -974,7 +972,6 @@
   "2a3d2dc0ad92f7ce": "{count, plural, one {Tentou pedir {count} mesclagem de contexto} other {Tentou pedir {count} mesclagens de contexto}}",
   "2a4a08bcab31209e": "Em um horário",
   "2a546119bf3879ee": "Arquivar",
-  "2a57181a9d128463": "{share} do custo · {tokens} tokens",
   "2a61b633ec5035a5": "Nenhum agente ainda",
   "2a6969164260cdee": "Os pull requests não estão disponíveis para este projeto.",
   "2a708b0c5ffe07fe": "Ler diagnóstico de processos, histórico de recursos e totais de uso.",
@@ -1562,28 +1559,6 @@
   "454d991748636c68": "Não foi possível receber o stream do dispositivo. Reconecte para tentar novamente.",
   "456c34b313b115b5": "{size, plural, one {pilha de {size}} other {pilha de {size}}}",
   "456cf23af9550082": "O {provider} não lista mais o {model}. O ditado fica desativado até você escolher outro modelo.",
-  "459a156e0efc23f2": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "singular": "Um dispositivo aberto",
-        "other": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            {
-              "i": 3,
-              "k": "_gt_value_3",
-              "v": "v"
-            },
-            " dispositivos abertos"
-          ]
-        }
-      },
-      "t": "p"
-    }
-  },
   "45a94c724845ec1d": "Outras",
   "45aad6c8f5cc2158": "As execuções vão para",
   "45ab2f1cbdc47569": "Exibindo a saída do terminal.",
@@ -1816,7 +1791,6 @@
   "5138b228d63979fe": "Rótulo",
   "5142b3a21348886f": "Entrada",
   "5180a62fd93aac38": "Não está mais pareado",
-  "518ca475a032d313": "{terms} vinculados",
   "519cca2b702035a8": "Cancelada",
   "51a11a609473c784": "Descartar alterações?",
   "51a1a709a4972f7e": "Adiar até a renovação",
@@ -3051,7 +3025,6 @@
   "856771739a545cd9": "answer secret request",
   "856788740d1f9ab4": "{provider} não está autenticado. Abra as configurações de Controle de versão para ver as instruções de configuração.",
   "856812e7e1fc445e": "Chamadas de ferramentas no chat",
-  "856d33dd50059360": "{count, plural, one {{label}, {count} camada da pilha até '#'{number}} other {{label}, {count} camadas da pilha até '#'{number}}}",
   "8571e67ea1596019": "Continuou",
   "85728e592594c929": "Executar em",
   "857e92a89b6b6257": "{count, plural, one {Leu {count} arquivo} other {Leu {count} arquivos}}",
@@ -3670,28 +3643,6 @@
   "a1fcc064a5cece14": "Copiar thread",
   "a20b495b9e6f82b9": "Iniciando…",
   "a20d82a1341680de": "Trocar modelo",
-  "a210f8081a5d0e42": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "singular": "Uma aba aberta",
-        "other": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            {
-              "i": 3,
-              "k": "_gt_value_3",
-              "v": "v"
-            },
-            " abas abertas"
-          ]
-        }
-      },
-      "t": "p"
-    }
-  },
   "a22bd02596f10c6c": "Não foi possível salvar a conta do {provider}.",
   "a242fe71fb5f579e": "{count} KB",
   "a250feff5c1708bf": "Não foi possível restaurar o rascunho",
@@ -4232,7 +4183,6 @@
   "bb081b4501ebd5a7": "Enviar",
   "bb20729cac117bf8": "A ação de controle de versão ''{action}'' falhou durante a execução.",
   "bb2392ace5755e54": "A conexão caiu antes de isto terminar.",
-  "bb24a2960c689a20": "Esta thread não está disponível no snapshot móvel atual.",
   "bb279676d02c9773": "As gravações concluídas serão enviadas para {destination} para transcrição. Você pode voltar para Este dispositivo a qualquer momento.",
   "bb34eaf6ddc55a72": "Esta conta não tem limites de assinatura.",
   "bb4fc62e86e58898": "existe",
@@ -4569,7 +4519,6 @@
   "ca66dfd18b39496e": "Nova tarefa agendada",
   "ca91bde751481f6e": "Rota não encontrada",
   "ca958433a5eefdb2": "Nova thread em…",
-  "ca97b6934f016952": "A CPU está sobrecarregada (carga {load} em {cpuCount} núcleos).",
   "caabad88e067f9ef": "Pesquisando arquivos…",
   "cab70ed0237438ef": "Carregando a etapa…",
   "cad38c8893ab98e4": "Chave de API",
@@ -5612,7 +5561,6 @@
   "fa401f0a8315a530": "Caminho do webhook",
   "fa4dba951ad2aa73": "Diretório ZIP64 não suportado.",
   "fa7ad42d8043440e": "Voltar ao início",
-  "fa8c94215417c702": "sem taxas conhecidas · {tokens} tokens",
   "fa9012d7acfe1205": "Resolver conflitos",
   "fa957b46d53e473d": "Custom chat text size",
   "fa9fb00d3981d2f0": "O modelo solicitado não está disponível, então o seu padrão é usado.",
@@ -5864,5 +5812,116 @@
   "fdb76b85a4c28193": "Inclui símbolos Nerd Font",
   "77d16b9b4b86c88f": "Texto",
   "d3e95bb2b4934bbf": "Fonte",
-  "e6d2dc99ef49d071": "Fonte monoespaçada"
+  "e6d2dc99ef49d071": "Fonte monoespaçada",
+  "59dd8214466eb9f2": "Assunto",
+  "26aeccb614ec69f1": "Aceito",
+  "71b73be0c5a65a98": "Aceito para {machine}",
+  "7f7f6116f1c8f3a9": "Fechado",
+  "47d674b1232b75b5": "{count, plural, =1 {Pull requests buscados} other {Pull requests buscados {count} vezes}}",
+  "bd9130b2a7ca2500": "{count, plural, =1 {Tentou buscar pull requests} other {Tentou buscar pull requests {count} vezes}}",
+  "08b9f06856f3c309": "A CPU está sobrecarregada (carga {load} em {cpuCount, plural, one {{cpuCount} núcleo} other {{cpuCount} núcleos}}).",
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Buscando pull requests} completed {Pull requests buscados} failed {Falha ao buscar pull requests} declined {Busca de pull requests recusada} stopped {Busca de pull requests interrompida} other {Buscando pull requests}}",
+  "b06ef4b2859a190c": "Mover esta conversa",
+  "be8cbe3b104ce8c6": {
+    "t": "Branch",
+    "i": 1,
+    "d": {
+      "b": {
+        "singular": "Uma aba aberta",
+        "other": {
+          "t": "C2",
+          "i": 2,
+          "c": [
+            {
+              "i": 3,
+              "k": "_gt_value_3",
+              "v": "v"
+            },
+            " abas abertas"
+          ]
+        }
+      },
+      "t": "b"
+    }
+  },
+  "bf40ed08f61a3624": {
+    "t": "Branch",
+    "i": 1,
+    "d": {
+      "b": {
+        "singular": "Um dispositivo aberto",
+        "other": {
+          "t": "C2",
+          "i": 2,
+          "c": [
+            {
+              "i": 3,
+              "k": "_gt_value_3",
+              "v": "v"
+            },
+            " dispositivos abertos"
+          ]
+        }
+      },
+      "t": "b"
+    }
+  },
+  "a315f1af55e1949b": "Não foi possível carregar os comentários.",
+  "bf1d7ee7d6d7cea7": "Continuar em outra máquina",
+  "b3cfe4fe095a5725": "Ainda há uma mensagem aguardando envio neste dispositivo. Envie ou descarte-a primeiro.",
+  "5aa50c97d1573919": "Não foi possível iniciar a clonagem.",
+  "9f122f4c410241c0": "Mover",
+  "38785e57e9d383b9": "Adicionar projeto e mover",
+  "d686b4f94fa6c0cd": "{count, plural, one {{label}, {count} camada da pilha até '#'{number}} other {{label}, {count} camadas da pilha até '#'{number}}}",
+  "3f20afb36f9e7ad5": "Consultando as máquinas vinculadas…",
+  "16f8dc3158c3bb13": "Esta máquina não tem máquinas vinculadas.",
+  "fcfb0114ed50457b": "Ela se move com a conversa e o código, incluindo alterações sem commit. Esta cópia passa a ser somente leitura.",
+  "44c60318d5f90913": "Ainda não vinculada",
+  "63b5ce60561d68ac": "Este dispositivo não pode criar um vínculo em {machine}. Vincule-a nas Configurações em um dispositivo que possa.",
+  "8a86ede7e9633733": "Esta máquina ainda não está vinculada a {machine}. Ao mover a conversa, elas são vinculadas primeiro, com um código que este dispositivo cria lá. Escolha o que os agentes daqui podem fazer lá.",
+  "ebf7cdb4da8f6c59": "Não há projetos disponíveis nesta máquina.",
+  "e4e02a383f25eee8": "Vincular e mover",
+  "f857fb59247dda45": "Mover esta conversa para outra máquina?",
+  "6b2743e5e1d65c18": "Somente quem pode executar agentes nesta máquina pode mover a conversa ou recusar.",
+  "4c31c24e9cbabe31": "Fork de {title}",
+  "0c15d90f20cb2f51": "Carregando atividade ignorada…",
+  "65ae00fc71156f86": "Carregar atividade ignorada",
+  "c9df28d0ed60a48e": "Não foi possível torná-la uma conversa normal",
+  "4a791f69eb18bcd7": "Esta conversa foi movida para cá por um vínculo limitado",
+  "50f243621ea03356": "O agente só pode alterar o que {origin} iniciou aqui e não pode usar os vínculos desta máquina até que você a torne uma conversa normal.",
+  "028a5f6cf861a4da": "Tornar uma conversa normal",
+  "cc93bcdd28a2223e": "Não foi possível cancelar a movimentação",
+  "8f46ca44db8b107b": "Será movida para {machine} quando este turno terminar",
+  "e7ba3939542e8ee1": "Movendo para {machine}…",
+  "f5845b85e968be0a": "Conectando a {machine}…",
+  "c3f86e567586e075": "Esta thread continua em {machine}",
+  "7417d72c5c18c78f": "Não foi possível mover para {machine}",
+  "b3da0064b6c4d977": "Enviar uma mensagem a mantém aqui.",
+  "6de54bd779ddbea2": "Esta cópia é somente leitura.",
+  "00de64d19d985ed3": "Manter aqui",
+  "6ef05430a4278089": "Abrir em {machine}",
+  "af227160f4ea1d2a": "Não foi possível mover a thread.",
+  "f174b5d3c91658f9": "A thread é movida com a conversa e o código, incluindo commits que você não enviou e alterações não commitadas. Esta cópia passa a ser somente leitura.",
+  "a87c05459518cd4a": "Ainda há uma mensagem aguardando envio neste dispositivo. Envie ou descarte-a primeiro.",
+  "7fa8a4d836b4d075": "Esta máquina não tem máquinas vinculadas. Vincule uma em Configurações no desktop ou na web.",
+  "8b07116d3502d01d": "Ambiente não adicionado",
+  "01b15b01b63e66c4": "Adicione-o para abrir esta thread.",
+  "8a9fd44539c96376": "{environment} está desativado",
+  "cc4f72bc59354e2e": "Thread não encontrada",
+  "ef9ea9003dc0a8db": "Ative-o para abrir esta thread.",
+  "7016fc23e61e3575": "Ela pode ter sido excluída ou não estar em {environment}.",
+  "1acc1aa4f6d58bd2": "Ativar",
+  "64f95b70a04aef95": "Conectando a {environment}",
+  "d1c609a7014144ce": "Não foi possível alcançar {environment}",
+  "e23ad820b25becae": "A thread abre quando a conexão for feita.",
+  "c8d660336f72b272": "Tentando novamente…",
+  "f8cfb0a4af931a49": "Favoritos",
+  "ef04b61d1fb828c5": "{count, plural, one {Abrir fila, {count} mensagem} other {Abrir fila, {count} mensagens}}",
+  "df81ee52b275f2cb": "Thread movida de",
+  "b5ff56c423bb517c": "Thread movida",
+  "fa7716793d9cd5e6": "de outra máquina",
+  "a0e0e2640219f1b0": "Escolha um projeto",
+  "1f72a25fddc7ab59": "{share} do custo · {tokens} {n, plural, one {token} other {tokens}}",
+  "4ab74446797722c5": "{n, plural, one {{tokens} token gravado em cache} other {{tokens} tokens gravados em cache}}",
+  "dcd7939cdfa2b1d1": "sem taxas conhecidas · {tokens} {n, plural, one {token} other {tokens}}"
 }

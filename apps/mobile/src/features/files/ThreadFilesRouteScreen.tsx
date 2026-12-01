@@ -1,4 +1,5 @@
 import { mediaFileReference } from "@t3tools/client-runtime/media-reference";
+import type { MediaActionsSource } from "../../lib/mediaActionsSource";
 import { resolveFilesystemReadAccess } from "@t3tools/client-runtime/state/filesystem";
 import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
 import {
@@ -45,8 +46,6 @@ import { attachmentTextAtom, noAttachmentText } from "../../lib/attachmentDocume
 import { ScreenContent } from "../../components/ui/ScreenContent";
 import { useContentTopInset } from "../../components/ui/useBarInset";
 import { copyTextWithHaptic } from "../../lib/copyTextWithHaptic";
-import { isPdfFile } from "../../lib/filePreview";
-import { type MediaActionsSource } from "../../lib/mediaActionsSource";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import { useUniwindTheme } from "../../lib/useUniwindTheme";
 import type { MediaVideoPreviewSource } from "../../lib/videoPreviewSource";
@@ -1003,7 +1002,8 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
             onPress: () => copyTextWithHaptic(fileContents),
           } as const)
         : null,
-      isPdfFile({ name: relativePath }) && previewUri !== null
+      // A workspace path is literal: # and ? belong to the file name, not to a URL.
+      filePreviewKind({ name: relativePath }) === "pdf" && previewUri !== null
         ? ({
             id: "open-pdf",
             title: gt("Open PDF"),

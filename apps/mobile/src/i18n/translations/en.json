@@ -60,9 +60,7 @@
   "030b98b5a873a78a": "Worktree ready",
   "031a43a745f3478a": "Save file",
   "031c40bcf99edc3f": "Loading PDF...",
-  "032c2af56f844329": "{tokens} cache writes",
   "03382d081d7b67d2": "Generated DPoP public key is not an uncompressed P-256 point.",
-  "033b171a794d21df": "{count, plural, other {Open queue, {count} messages}}",
   "0356ab8716efe1e5": "Restarting and reconnecting…",
   "035aab5e99159bd8": "{count, plural, one {… {hidden} character in the middle is not shown.} other {… {hidden} characters in the middle are not shown.}} The text ends with:",
   "035b0115bf807d00": "Move up",
@@ -978,7 +976,6 @@
   "2a3d2dc0ad92f7ce": "{count, plural, one {Tried to request {count} context merge} other {Tried to request {count} context merges}}",
   "2a4a08bcab31209e": "At a time",
   "2a546119bf3879ee": "Archive",
-  "2a57181a9d128463": "{share} of cost · {tokens} tokens",
   "2a61b633ec5035a5": "No agents yet",
   "2a6969164260cdee": "Pull requests are unavailable for this project.",
   "2a708b0c5ffe07fe": "Read process diagnostics, resource history, and usage totals.",
@@ -1566,28 +1563,6 @@
   "454d991748636c68": "Could not receive the device stream. Reconnect to try again.",
   "456c34b313b115b5": "{size, plural, one {stack of {size}} other {stack of {size}}}",
   "456cf23af9550082": "{provider} no longer lists {model}. Dictation stays off until you choose another model.",
-  "459a156e0efc23f2": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "singular": "One device open",
-        "other": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            {
-              "i": 3,
-              "k": "_gt_value_3",
-              "v": "v"
-            },
-            " devices open"
-          ]
-        }
-      },
-      "t": "p"
-    }
-  },
   "45a94c724845ec1d": "Other",
   "45aad6c8f5cc2158": "Runs go to",
   "45ab2f1cbdc47569": "Viewing terminal output.",
@@ -1820,7 +1795,6 @@
   "5138b228d63979fe": "Label",
   "5142b3a21348886f": "Input",
   "5180a62fd93aac38": "No longer paired",
-  "518ca475a032d313": "Linked {terms}",
   "519cca2b702035a8": "Cancelled",
   "51a11a609473c784": "Discard changes?",
   "51a1a709a4972f7e": "Snooze until reset",
@@ -3056,7 +3030,6 @@
   "856771739a545cd9": "answer secret request",
   "856788740d1f9ab4": "{provider} is not authenticated. Open Source Control settings for setup guidance.",
   "856812e7e1fc445e": "Tool calls in chat",
-  "856d33dd50059360": "{count, plural, one {{label}, {count} stack layers through '#'{number}} other {{label}, {count} stack layers through '#'{number}}}",
   "8571e67ea1596019": "Continued",
   "85728e592594c929": "Run in",
   "857e92a89b6b6257": "{count, plural, one {Read {count} file} other {Read {count} files}}",
@@ -3676,28 +3649,6 @@
   "a1fcc064a5cece14": "Copy thread",
   "a20b495b9e6f82b9": "Starting…",
   "a20d82a1341680de": "Switch model",
-  "a210f8081a5d0e42": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "singular": "One tab open",
-        "other": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            {
-              "i": 3,
-              "k": "_gt_value_3",
-              "v": "v"
-            },
-            " tabs open"
-          ]
-        }
-      },
-      "t": "p"
-    }
-  },
   "a22bd02596f10c6c": "Could not save the {provider} account.",
   "a242fe71fb5f579e": "{count} KB",
   "a250feff5c1708bf": "Could not restore draft",
@@ -4240,7 +4191,6 @@
   "bb081b4501ebd5a7": "Send",
   "bb20729cac117bf8": "Source control action ''{action}'' failed during execution.",
   "bb2392ace5755e54": "The connection dropped before this finished.",
-  "bb24a2960c689a20": "This thread is not available in the current mobile snapshot.",
   "bb279676d02c9773": "Finished recordings will be sent to {destination} for transcription. You can switch back to This device at any time.",
   "bb34eaf6ddc55a72": "This account has no subscription limits.",
   "bb4fc62e86e58898": "exists",
@@ -4577,7 +4527,6 @@
   "ca66dfd18b39496e": "New scheduled task",
   "ca91bde751481f6e": "Route not found",
   "ca958433a5eefdb2": "New thread in…",
-  "ca97b6934f016952": "Its CPU is overloaded (load {load} on {cpuCount} cores).",
   "caabad88e067f9ef": "Searching files…",
   "cab70ed0237438ef": "Loading the step…",
   "cad38c8893ab98e4": "API key",
@@ -5620,7 +5569,6 @@
   "fa401f0a8315a530": "Webhook path",
   "fa4dba951ad2aa73": "Unsupported ZIP64 directory.",
   "fa7ad42d8043440e": "Return home",
-  "fa8c94215417c702": "no known rates · {tokens} tokens",
   "fa9012d7acfe1205": "Resolve conflicts",
   "fa957b46d53e473d": "Custom chat text size",
   "fa9fb00d3981d2f0": "The requested model is not available, so your default is used.",
@@ -5872,5 +5820,116 @@
   "fdb76b85a4c28193": "Includes Nerd Font symbols",
   "77d16b9b4b86c88f": "Text",
   "d3e95bb2b4934bbf": "Font",
-  "e6d2dc99ef49d071": "Monospace font"
+  "e6d2dc99ef49d071": "Monospace font",
+  "59dd8214466eb9f2": "About",
+  "26aeccb614ec69f1": "Accepted",
+  "71b73be0c5a65a98": "Accepted for {machine}",
+  "7f7f6116f1c8f3a9": "Closed",
+  "47d674b1232b75b5": "{count, plural, =1 {Searched pull requests} other {Searched pull requests {count} times}}",
+  "bd9130b2a7ca2500": "{count, plural, =1 {Tried to search pull requests} other {Tried to search pull requests {count} times}}",
+  "08b9f06856f3c309": "Its CPU is overloaded (load {load} on {cpuCount, plural, one {{cpuCount} core} other {{cpuCount} cores}}).",
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Searching pull requests} completed {Searched pull requests} failed {Failed to search pull requests} declined {Declined to search pull requests} stopped {Stopped searching pull requests} other {Searching pull requests}}",
+  "b06ef4b2859a190c": "Move this thread",
+  "be8cbe3b104ce8c6": {
+    "t": "Branch",
+    "i": 1,
+    "d": {
+      "b": {
+        "singular": "One tab open",
+        "other": {
+          "t": "C2",
+          "i": 2,
+          "c": [
+            {
+              "i": 3,
+              "k": "_gt_value_3",
+              "v": "v"
+            },
+            " tabs open"
+          ]
+        }
+      },
+      "t": "b"
+    }
+  },
+  "bf40ed08f61a3624": {
+    "t": "Branch",
+    "i": 1,
+    "d": {
+      "b": {
+        "singular": "One device open",
+        "other": {
+          "t": "C2",
+          "i": 2,
+          "c": [
+            {
+              "i": 3,
+              "k": "_gt_value_3",
+              "v": "v"
+            },
+            " devices open"
+          ]
+        }
+      },
+      "t": "b"
+    }
+  },
+  "a315f1af55e1949b": "Comments could not be loaded.",
+  "bf1d7ee7d6d7cea7": "Continue on another machine",
+  "b3cfe4fe095a5725": "A message is still waiting to send from this device. Send or discard it first.",
+  "5aa50c97d1573919": "Could not start the clone.",
+  "9f122f4c410241c0": "Move",
+  "38785e57e9d383b9": "Add project and move",
+  "d686b4f94fa6c0cd": "{count, plural, one {{label}, {count} stack layer through '#'{number}} other {{label}, {count} stack layers through '#'{number}}}",
+  "3f20afb36f9e7ad5": "Asking linked machines…",
+  "16f8dc3158c3bb13": "This machine has no linked machines.",
+  "fcfb0114ed50457b": "It moves with its conversation and its code, uncommitted changes included. This copy becomes read-only.",
+  "44c60318d5f90913": "Not linked yet",
+  "63b5ce60561d68ac": "This device may not create a link on {machine}. Link it from Settings on a device that can.",
+  "8a86ede7e9633733": "This machine is not linked to {machine} yet. Moving the thread links them first, with a code this device creates there. Choose what agents here may do there.",
+  "ebf7cdb4da8f6c59": "No project is available on this machine.",
+  "e4e02a383f25eee8": "Link and move",
+  "f857fb59247dda45": "Move this thread to another machine?",
+  "6b2743e5e1d65c18": "Only someone who can run agents on this machine can move it or decline.",
+  "4c31c24e9cbabe31": "{title} fork",
+  "0c15d90f20cb2f51": "Loading skipped activity…",
+  "65ae00fc71156f86": "Load skipped activity",
+  "c9df28d0ed60a48e": "Could not make it a normal thread",
+  "4a791f69eb18bcd7": "This thread was moved here over a limited link",
+  "50f243621ea03356": "Its agent can change only what {origin} started here and cannot use this machine's links, until you make it a normal thread.",
+  "028a5f6cf861a4da": "Make it a normal thread",
+  "cc93bcdd28a2223e": "Could not cancel the move",
+  "8f46ca44db8b107b": "Moving to {machine} when this turn ends",
+  "e7ba3939542e8ee1": "Moving to {machine}…",
+  "f5845b85e968be0a": "Connecting to {machine}…",
+  "c3f86e567586e075": "This thread continues on {machine}",
+  "7417d72c5c18c78f": "Could not move to {machine}",
+  "b3da0064b6c4d977": "Sending a message keeps it here instead.",
+  "6de54bd779ddbea2": "This copy is read-only.",
+  "00de64d19d985ed3": "Keep it here",
+  "6ef05430a4278089": "Open on {machine}",
+  "af227160f4ea1d2a": "Could not move the thread.",
+  "f174b5d3c91658f9": "The thread moves with its conversation and its code, including commits you have not pushed and uncommitted changes. This copy becomes read-only.",
+  "a87c05459518cd4a": "A message is still waiting to send from this device. Send or discard it first.",
+  "7fa8a4d836b4d075": "This machine has no linked machines. Link one in Settings on desktop or web.",
+  "8b07116d3502d01d": "Environment not added",
+  "01b15b01b63e66c4": "Add it to open this thread.",
+  "8a9fd44539c96376": "{environment} is switched off",
+  "cc4f72bc59354e2e": "Thread not found",
+  "ef9ea9003dc0a8db": "Turn it on to open this thread.",
+  "7016fc23e61e3575": "It may be deleted or not on {environment}.",
+  "1acc1aa4f6d58bd2": "Turn on",
+  "64f95b70a04aef95": "Connecting to {environment}",
+  "d1c609a7014144ce": "Can't reach {environment}",
+  "e23ad820b25becae": "The thread opens once it connects.",
+  "c8d660336f72b272": "Retrying…",
+  "f8cfb0a4af931a49": "Favorites",
+  "ef04b61d1fb828c5": "{count, plural, one {Open queue, {count} message} other {Open queue, {count} messages}}",
+  "df81ee52b275f2cb": "Thread moved from",
+  "b5ff56c423bb517c": "Thread moved",
+  "fa7716793d9cd5e6": "from another machine",
+  "a0e0e2640219f1b0": "Choose a project",
+  "1f72a25fddc7ab59": "{share} of cost · {tokens} {n, plural, one {token} other {tokens}}",
+  "4ab74446797722c5": "{n, plural, one {{tokens} token written to cache} other {{tokens} tokens written to cache}}",
+  "dcd7939cdfa2b1d1": "no known rates · {tokens} {n, plural, one {token} other {tokens}}"
 }

@@ -2,7 +2,7 @@ import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@t3tools/contracts
 import { useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { act, render } from "../test/render";
+import { act, render, stubGlobal } from "../test/render";
 
 const state = vi.hoisted(() => ({
   settings: null as ClientSettings | null,
@@ -53,6 +53,23 @@ async function changePreferences(patch: Partial<ClientSettings>) {
 const portalText = () => document.querySelector('[data-testid="portal-label"]')?.textContent;
 
 describe("interface language in the document and portals", () => {
+  it("uses the desktop system language even when Chromium reports English", async () => {
+    using _preferences = setup({ interfaceLanguage: "system" });
+    using _languages = vi.spyOn(navigator, "languages", "get").mockReturnValue(["en-US"]);
+    using _desktop = stubGlobal("desktopBridge", {
+      getPreferredSystemLanguages: () => ["he-IL"],
+    });
+    // The language fixture has no navigation.
+    await using _screen = await render(
+      <UiLanguageProvider>
+        <PortalLabel />
+      </UiLanguageProvider>,
+      { router: false },
+    );
+    expect(portalText()).toBe("הגדרות");
+    expect(document.documentElement.dir).toBe("rtl");
+  });
+
   it.each([
     ["he-IL", "he", "הגדרות", "rtl"],
     ["ar-SA", "ar", "الإعدادات", "rtl"],

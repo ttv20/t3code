@@ -60,9 +60,7 @@
   "030b98b5a873a78a": "Worktree:n är redo",
   "031a43a745f3478a": "Spara fil",
   "031c40bcf99edc3f": "Läser in PDF...",
-  "032c2af56f844329": "{tokens} cacheskrivningar",
   "03382d081d7b67d2": "Den genererade offentliga DPoP-nyckeln är inte en okomprimerad P-256-punkt.",
-  "033b171a794d21df": "{count, plural, one {Öppna kön, {count} meddelande} other {Öppna kön, {count} meddelanden}}",
   "0356ab8716efe1e5": "Startar om och återansluter…",
   "035aab5e99159bd8": "{count, plural, one {… {hidden} tecken i mitten visas inte.} other {… {hidden} tecken i mitten visas inte.}} Texten slutar med:",
   "035b0115bf807d00": "Flytta upp",
@@ -978,7 +976,6 @@
   "2a3d2dc0ad92f7ce": "{count, plural, one {Försökte begära {count} kontextsammanslagning} other {Försökte begära {count} kontextsammanslagningar}}",
   "2a4a08bcab31209e": "Vid en tid",
   "2a546119bf3879ee": "Arkiv",
-  "2a57181a9d128463": "{share} av kostnaden · {tokens} token",
   "2a61b633ec5035a5": "Inga agenter än",
   "2a6969164260cdee": "Pull requests är inte tillgängliga för det här projektet.",
   "2a708b0c5ffe07fe": "Läsa processdiagnostik, resurshistorik och användningstotaler.",
@@ -1566,28 +1563,6 @@
   "454d991748636c68": "Kunde inte ta emot enhetens ström. Återanslut för att försöka igen.",
   "456c34b313b115b5": "{size, plural, one {stack med {size}} other {stack med {size}}}",
   "456cf23af9550082": "{provider} listar inte längre {model}. Diktering är avstängd tills du väljer en annan modell.",
-  "459a156e0efc23f2": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "singular": "En enhet öppen",
-        "other": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            {
-              "i": 3,
-              "k": "_gt_value_3",
-              "v": "v"
-            },
-            " enheter öppna"
-          ]
-        }
-      },
-      "t": "p"
-    }
-  },
   "45a94c724845ec1d": "Övrigt",
   "45aad6c8f5cc2158": "Körningar hamnar i",
   "45ab2f1cbdc47569": "Visar terminalutdata.",
@@ -1820,7 +1795,6 @@
   "5138b228d63979fe": "Etikett",
   "5142b3a21348886f": "Indata",
   "5180a62fd93aac38": "Inte längre parkopplad",
-  "518ca475a032d313": "Länkade {terms}",
   "519cca2b702035a8": "Avbruten",
   "51a11a609473c784": "Kasta ändringarna?",
   "51a1a709a4972f7e": "Snooza till återställning",
@@ -3055,7 +3029,6 @@
   "856771739a545cd9": "answer secret request",
   "856788740d1f9ab4": "{provider} är inte autentiserad. Öppna inställningarna för versionshantering för hjälp med konfigurationen.",
   "856812e7e1fc445e": "Verktygsanrop i chatten",
-  "856d33dd50059360": "{count, plural, one {{label}, {count} stacklager till och med '#'{number}} other {{label}, {count} stacklager till och med '#'{number}}}",
   "8571e67ea1596019": "Fortsatte",
   "85728e592594c929": "Kör i",
   "857e92a89b6b6257": "{count, plural, one {Läste {count} fil} other {Läste {count} filer}}",
@@ -3674,28 +3647,6 @@
   "a1fcc064a5cece14": "Kopiera tråd",
   "a20b495b9e6f82b9": "Startar…",
   "a20d82a1341680de": "Byt modell",
-  "a210f8081a5d0e42": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "singular": "En flik öppen",
-        "other": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            {
-              "i": 3,
-              "k": "_gt_value_3",
-              "v": "v"
-            },
-            " flikar öppna"
-          ]
-        }
-      },
-      "t": "p"
-    }
-  },
   "a22bd02596f10c6c": "Kunde inte spara {provider}-kontot.",
   "a242fe71fb5f579e": "{count} kB",
   "a250feff5c1708bf": "Kunde inte återställa utkastet",
@@ -4238,7 +4189,6 @@
   "bb081b4501ebd5a7": "Skicka",
   "bb20729cac117bf8": "Versionshanteringsåtgärden ”{action}” misslyckades under körningen.",
   "bb2392ace5755e54": "Anslutningen bröts innan det här blev klart.",
-  "bb24a2960c689a20": "Tråden är inte tillgänglig i den aktuella mobilögonblicksbilden.",
   "bb279676d02c9773": "Färdiga inspelningar skickas till {destination} för transkribering. Du kan byta tillbaka till Den här enheten när som helst.",
   "bb34eaf6ddc55a72": "Det här kontot har inga prenumerationsgränser.",
   "bb4fc62e86e58898": "finns",
@@ -4575,7 +4525,6 @@
   "ca66dfd18b39496e": "Ny schemalagd uppgift",
   "ca91bde751481f6e": "Sidan hittades inte",
   "ca958433a5eefdb2": "Ny tråd i…",
-  "ca97b6934f016952": "Processorn är överbelastad (belastning {load} på {cpuCount} kärnor).",
   "caabad88e067f9ef": "Söker filer…",
   "cab70ed0237438ef": "Läser in steget…",
   "cad38c8893ab98e4": "API-nyckel",
@@ -5618,7 +5567,6 @@
   "fa401f0a8315a530": "Webhook-sökväg",
   "fa4dba951ad2aa73": "ZIP64-katalogen stöds inte.",
   "fa7ad42d8043440e": "Gå till start",
-  "fa8c94215417c702": "inga kända priser · {tokens} token",
   "fa9012d7acfe1205": "Lös konflikter",
   "fa957b46d53e473d": "Custom chat text size",
   "fa9fb00d3981d2f0": "Den begärda modellen är inte tillgänglig, så din standard används.",
@@ -5870,5 +5818,116 @@
   "fdb76b85a4c28193": "Innehåller Nerd Font-symboler",
   "77d16b9b4b86c88f": "Text",
   "d3e95bb2b4934bbf": "Typsnitt",
-  "e6d2dc99ef49d071": "Teckensnitt med fast bredd"
+  "e6d2dc99ef49d071": "Teckensnitt med fast bredd",
+  "59dd8214466eb9f2": "Ämne",
+  "26aeccb614ec69f1": "Godkänd",
+  "71b73be0c5a65a98": "Godkänd för {machine}",
+  "7f7f6116f1c8f3a9": "Stängd",
+  "47d674b1232b75b5": "{count, plural, =1 {Sökte efter pull requests} other {Sökte efter pull requests {count} gånger}}",
+  "bd9130b2a7ca2500": "{count, plural, =1 {Försökte söka efter pull requests} other {Försökte söka efter pull requests {count} gånger}}",
+  "08b9f06856f3c309": "Processorn är överbelastad (belastning {load} på {cpuCount, plural, one {{cpuCount} kärna} other {{cpuCount} kärnor}}).",
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Söker efter pull requests} completed {Sökte efter pull requests} failed {Det gick inte att söka efter pull requests} declined {Sökning efter pull requests nekades} stopped {Sökning efter pull requests stoppades} other {Söker efter pull requests}}",
+  "b06ef4b2859a190c": "Flytta den här tråden",
+  "be8cbe3b104ce8c6": {
+    "t": "Branch",
+    "i": 1,
+    "d": {
+      "b": {
+        "singular": "En flik öppen",
+        "other": {
+          "t": "C2",
+          "i": 2,
+          "c": [
+            {
+              "i": 3,
+              "k": "_gt_value_3",
+              "v": "v"
+            },
+            " flikar öppna"
+          ]
+        }
+      },
+      "t": "b"
+    }
+  },
+  "bf40ed08f61a3624": {
+    "t": "Branch",
+    "i": 1,
+    "d": {
+      "b": {
+        "singular": "En enhet öppen",
+        "other": {
+          "t": "C2",
+          "i": 2,
+          "c": [
+            {
+              "i": 3,
+              "k": "_gt_value_3",
+              "v": "v"
+            },
+            " enheter öppna"
+          ]
+        }
+      },
+      "t": "b"
+    }
+  },
+  "a315f1af55e1949b": "Kommentarerna kunde inte läsas in.",
+  "bf1d7ee7d6d7cea7": "Fortsätt på en annan dator",
+  "b3cfe4fe095a5725": "Ett meddelande väntar fortfarande på att skickas från den här enheten. Skicka eller kasta det först.",
+  "5aa50c97d1573919": "Det gick inte att starta kloningen.",
+  "9f122f4c410241c0": "Flytta",
+  "38785e57e9d383b9": "Lägg till projekt och flytta",
+  "d686b4f94fa6c0cd": "{count, plural, one {{label}, {count} stacklager till och med '#'{number}} other {{label}, {count} stacklager till och med '#'{number}}}",
+  "3f20afb36f9e7ad5": "Frågar länkade datorer…",
+  "16f8dc3158c3bb13": "Den här maskinen har inga länkade maskiner.",
+  "fcfb0114ed50457b": "Den flyttas med sin konversation och sin kod, även ändringar som inte har committats. Den här kopian blir skrivskyddad.",
+  "44c60318d5f90913": "Inte länkad än",
+  "63b5ce60561d68ac": "Den här enheten får inte skapa en länk på {machine}. Länka den från Inställningar på en enhet som får.",
+  "8a86ede7e9633733": "Den här maskinen är inte länkad till {machine} än. När tråden flyttas länkas de först, med en kod som den här enheten skapar där. Välj vad agenter här får göra där.",
+  "ebf7cdb4da8f6c59": "Det finns inget tillgängligt projekt på den här maskinen.",
+  "e4e02a383f25eee8": "Länka och flytta",
+  "f857fb59247dda45": "Flytta den här tråden till en annan maskin?",
+  "6b2743e5e1d65c18": "Bara den som kan köra agenter på den här datorn kan flytta tråden eller avböja.",
+  "4c31c24e9cbabe31": "Fork av {title}",
+  "0c15d90f20cb2f51": "Läser in överhoppad aktivitet…",
+  "65ae00fc71156f86": "Läs in överhoppad aktivitet",
+  "c9df28d0ed60a48e": "Det gick inte att göra den till en vanlig tråd",
+  "4a791f69eb18bcd7": "Den här tråden flyttades hit via en begränsad länk",
+  "50f243621ea03356": "Agenten kan bara ändra det som {origin} startade här och kan inte använda den här maskinens länkar förrän du gör den till en vanlig tråd.",
+  "028a5f6cf861a4da": "Gör till vanlig tråd",
+  "cc93bcdd28a2223e": "Det gick inte att avbryta flytten",
+  "8f46ca44db8b107b": "Flyttas till {machine} när den här omgången är klar",
+  "e7ba3939542e8ee1": "Flyttas till {machine}…",
+  "f5845b85e968be0a": "Ansluter till {machine}…",
+  "c3f86e567586e075": "Den här tråden fortsätter på {machine}",
+  "7417d72c5c18c78f": "Det gick inte att flytta till {machine}",
+  "b3da0064b6c4d977": "Om du skickar ett meddelande stannar den här i stället.",
+  "6de54bd779ddbea2": "Den här kopian är skrivskyddad.",
+  "00de64d19d985ed3": "Behåll den här",
+  "6ef05430a4278089": "Öppna på {machine}",
+  "af227160f4ea1d2a": "Det gick inte att flytta tråden.",
+  "f174b5d3c91658f9": "Tråden flyttas med sin konversation och sin kod, inklusive commits som du inte har pushat och ändringar som inte är committade. Den här kopian blir skrivskyddad.",
+  "a87c05459518cd4a": "Ett meddelande väntar fortfarande på att skickas från den här enheten. Skicka eller ta bort det först.",
+  "7fa8a4d836b4d075": "Den här datorn har inga länkade datorer. Länka en i Inställningar på datorn eller webben.",
+  "8b07116d3502d01d": "Miljön är inte tillagd",
+  "01b15b01b63e66c4": "Lägg till den för att öppna tråden.",
+  "8a9fd44539c96376": "{environment} är avstängd",
+  "cc4f72bc59354e2e": "Tråden hittades inte",
+  "ef9ea9003dc0a8db": "Slå på den för att öppna tråden.",
+  "7016fc23e61e3575": "Den kan vara borttagen eller inte finnas på {environment}.",
+  "1acc1aa4f6d58bd2": "Slå på",
+  "64f95b70a04aef95": "Ansluter till {environment}",
+  "d1c609a7014144ce": "Kan inte nå {environment}",
+  "e23ad820b25becae": "Tråden öppnas när anslutningen är klar.",
+  "c8d660336f72b272": "Försöker igen…",
+  "f8cfb0a4af931a49": "Favoriter",
+  "ef04b61d1fb828c5": "{count, plural, one {Öppna kön, {count} meddelande} other {Öppna kön, {count} meddelanden}}",
+  "df81ee52b275f2cb": "Tråd flyttad från",
+  "b5ff56c423bb517c": "Tråd flyttad",
+  "fa7716793d9cd5e6": "från en annan dator",
+  "a0e0e2640219f1b0": "Välj ett projekt",
+  "1f72a25fddc7ab59": "{share} av kostnaden · {tokens} token",
+  "4ab74446797722c5": "{n, plural, one {{tokens} token skriven till cachen} other {{tokens} token skrivna till cachen}}",
+  "dcd7939cdfa2b1d1": "inga kända priser · {tokens} token"
 }
