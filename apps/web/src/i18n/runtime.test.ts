@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-const settings = vi.hoisted(() => ({ language: "system" }));
+const settings = vi.hoisted(() => ({ interfaceLanguage: "system" }));
 
 vi.mock("gt-react", () => ({
   getTranslationsSnapshot: async (locale: string) => ({ [locale]: { greeting: locale } }),
@@ -39,7 +39,7 @@ describe("startI18n", () => {
   ])(
     "with language %s, browser languagechange selects %s",
     async (language, locale, formatting) => {
-      settings.language = language;
+      settings.interfaceLanguage = language;
       const { getI18nSnapshot, startI18n, whenLocaleReady } = await import("./runtime");
       startI18n();
       await whenLocaleReady();
