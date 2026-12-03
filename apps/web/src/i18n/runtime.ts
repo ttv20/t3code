@@ -8,21 +8,31 @@ import { setActiveLocale } from "./messages";
 export interface I18nSnapshot {
   readonly locale: string;
   readonly formattingLocale: string | undefined;
+  readonly translations: Awaited<ReturnType<typeof getTranslationsSnapshot>>;
 }
 
 const listeners = new Set<() => void>();
-let snapshot: I18nSnapshot = { locale: DEFAULT_LOCALE, formattingLocale: undefined };
+let snapshot: I18nSnapshot = {
+  locale: DEFAULT_LOCALE,
+  formattingLocale: undefined,
+  translations: {},
+};
 let requestedLocale: ReturnType<typeof resolveWebLocaleSelection> = {
   catalogLocale: DEFAULT_LOCALE,
   formattingLocale: undefined,
 };
 
-function activateLocale(locale: string): void {
+function activateLocale(locale: string, translations: I18nSnapshot["translations"]): void {
   if (requestedLocale.catalogLocale !== locale) return;
   const { formattingLocale } = requestedLocale;
-  if (snapshot.locale === locale && snapshot.formattingLocale === formattingLocale) return;
-  snapshot = { locale, formattingLocale };
-  setActiveLocale(locale);
+  if (
+    snapshot.locale === locale &&
+    snapshot.formattingLocale === formattingLocale &&
+    (snapshot.translations[locale] !== undefined || translations[locale] === undefined)
+  )
+    return;
+  snapshot = { locale, formattingLocale, translations };
+  setActiveLocale(locale, translations[locale]);
   for (const listener of listeners) listener();
 }
 
@@ -51,8 +61,10 @@ export function startI18n(): void {
  */
 export function whenLocaleReady(): Promise<void> {
   const locale = requestedLocale.catalogLocale;
-  const activate = () => activateLocale(locale);
-  return getTranslationsSnapshot(locale).then(activate, activate);
+  return getTranslationsSnapshot(locale).then(
+    (translations) => activateLocale(locale, translations),
+    () => activateLocale(locale, {}),
+  );
 }
 
 export function subscribeI18n(listener: () => void): () => void {

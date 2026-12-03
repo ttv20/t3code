@@ -1,5 +1,5 @@
 import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@t3tools/contracts/settings";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { act, render, stubGlobal } from "../test/render";
@@ -7,9 +7,15 @@ import { act, render, stubGlobal } from "../test/render";
 const state = vi.hoisted(() => ({
   settings: null as ClientSettings | null,
   listeners: new Set<() => void>(),
+  runtimeListeners: new Set<() => void>(),
 }));
 
 vi.mock("./hooks/useSettings", () => ({
+  getClientSettings: () => state.settings!,
+  subscribeClientSettings: (listener: () => void) => {
+    state.runtimeListeners.add(listener);
+    return () => state.runtimeListeners.delete(listener);
+  },
   useClientSettings: (selector: (settings: ClientSettings) => unknown) => {
     const settings = useSyncExternalStore(
       (listener) => {
@@ -26,6 +32,8 @@ vi.mock("./hooks/useSettings", () => ({
 
 import { UiLanguageProvider } from "./UiLanguageProvider";
 import { UiText, useUiLanguage } from "./i18n";
+import { I18nProvider } from "./i18n/I18nProvider";
+import { startI18n, whenLocaleReady } from "./i18n/runtime";
 
 function PortalLabel() {
   const { t } = useUiLanguage();
@@ -45,10 +53,24 @@ function setup(patch: Partial<ClientSettings> = {}): Disposable {
 }
 
 async function changePreferences(patch: Partial<ClientSettings>) {
-  await act(() => {
+  await act(async () => {
     state.settings = { ...state.settings!, ...patch };
     for (const listener of state.listeners) listener();
+    for (const listener of state.runtimeListeners) listener();
+    await whenLocaleReady();
   });
+}
+
+async function renderApp(children: ReactNode) {
+  if (state.runtimeListeners.size === 0) startI18n();
+  else for (const listener of state.runtimeListeners) listener();
+  await whenLocaleReady();
+  return render(
+    <UiLanguageProvider>
+      <I18nProvider>{children}</I18nProvider>
+    </UiLanguageProvider>,
+    { router: false, locale: false },
+  );
 }
 const portalText = () => document.querySelector('[data-testid="portal-label"]')?.textContent;
 
@@ -60,12 +82,7 @@ describe("interface language in the document and portals", () => {
       getPreferredSystemLanguages: () => ["he-IL"],
     });
     // The language fixture has no navigation.
-    await using _screen = await render(
-      <UiLanguageProvider>
-        <PortalLabel />
-      </UiLanguageProvider>,
-      { router: false },
-    );
+    await using _screen = await renderApp(<PortalLabel />);
     expect(portalText()).toBe("הגדרות");
     expect(document.documentElement.dir).toBe("rtl");
   });
@@ -74,19 +91,14 @@ describe("interface language in the document and portals", () => {
     ["he-IL", "he", "הגדרות", "rtl"],
     ["ar-SA", "ar", "الإعدادات", "rtl"],
     ["fa-IR", "fa", "تنظیمات", "rtl"],
-    ["fr-FR", "fr", "Settings", "ltr"],
+    ["fr-FR", "fr", "Paramètres", "ltr"],
   ])(
     "uses %s on first launch and preserves an explicit choice",
     async (system, locale, label, direction) => {
       using _preferences = setup({ interfaceLanguage: "system" });
       using _languages = vi.spyOn(navigator, "languages", "get").mockReturnValue([system]);
       // The language fixture has no navigation.
-      await using _screen = await render(
-        <UiLanguageProvider>
-          <PortalLabel />
-        </UiLanguageProvider>,
-        { router: false },
-      );
+      await using _screen = await renderApp(<PortalLabel />);
       expect(portalText()).toBe(label);
       expect(document.documentElement.lang).toBe(locale);
       expect(document.documentElement.dir).toBe(direction);
@@ -102,12 +114,7 @@ describe("interface language in the document and portals", () => {
   ] as const)("updates %s labels in portals and restores English", async (language, label) => {
     using _preferences = setup();
     // The language fixture has no navigation.
-    await using _screen = await render(
-      <UiLanguageProvider>
-        <PortalLabel />
-      </UiLanguageProvider>,
-      { router: false },
-    );
+    await using _screen = await renderApp(<PortalLabel />);
     await changePreferences({ interfaceLanguage: language });
     expect(portalText()).toBe(label);
     expect(document.documentElement.lang).toBe(language);
@@ -120,12 +127,7 @@ describe("interface language in the document and portals", () => {
   it("switches live to Hebrew RTL, permits LTR override, and switches back to English", async () => {
     using _preferences = setup();
     // The language fixture has no navigation.
-    await using _screen = await render(
-      <UiLanguageProvider>
-        <PortalLabel />
-      </UiLanguageProvider>,
-      { router: false },
-    );
+    await using _screen = await renderApp(<PortalLabel />);
     await changePreferences({ interfaceLanguage: "he" });
     expect(portalText()).toBe("הגדרות");
     expect(document.documentElement.lang).toBe("he");
@@ -142,14 +144,11 @@ describe("interface language in the document and portals", () => {
     using _preferences = setup();
     let clicks = 0;
     // Inline translation and portals do not need a router.
-    await using screen = await render(
-      <UiLanguageProvider>
-        <UiText
-          message={'Delete action "{0}"?'}
-          values={{ "0": <button onClick={() => clicks++}>Settings</button> }}
-        />
-      </UiLanguageProvider>,
-      { router: false },
+    await using screen = await renderApp(
+      <UiText
+        message={'Delete action "{0}"?'}
+        values={{ "0": <button onClick={() => clicks++}>Settings</button> }}
+      />,
     );
     expect(screen.container.textContent).toBe('Delete action "Settings"?');
     const originalButton = screen.container.querySelector("button");
@@ -169,14 +168,11 @@ describe("interface language in the document and portals", () => {
     using _preferences = setup();
     let clicks = 0;
     // Inline translation and portals do not need a router.
-    await using screen = await render(
-      <UiLanguageProvider>
-        <UiText
-          message="{0} / {0} / {1}"
-          values={{ "0": <button onClick={() => clicks++}>Run</button> }}
-        />
-      </UiLanguageProvider>,
-      { router: false },
+    await using screen = await renderApp(
+      <UiText
+        message="{0} / {0} / {1}"
+        values={{ "0": <button onClick={() => clicks++}>Run</button> }}
+      />,
     );
     expect(screen.container.textContent).toBe("Run / Run / {1}");
     await act(() => {

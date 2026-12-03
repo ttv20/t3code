@@ -8,7 +8,11 @@ export function useFormattingLocale(): string | undefined {
 }
 
 export function I18nProvider({ children }: { readonly children: ReactNode }) {
-  const { locale } = useSyncExternalStore(subscribeI18n, getI18nSnapshot);
-  // GT loads each catalog itself; the runtime has it cached before it names the locale here.
-  return <GTProvider locale={locale}>{children}</GTProvider>;
+  const { locale, translations } = useSyncExternalStore(subscribeI18n, getI18nSnapshot);
+  // The self-loading provider also writes <html dir>, which is owned by the interface preference.
+  return (
+    <GTProvider locale={locale} translations={translations} _syncConditions={false}>
+      {children}
+    </GTProvider>
+  );
 }

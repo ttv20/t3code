@@ -294,11 +294,11 @@ it.each([
   ["en", "Thread completed"],
   ["he", "השיחה הושלמה"],
 ] as const)("presents completion immediately in %s", async (language, title) => {
-  await getTranslationsSnapshot(language);
+  const translations = await getTranslationsSnapshot(language);
   await using app = setup();
   state.mode = "notifications-and-sound";
   state.language = language;
-  setActiveLocale(language);
+  setActiveLocale(language, translations[language]);
   app.start();
   state.shells.set(
     "one",

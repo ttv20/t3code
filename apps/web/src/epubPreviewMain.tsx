@@ -5,6 +5,7 @@ import "@fontsource-variable/inter";
 import "./index.css";
 import OfficeViewer from "./components/files/OfficeViewer";
 import { SharedTooltipProvider } from "./components/ui/shared-tooltip";
+import { UiLanguageProvider } from "./UiLanguageProvider";
 import { I18nProvider } from "./i18n/I18nProvider";
 import { startI18n, whenLocaleReady } from "./i18n/runtime";
 import { refreshTheme } from "./hooks/useTheme";
@@ -16,17 +17,19 @@ if (root) {
   startI18n();
   void whenLocaleReady().then(() =>
     createRoot(root).render(
-      <I18nProvider>
-        <SharedTooltipProvider>
-          {request ? (
-            <OfficeViewer {...request} kind="epub" />
-          ) : (
-            <p className="p-4 text-sm">
-              <T>The file is unavailable.</T>
-            </p>
-          )}
-        </SharedTooltipProvider>
-      </I18nProvider>,
+      <UiLanguageProvider>
+        <I18nProvider>
+          <SharedTooltipProvider>
+            {request ? (
+              <OfficeViewer {...request} kind="epub" />
+            ) : (
+              <p className="p-4 text-sm">
+                <T>The file is unavailable.</T>
+              </p>
+            )}
+          </SharedTooltipProvider>
+        </I18nProvider>
+      </UiLanguageProvider>,
     ),
   );
 }
