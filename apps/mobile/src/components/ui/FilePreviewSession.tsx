@@ -54,7 +54,7 @@ function remotePreviewFailureMessage(error: unknown): string {
     );
   }
   const path = error.checkedPath ?? ("path" in error.resource ? error.resource.path : undefined);
-  return path ? m(msg("The file was not found at {path}.", { path })) : error.message;
+  return path ? m(msg`The file was not found at ${{ path }}.`) : error.message;
 }
 
 interface ResolvedPreviewUri {
@@ -128,7 +128,7 @@ function ResolvedFilePreview(
   );
   const onResolutionError = useEffectEvent((error: PreviewResolutionError) => {
     if (props.onOpenError) props.onOpenError(error.cause);
-    else Dialog.alert(gt("Could not open preview"), error.fallbackMessage);
+    else Dialog.alert(gt`Could not open preview`, error.fallbackMessage);
     props.onRequestClose();
   });
   // Resolves once per presentation and holds local file leases until it closes.
@@ -189,12 +189,12 @@ function ResolvedFilePreview(
   if (!uri) return null;
   const onOpenError = (error: unknown) => {
     if (props.onOpenError) return props.onOpenError(error);
-    Dialog.alert(gt("Could not open preview"), nativeViewerErrorMessage(error), [
-      { text: gt("Cancel"), style: "cancel" },
+    Dialog.alert(gt`Could not open preview`, nativeViewerErrorMessage(error), [
+      { text: gt`Cancel`, style: "cancel" },
       ...(selected.kind === "document"
         ? [
             {
-              text: gt("Save or share"),
+              text: gt`Save or share`,
               onPress: () => {
                 const input = {
                   attachment: {
@@ -207,7 +207,7 @@ function ResolvedFilePreview(
                   ? shareLocalAttachment({ ...input, uri })
                   : downloadAndShareAttachment({ ...input, url: uri });
                 void sharing.catch(() =>
-                  Dialog.alert(gt("Could not share file"), gt("Please try again.")),
+                  Dialog.alert(gt`Could not share file`, gt`Please try again.`),
                 );
               },
             },

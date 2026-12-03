@@ -3,7 +3,8 @@ import { ARABIC_UI_MESSAGES } from "./locales/ar.ts";
 import { PERSIAN_UI_MESSAGES } from "./locales/fa.ts";
 
 import { describe, expect, it } from "vite-plus/test";
-import { decodeOptions, msg } from "gt-i18n";
+import { icuToMessage } from "@generaltranslation/icu/convert";
+import { msg, part, plural } from "gt-i18n";
 
 import {
   createUiMessageResolver,
@@ -123,13 +124,15 @@ describe("interface localization", () => {
     expect(t(undefined)).toBeUndefined();
   });
 
-  it("resolves encoded GT templates without translating interpolated content", () => {
+  it("resolves GT templates without translating interpolated content", () => {
     const resolve = createUiMessageResolver("he");
-    expect(resolve(msg("{machine} failed", { machine: "Settings $& {0}" }))).toBe(
+    expect(resolve(msg`${{ machine: "Settings $& {0}" }} failed`)).toBe(
       "העדכון של Settings $& {0} נכשל",
     );
     expect(
-      resolve(msg("{count, plural, one {In {count} day} other {In {count} days}}", { count: 2 })),
+      resolve(
+        msg`${plural({ count: 2 }, { one: part`In ${{ count: 2 }} day`, other: part`In ${{ count: 2 }} days` })}`,
+      ),
     ).toBe("בעוד 2 ימים");
     expect(resolve(null)).toBeNull();
     expect(resolve(undefined)).toBeUndefined();
@@ -161,10 +164,7 @@ describe("interface localization", () => {
           source.match(/\{\{[^}]+\}\}/g)?.sort() ?? [],
         );
       } else {
-        const variables = Object.fromEntries(
-          [...source.matchAll(/\{(\w+)(?:,|\})/g)].map((match) => [match[1], 2]),
-        );
-        expect(decodeOptions(msg(translated, variables))?.$_source, source).toBe(translated);
+        expect(() => icuToMessage(translated), source).not.toThrow();
       }
       expect(translated, source).not.toMatch(/ZXQ\d+QXZ|QX[IP]\d+|PXQ|IXQ/);
       for (const example of source.match(/`[^`]+`/g) ?? []) {

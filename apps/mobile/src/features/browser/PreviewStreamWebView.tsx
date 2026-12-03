@@ -100,7 +100,7 @@ async function sendFilesToPage(chooser: PreviewStreamFileChooser, pick: boolean)
 }
 
 function offerDownload(download: PreviewStreamDownload) {
-  Dialog.alert(m(msg("Downloaded {fileName}", { fileName: download.fileName })), undefined, [
+  Dialog.alert(m(msg`Downloaded ${{ fileName: download.fileName }}`), undefined, [
     { text: m(msg("Not now")), style: "cancel" },
     {
       text: m(msg("Save or share")),
@@ -157,11 +157,11 @@ export function PreviewStreamWebView(
               error ? "text-center text-sm text-foreground-muted" : "text-sm text-foreground-muted"
             }
           >
-            {error || gt("Connecting to browser...")}
+            {error || gt`Connecting to browser...`}
           </AppText>
           {error && (
             <View className="items-center">
-              <Button label={gt("Retry")} tone="secondary" onPress={refresh} />
+              <Button label={gt`Retry`} tone="secondary" onPress={refresh} />
             </View>
           )}
         </>
@@ -191,10 +191,10 @@ function AuthorizedPreviewStream({
     interactive: props.interactive,
     background: props.background,
     labels: {
-      page: gt("Browser page"),
-      pageInput: gt("Browser page input"),
-      pictureInPictureNotReady: gt("The page has not shown yet. Try again in a moment."),
-      pictureInPictureUnavailable: gt("Picture in picture is unavailable."),
+      page: gt`Browser page`,
+      pageInput: gt`Browser page input`,
+      pictureInPictureNotReady: gt`The page has not shown yet. Try again in a moment.`,
+      pictureInPictureUnavailable: gt`Picture in picture is unavailable.`,
     },
   } satisfies PreviewStreamConfiguration);
   return (
@@ -335,7 +335,7 @@ function PreviewStreamDocumentView({
     html: previewStreamDocument(
       configuration,
       previewStreamScript,
-      gt("Browser viewer stopped unexpectedly."),
+      gt`Browser viewer stopped unexpectedly.`,
     ),
     baseUrl: Platform.OS === "android" ? "https://localhost/" : "file:///",
   };
@@ -359,7 +359,7 @@ function PreviewStreamDocumentView({
           </AppText>
           {control?.canOperate ? (
             <Button
-              label={gt("Take control")}
+              label={gt`Take control`}
               tone="secondary"
               disabled={control.controller === "another-viewer"}
               onPress={() => command({ type: "takeControl" })}
@@ -468,14 +468,12 @@ function PreviewStreamDocumentView({
       {!compact && fileChooser && control?.controller === "you" ? (
         <View className="absolute inset-x-3 top-16 gap-3 rounded-xl border border-secondary-border bg-secondary p-4">
           <AppText className="text-sm text-secondary-foreground">
-            {fileChooser.multiple
-              ? gt("The page asks for files.")
-              : gt("The page asks for a file.")}
+            {fileChooser.multiple ? gt`The page asks for files.` : gt`The page asks for a file.`}
           </AppText>
           <View className="flex-row justify-end gap-3">
-            <Button label={gt("Cancel")} tone="text" onPress={() => answerFileChooser(false)} />
+            <Button label={gt`Cancel`} tone="text" onPress={() => answerFileChooser(false)} />
             <Button
-              label={fileChooser.multiple ? gt("Choose files") : gt("Choose file")}
+              label={fileChooser.multiple ? gt`Choose files` : gt`Choose file`}
               tone="secondary"
               onPress={() => answerFileChooser(true)}
             />
@@ -485,7 +483,7 @@ function PreviewStreamDocumentView({
       {!compact && selectMenu && control?.controller === "you" ? (
         <Sheet
           key={selectMenu.id}
-          title={gt("Choose an option")}
+          title={gt`Choose an option`}
           onClose={() =>
             setSelectMenu((current) => (current?.id === selectMenu.id ? null : current))
           }
@@ -523,7 +521,7 @@ function PreviewStreamDocumentView({
             <>
               {control.dialog.type === "prompt" ? (
                 <TextInput
-                  accessibilityLabel={gt("Dialog response")}
+                  accessibilityLabel={gt`Dialog response`}
                   className="rounded-lg border border-input-border bg-input px-3 py-2 text-foreground"
                   placeholderTextColorClassName="accent-placeholder"
                   selectionColorClassName="accent-focus/32"
@@ -534,23 +532,23 @@ function PreviewStreamDocumentView({
               {control.dialog.type === "auth" ? (
                 <>
                   <TextInput
-                    accessibilityLabel={gt("Username")}
+                    accessibilityLabel={gt`Username`}
                     autoCapitalize="none"
                     autoCorrect={false}
                     className="min-h-[48px] rounded-lg border border-input-border bg-input px-3 py-2 text-foreground android:min-h-[50px]"
-                    placeholder={gt("Username")}
+                    placeholder={gt`Username`}
                     placeholderTextColorClassName="accent-placeholder"
                     selectionColorClassName="accent-focus/32"
                     value={promptText}
                     onChangeText={setPromptText}
                   />
                   <TextInput
-                    accessibilityLabel={gt("Password")}
+                    accessibilityLabel={gt`Password`}
                     autoCapitalize="none"
                     autoCorrect={false}
                     secureTextEntry
                     className="min-h-[48px] rounded-lg border border-input-border bg-input px-3 py-2 text-foreground android:min-h-[50px]"
-                    placeholder={gt("Password")}
+                    placeholder={gt`Password`}
                     placeholderTextColorClassName="accent-placeholder"
                     selectionColorClassName="accent-focus/32"
                     value={password}
@@ -560,7 +558,7 @@ function PreviewStreamDocumentView({
               ) : null}
               <View className="flex-row justify-end gap-3">
                 <Button
-                  label={gt("Dismiss", { $context: "rejects a page dialog" })}
+                  label={gt({ context: "rejects a page dialog" })`Dismiss`}
                   tone="text"
                   onPress={() =>
                     command({
@@ -571,7 +569,7 @@ function PreviewStreamDocumentView({
                   }
                 />
                 <Button
-                  label={gt("Accept", { $context: "accepts a page dialog" })}
+                  label={gt({ context: "accepts a page dialog" })`Accept`}
                   tone="secondary"
                   onPress={() =>
                     command({
@@ -592,7 +590,7 @@ function PreviewStreamDocumentView({
             </>
           ) : (
             <AppText className="text-xs text-foreground-muted">
-              {gt("Take control to respond.")}
+              {gt`Take control to respond.`}
             </AppText>
           )}
         </View>
@@ -608,13 +606,13 @@ function PreviewStreamDocumentView({
               accessibilityLiveRegion="polite"
               className="text-center text-sm text-foreground-muted"
             >
-              {status === "error" ? error : gt("Connecting to browser...")}
+              {status === "error" ? error : gt`Connecting to browser...`}
             </AppText>
           )}
           {status === "error" && hostSetup && !compact ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Copy {command}", { command: hostSetup.command })}
+              accessibilityLabel={gt`Copy ${{ command: hostSetup.command }}`}
               className="w-full flex-row items-center gap-2 rounded-xl border border-secondary-border bg-secondary px-4 py-3"
               onPress={() => {
                 void Clipboard.setStringAsync(hostSetup.command).catch(() => undefined);
@@ -624,14 +622,14 @@ function PreviewStreamDocumentView({
                 {hostSetup.command}
               </AppText>
               <AppText className="text-xs text-foreground-muted">
-                {gt("Copy", { $context: "verb" })}
+                {gt({ context: "verb" })`Copy`}
               </AppText>
             </Pressable>
           ) : null}
           {status === "error" && !gone && !compact ? (
             <View className="items-center">
               <Button
-                label={hostSetup ? gt("Try again") : gt("Reconnect")}
+                label={hostSetup ? gt`Try again` : gt`Reconnect`}
                 tone="secondary"
                 onPress={onRetry}
               />

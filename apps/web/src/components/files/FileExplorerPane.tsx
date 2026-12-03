@@ -65,7 +65,7 @@ export function FileExplorerPane({
         measure();
         return observeResize(row, measure);
       }}
-      aria-label={gt("File explorer")}
+      aria-label={gt`File explorer`}
       className={cn(
         "relative flex min-h-0 min-w-0 shrink-0 bg-background",
         resizable ? "border-l border-border/60" : "flex-1",
@@ -82,7 +82,7 @@ export function FileExplorerPane({
       {resizable ? (
         <RightPanelResizeHandle
           handlers={handlers}
-          label={resizeLabel ?? gt("Resize file explorer")}
+          label={resizeLabel ?? gt`Resize file explorer`}
           tabIndex={0}
           aria-valuenow={width}
           aria-valuemin={minWidth}

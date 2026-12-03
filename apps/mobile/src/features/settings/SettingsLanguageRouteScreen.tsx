@@ -23,9 +23,9 @@ export function LanguageSettingsSection() {
     <SettingsSection>
       <SettingsRow
         icon="globe"
-        label={gt("Language")}
+        label={gt`Language`}
         value={
-          SUPPORTED_LOCALES.includes(language) ? nativeLanguageName(language) : gt("System default")
+          SUPPORTED_LOCALES.includes(language) ? nativeLanguageName(language) : gt`System default`
         }
         target="SettingsLanguage"
       />
@@ -41,12 +41,12 @@ export function SettingsLanguageRouteScreen() {
   const preferencesReady = AsyncResult.isSuccess(preferencesResult) && !preferencesResult.waiting;
   const language = useLanguagePreference();
   const options = [
-    { language: SYSTEM_LANGUAGE, label: gt("System default") },
+    { language: SYSTEM_LANGUAGE, label: gt`System default` },
     ...SUPPORTED_LOCALES.map((locale) => ({ language: locale, label: nativeLanguageName(locale) })),
   ];
 
   return (
-    <SettingsScreen title={gt("Language")}>
+    <SettingsScreen title={gt`Language`}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -69,20 +69,18 @@ export function SettingsLanguageRouteScreen() {
           ))}
         </SettingsSection>
         <SettingsSection
-          title={gt("Interface direction")}
-          footer={gt(
-            "Automatic follows the interface language. Code and terminals stay left to right.",
-          )}
+          title={gt`Interface direction`}
+          footer={gt`Automatic follows the interface language. Code and terminals stay left to right.`}
         >
           {INTERFACE_DIRECTIONS.map((option, index) => (
             <SettingsChoiceRow
               key={option.value}
               label={
                 option.value === "auto"
-                  ? gt("Automatic")
+                  ? gt`Automatic`
                   : option.value === "rtl"
-                    ? gt("Right to left")
-                    : gt("Left to right")
+                    ? gt`Right to left`
+                    : gt`Left to right`
               }
               selected={
                 preferencesReady &&

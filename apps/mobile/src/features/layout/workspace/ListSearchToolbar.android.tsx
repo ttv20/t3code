@@ -60,7 +60,7 @@ export function ListSearchToolbar(props: {
   }, [searching, closeSearch, navigation, isTabActive, section]);
   return (
     <AppBar
-      title={gt("T3 Code")}
+      title={gt`T3 Code`}
       titleContent={
         <WorkspaceConnectionTitle
           grow
@@ -71,7 +71,7 @@ export function ListSearchToolbar(props: {
       search={{
         value: tab.query,
         onChangeText: (query) => dispatch({ type: "query", tab: section, query }),
-        placeholder: section === "issues" ? gt("Search issues") : gt("Search pull requests"),
+        placeholder: section === "issues" ? gt`Search issues` : gt`Search pull requests`,
         active: searching,
         onOpen: openSearch,
         onClose: closeSearch,
@@ -80,7 +80,7 @@ export function ListSearchToolbar(props: {
         filters
           ? [
               {
-                title: section === "issues" ? gt("Filter issues") : gt("Filter pull requests"),
+                title: section === "issues" ? gt`Filter issues` : gt`Filter pull requests`,
                 icon: filters.customized
                   ? "line.3.horizontal.decrease.circle.fill"
                   : "line.3.horizontal.decrease.circle",

@@ -26,9 +26,9 @@ export function TextAppearancePreview(props: {
         className="text-foreground"
         style={{ fontSize: sizes.m, lineHeight: props.lineHeight ?? sizes.bodyLineHeight }}
       >
-        {gt("The quick brown fox jumps over the lazy dog.")}
+        {gt`The quick brown fox jumps over the lazy dog.`}
         {props.lineHeight !== undefined
-          ? `\n${gt("Adjust line spacing without changing the text size.")}`
+          ? `\n${gt`Adjust line spacing without changing the text size.`}`
           : null}
       </Text>
       <Text
@@ -36,8 +36,8 @@ export function TextAppearancePreview(props: {
         style={{ fontSize: sizes.s, lineHeight: Math.round(sizes.s * 1.4) }}
       >
         {props.lineHeight !== undefined
-          ? gt("Applies to chat messages.")
-          : gt("Messages, labels, and headings scale with this size.")}
+          ? gt`Applies to chat messages.`
+          : gt`Messages, labels, and headings scale with this size.`}
       </Text>
     </View>
   );

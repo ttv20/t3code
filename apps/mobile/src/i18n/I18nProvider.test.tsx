@@ -1,21 +1,33 @@
-import { createUiTranslator, type UiLocale } from "@t3tools/client-runtime/i18n";
+import { createUiTranslator, resolveUiLocale, type UiLocale } from "@t3tools/client-runtime/i18n";
 import { getReactI18nCache } from "@generaltranslation/react-core/pure";
 import { useGT } from "gt-react-native";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";
 
-// This test initializes the real locale catalogs instead of the other tests' English-only GT shim.
-vi.mock("gt-react-native", async () => {
+vi.mock("gt-react-native", async (importOriginal) => {
+  const testing = await importOriginal<typeof import("gt-react-native/testing")>();
   const pure = await import("@generaltranslation/react-core/pure");
-  const components = await import("@generaltranslation/react-core/components");
-  const hooks = await import("@generaltranslation/react-core/hooks");
-  return { ...pure, ...components, ...hooks };
+  const { SelfLoadingGTProvider } = await import("@generaltranslation/react-core/components");
+  const storage = {
+    readLocale: () => nativeLocales.value,
+    get: (key: string) => nativeStore.get(key),
+    set: (key: string, value: string) => nativeWrites.push(() => nativeStore.set(key, value)),
+  };
+  return {
+    ...testing,
+    getNativeLocales: () => nativeLocales.value,
+    initializeGT: pure.internalInitializeGTSRA,
+    GTProvider: (props: React.ComponentProps<typeof testing.GTProvider>) => (
+      <SelfLoadingGTProvider {...props} storage={storage} />
+    ),
+  };
 });
 
 const nativeStore = vi.hoisted(() => new Map<string, string>());
 const nativeWrites = vi.hoisted(() => [] as Array<() => void>);
-const language = vi.hoisted(() => ({ value: "en" as UiLocale }));
+const nativeLocales = vi.hoisted(() => ({ value: ["he-IL", "en-US"] }));
+const language = vi.hoisted(() => ({ value: "en" as UiLocale | "system" }));
 
 vi.mock("react-native", () => ({
   Platform: { OS: "android" },
@@ -47,10 +59,8 @@ function SettingsLabels() {
   const gt = useGT();
   return (
     <>
-      <span>
-        {["Settings", "Connections", "General", "Language"].map((label) => gt(label)).join("|")}
-      </span>
-      <output>{gt("No settings match “{query}”.", { query: "Settings Default Claude" })}</output>
+      <span>{[gt`Settings`, gt`Connections`, gt`General`, gt`Language`].join("|")}</span>
+      <output>{gt`No settings match “${{ query: "Settings Default Claude" }}”.`}</output>
     </>
   );
 }
@@ -64,8 +74,9 @@ it("loads Hebrew Settings through the native GT provider on startup and language
   const root = createRoot(container);
   using _root = { [Symbol.dispose]: () => act(() => root.unmount()) };
   const labels = () => container.querySelector("span")?.textContent;
-  const render = async (locale: UiLocale) => {
-    language.value = locale;
+  const render = async (preference: UiLocale | "system") => {
+    language.value = preference;
+    const locale = resolveUiLocale(preference, nativeLocales.value);
     await act(async () => {
       root.render(
         <UiLanguageContext.Provider
@@ -79,7 +90,7 @@ it("loads Hebrew Settings through the native GT provider on startup and language
     });
     for (const write of nativeWrites.splice(0)) write();
   };
-  await render("he");
+  await render("system");
   expect(labels()).toBe("הגדרות|חיבורים|כללי|שפה");
   expect(container.querySelector("output")?.textContent).toBe(
     "אין הגדרות שתואמות ל־“Settings Default Claude”.",

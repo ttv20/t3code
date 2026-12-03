@@ -1,5 +1,5 @@
 import { SliderRow } from "../../../../components/ui/SliderRow";
-import { msg, useGT, useMessages } from "gt-react-native";
+import { msg, useGT, useMessages, type Msg } from "gt-react-native";
 import { Platform } from "react-native";
 
 import { Menu } from "../../../../components/ui/Menu";
@@ -23,33 +23,33 @@ import { FontSizeSliderRow } from "../components/FontSizeSliderRow";
 
 interface FontChoice<Id extends string> {
   readonly id: Id;
-  readonly label: string;
+  readonly label: string | Msg;
   /** A typeface name, or a message for detail copy. */
-  readonly detail?: string;
+  readonly detail?: string | Msg;
 }
 
 const FONT_CHOICES: ReadonlyArray<FontChoice<MobileFontId>> = [
   {
     id: "system",
-    label: msg("System", { $context: "font choice: the device's own system font" }),
+    label: msg({ context: "font choice: the device's own system font" })`System`,
     // oxlint-disable-next-line t3code/no-untranslated-copy -- typeface names are not translated
     detail: Platform.OS === "ios" ? "SF Pro" : "Roboto",
   },
-  { id: "dm-sans", label: msg("DM Sans", { $context: "font choice: the DM Sans typeface name" }) },
+  { id: "dm-sans", label: msg({ context: "font choice: the DM Sans typeface name" })`DM Sans` },
 ];
 
 const MONO_FONT_CHOICES: ReadonlyArray<FontChoice<MobileMonoFontId>> = [
   {
     id: "system",
-    label: msg("System", { $context: "font choice: the device's own system font" }),
+    label: msg({ context: "font choice: the device's own system font" })`System`,
     detail: Platform.OS === "ios" ? "SF Mono" : undefined,
   },
   {
     id: "meslo",
-    label: msg("MesloLGS NF", { $context: "font choice: the MesloLGS NF typeface name" }),
-    detail: msg("Includes Nerd Font symbols", {
-      $context: "font choice detail: the font has terminal prompt icons",
-    }),
+    label: msg({ context: "font choice: the MesloLGS NF typeface name" })`MesloLGS NF`,
+    detail: msg({
+      context: "font choice detail: the font has terminal prompt icons",
+    })`Includes Nerd Font symbols`,
   },
 ];
 
@@ -106,24 +106,24 @@ export function TextAppearanceSection() {
 
   return (
     <>
-      <SettingsSection title={gt("Text", { $context: "settings section for text size" })}>
+      <SettingsSection title={gt({ context: "settings section for text size" })`Text`}>
         <TextAppearancePreview fontSize={appearance.baseFontSize} />
         <AppearancePreviewSeparator />
         <FontSizeSliderRow
           disabled={!isReady}
           icon="textformat.size"
-          label={gt("Text size")}
+          label={gt`Text size`}
           max={MAX_BASE_FONT_SIZE}
           min={MIN_BASE_FONT_SIZE}
           onChange={setBaseFontSize}
           step={BASE_FONT_SIZE_STEP}
           value={appearance.baseFontSize}
-          valueLabel={gt("{size} pt", { size: appearance.baseFontSize })}
+          valueLabel={gt`${{ size: appearance.baseFontSize }} pt`}
         />
         <FontMenuRow
           disabled={!isReady}
           icon="textformat"
-          label={gt("Font", { $context: "settings row for the app typeface" })}
+          label={gt({ context: "settings row for the app typeface" })`Font`}
           choices={FONT_CHOICES}
           selected={fontId}
           onSelect={setFontId}
@@ -131,9 +131,9 @@ export function TextAppearanceSection() {
         <FontMenuRow
           disabled={!isReady}
           icon="chevron.left.forwardslash.chevron.right"
-          label={gt("Monospace font", {
-            $context: "settings row for the typeface of code, diffs, and the terminal",
-          })}
+          label={gt({
+            context: "settings row for the typeface of code, diffs, and the terminal",
+          })`Monospace font`}
           choices={MONO_FONT_CHOICES}
           selected={monoFontId}
           onSelect={setMonoFontId}
@@ -141,12 +141,12 @@ export function TextAppearanceSection() {
         <SettingsSwitchRow
           disabled={!isReady}
           icon="plusminus"
-          label={gt("Render math")}
+          label={gt`Render math`}
           value={mathRenderingEnabled}
           onValueChange={setMathRenderingEnabled}
         />
       </SettingsSection>
-      <SettingsSection title={gt("Chat text")}>
+      <SettingsSection title={gt`Chat text`}>
         <TextAppearancePreview
           fontSize={appearance.chatFontSize}
           lineHeight={appearance.chatLineHeight}
@@ -155,7 +155,7 @@ export function TextAppearanceSection() {
         <SettingsSwitchRow
           disabled={!isReady}
           icon="textformat.size"
-          label={gt("Custom chat text size")}
+          label={gt`Custom chat text size`}
           value={appearance.isChatFontSizeCustom}
           onValueChange={(enabled) => setChatFontSize(enabled ? appearance.chatFontSize : null)}
         />
@@ -163,7 +163,7 @@ export function TextAppearanceSection() {
           <FontSizeSliderRow
             disabled={!isReady}
             icon="textformat.size"
-            label={gt("Chat text size")}
+            label={gt`Chat text size`}
             max={MAX_BASE_FONT_SIZE}
             min={MIN_BASE_FONT_SIZE}
             onChange={setChatFontSize}
@@ -175,7 +175,7 @@ export function TextAppearanceSection() {
         <SettingsSwitchRow
           disabled={!isReady}
           icon="arrow.up.and.down"
-          label={gt("Custom chat line height")}
+          label={gt`Custom chat line height`}
           value={appearance.isChatLineHeightCustom}
           onValueChange={(enabled) => setChatLineHeight(enabled ? appearance.chatLineHeight : null)}
         />
@@ -183,7 +183,7 @@ export function TextAppearanceSection() {
           <SliderRow
             disabled={!isReady}
             icon="arrow.up.and.down"
-            label={gt("Chat line height")}
+            label={gt`Chat line height`}
             min={Math.max(MIN_CHAT_LINE_HEIGHT, appearance.chatFontSize + 2)}
             max={MAX_CHAT_LINE_HEIGHT}
             step={1}

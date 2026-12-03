@@ -164,7 +164,7 @@ export function useMediaActions(
             ? [
                 {
                   id: "copy-full-path" as const,
-                  title: gt("Copy full path"),
+                  title: gt`Copy full path`,
                   run: () => copyTextWithHaptic(formatFilePathForClipboard(reference.path)),
                 },
               ]
@@ -173,7 +173,7 @@ export function useMediaActions(
             ? [
                 {
                   id: "copy-relative-path" as const,
-                  title: gt("Copy relative path"),
+                  title: gt`Copy relative path`,
                   run: () =>
                     copyTextWithHaptic(formatFilePathForClipboard(relativePath, reference.path)),
                 },
@@ -183,7 +183,7 @@ export function useMediaActions(
             ? [
                 {
                   id: "copy-url" as const,
-                  title: gt("Copy URL"),
+                  title: gt`Copy URL`,
                   run: () => copyTextWithHaptic(reference.url),
                 },
               ]
@@ -192,7 +192,7 @@ export function useMediaActions(
             ? [
                 {
                   id: "open-file" as const,
-                  title: gt("Open in file viewer"),
+                  title: gt`Open in file viewer`,
                   disabled: !canReadMedia,
                   run: () => {
                     if (!canReadHostMedia(hostEnvironmentId)) return;
@@ -210,7 +210,7 @@ export function useMediaActions(
             ? [
                 {
                   id: "save-image" as const,
-                  title: busy === "save-image" ? gt("Saving image…") : gt("Save image"),
+                  title: busy === "save-image" ? gt`Saving image…` : gt`Save image`,
                   run: saveImage,
                   disabled: busy !== null || !canReadMedia,
                 },
@@ -220,10 +220,10 @@ export function useMediaActions(
             id: "save" as const,
             title:
               busy === "share"
-                ? gt("Opening share sheet…")
+                ? gt`Opening share sheet…`
                 : canSaveImageToLibrary(source.mimeType)
-                  ? gt("Share", { $context: "verb, opens the system share sheet" })
-                  : gt("Save or share"),
+                  ? gt({ context: "verb, opens the system share sheet" })`Share`
+                  : gt`Save or share`,
             run: share,
             disabled: busy !== null || !canReadMedia,
           },

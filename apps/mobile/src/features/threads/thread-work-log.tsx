@@ -19,7 +19,7 @@ import {
   userInputRequestQuestions,
 } from "@t3tools/client-runtime/work-log/user-input";
 import * as Haptics from "expo-haptics";
-import { T, useGT, useMessages } from "gt-react-native";
+import { T, useGT, useMessages, plural, part } from "gt-react-native";
 import { Image } from "expo-image";
 import { type AppSymbolName, SymbolView } from "../../components/ui/AppSymbol";
 import { MaskedView } from "@expo/ui/community/masked-view";
@@ -28,13 +28,6 @@ import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { useIsFocused } from "@react-navigation/native";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 
-import {
-  ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
-  type EnvironmentId,
-  type RunId,
-  type ThreadId,
-  type ToolActivityIcon,
-} from "@t3tools/contracts";
 import { toolActivityFaviconUrl } from "@t3tools/shared/favicon";
 
 import {
@@ -58,7 +51,15 @@ import {
   type ColorValue,
 } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
-import { type ScopedThreadRef } from "@t3tools/contracts";
+import {
+  ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
+  type EnvironmentId,
+  type RunId,
+  type ScopedThreadRef,
+  type ThreadId,
+  MessageId,
+  type ToolActivityIcon,
+} from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import * as DateTime from "effect/DateTime";
@@ -513,7 +514,7 @@ interface ThreadWorkLogProps {
   /** `groupId` is the group a lone call stands in for; it opens and closes with the row. */
   readonly onToggleRow: (rowId: string, anchorKey: string, groupId?: string) => void;
   readonly renderImage: MarkdownImageRenderer;
-  readonly renderReasoning: (text: string) => ReactNode;
+  readonly renderReasoning: (text: string, sourceId?: MessageId) => ReactNode;
   readonly onPressPreview: (source: FilePreviewSource) => void;
 }
 
@@ -547,7 +548,7 @@ export function ThreadWorkLog(props: ThreadWorkLogProps) {
         environmentId={props.environmentId}
         workspaceRoot={props.workspaceRoot}
         markdown={plan.markdown}
-        renderMarkdown={props.renderReasoning}
+        renderMarkdown={(text) => props.renderReasoning(text, MessageId.make(plan.id))}
       />
     );
   }
@@ -831,9 +832,9 @@ function WorkspacePreparationRetryButton(props: {
   return (
     <View className={props.inline ? "shrink-0" : "ml-7 mt-2"}>
       <Button
-        label={gt("Retry")}
+        label={gt`Retry`}
         tone="secondary"
-        accessibilityLabel={gt("Retry workspace preparation")}
+        accessibilityLabel={gt`Retry workspace preparation`}
         disabled={busy}
         onPress={() => {
           setBusy(true);
@@ -928,7 +929,7 @@ function ThreadReadWorkLogLink(props: {
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel={gt("Open thread {title}", { title: props.title })}
+      accessibilityLabel={gt`Open thread ${{ title: props.title }}`}
       hitSlop={6}
       className="size-7 shrink-0 items-center justify-center rounded-md active:bg-subtle"
       onPress={() => {
@@ -1036,20 +1037,17 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
       : null;
     const label = warning
       ? resetTime
-        ? gt("Usage limit reached. Retry after {resetTime}.", { resetTime })
-        : gt("Usage limit reached.")
+        ? gt`Usage limit reached. Retry after ${{ resetTime }}.`
+        : gt`Usage limit reached.`
       : row.summary;
     const errorRow = (
       <WorkLogPressable
         accessibilityLabel={
           warning
             ? label
-            : gt("{summary}: {message}", {
-                summary: row.summary,
-                message: failureItem.failure.message,
-              })
+            : gt`${{ summary: row.summary }}: ${{ message: failureItem.failure.message }}`
         }
-        accessibilityHint={gt("Long press to copy.")}
+        accessibilityHint={gt`Long press to copy.`}
         onLongPress={() => props.onCopyRow(row.id, row.getCopyText())}
       >
         <View className="flex-1 py-1">
@@ -1111,7 +1109,7 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
         {errorRow}
         <View className="ml-7 mt-1.5 pb-1">
           <Button
-            label={gt("Verify Google account")}
+            label={gt`Verify Google account`}
             size="compact"
             tone="secondary"
             onPress={() => void tryOpenExternalUrl(verificationUrl, "provider-auth")}
@@ -1181,13 +1179,13 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
               ? fetchedItem.summary
               : outputImages.length > 0 || viewedImagePath
                 ? null
-                : gt("No output.")))
+                : gt`No output.`))
           : fetchedDetail.error
-            ? gt("Couldn't load output: {error}", { error: fetchedDetail.error })
+            ? gt`Couldn't load output: ${{ error: fetchedDetail.error }}`
             : row.fetchesDetail
               ? fetchedDetail.data
-                ? gt("Output is no longer available.")
-                : gt("Loading output…")
+                ? gt`Output is no longer available.`
+                : gt`Loading output…`
               : null;
   const exitLine =
     failedExitCode === null ? null : (
@@ -1256,21 +1254,21 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
         }
         accessibilityLabel={
           failed
-            ? gt("{preview}, tool call failed", { preview: accessiblePreview })
+            ? gt`${{ preview: accessiblePreview }}, tool call failed`
             : mcpSignInTarget !== null && mcpSignedIn
-              ? gt("{preview}, signed in", { preview: accessiblePreview })
+              ? gt`${{ preview: accessiblePreview }}, signed in`
               : accessiblePreview
         }
         accessibilityHint={
           notifiedSubagentThreadId !== undefined
-            ? gt("Opens this agent's thread. Long press to copy.")
+            ? gt`Opens this agent's thread. Long press to copy.`
             : opensMcpSignIn
-              ? gt("Opens the sign-in. Long press to copy.")
+              ? gt`Opens the sign-in. Long press to copy.`
               : canExpand
                 ? expanded
-                  ? gt("Double tap to hide full details. Long press to copy.")
-                  : gt("Double tap to show full details. Long press to copy.")
-                : gt("Long press to copy.")
+                  ? gt`Double tap to hide full details. Long press to copy.`
+                  : gt`Double tap to show full details. Long press to copy.`
+                : gt`Long press to copy.`
         }
         accessibilityState={canExpand ? { expanded } : undefined}
         onPress={() => {
@@ -1576,7 +1574,7 @@ export function ThreadWorkGroupToggle(props: {
 }) {
   const gt = useGT();
   const statusLabel = props.hasFailure
-    ? gt("{preview}, tool call failed", { preview: props.summary })
+    ? gt`${{ preview: props.summary }}, tool call failed`
     : props.summary;
   const accessibilityLabel = props.thought ? `${props.thought} ${statusLabel}` : statusLabel;
   const icon =
@@ -1614,14 +1612,20 @@ export function ThreadWorkGroupToggle(props: {
             accessibilityLabel={accessibilityLabel}
             accessibilityHint={
               props.expanded
-                ? gt(
-                    "{count, plural, one {Double tap to hide {count} tool call.} other {Double tap to hide {count} tool calls.}}",
+                ? gt`${plural(
                     { count: props.hiddenCount },
-                  )
-                : gt(
-                    "{count, plural, one {Double tap to show {count} tool call.} other {Double tap to show {count} tool calls.}}",
+                    {
+                      one: part`Double tap to hide ${{ count: props.hiddenCount }} tool call.`,
+                      other: part`Double tap to hide ${{ count: props.hiddenCount }} tool calls.`,
+                    },
+                  )}`
+                : gt`${plural(
                     { count: props.hiddenCount },
-                  )
+                    {
+                      one: part`Double tap to show ${{ count: props.hiddenCount }} tool call.`,
+                      other: part`Double tap to show ${{ count: props.hiddenCount }} tool calls.`,
+                    },
+                  )}`
             }
             onPress={() => {
               void Haptics.selectionAsync();
@@ -1676,7 +1680,7 @@ export function ThreadThinkingRow(props: {
   readonly providerStartingDriver?: string | undefined;
 }) {
   const gt = useGT();
-  const label = props.providerStartingLabel ?? props.label ?? gt("Thinking");
+  const label = props.providerStartingLabel ?? props.label ?? gt`Thinking`;
   const driver = props.providerStartingDriver;
   return (
     <View

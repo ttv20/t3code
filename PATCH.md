@@ -63,6 +63,10 @@ Each release also attaches `t3-<version>-linux-x64.tgz` for direct npm or Bun in
 
 Translation scope and the reasons behind these choices are recorded in [Translation decisions](TRANSLATION_DECISIONS.md).
 
+## Linked environments on a private network
+
+- The fork includes [upstream PR #29709](https://github.com/pingdotgg/t3code/pull/29709), allowing a server-to-server link over HTTP to an RFC 1918 IPv4 address. This works for agents linking Windows and WSL through their private addresses when the target listens on that interface. A link established through HTTPS, loopback, or Tailscale retains only routes that keep its credentials off plain network HTTP.
+
 ## Web and desktop chat bidirectional text
 
 - Web and desktop retain upstream’s Words renderer for chat Markdown, with the fork’s per-block word-based direction detection shared with the prompt editor. A paragraph, heading, list, quote, or table is RTL when at least 30% of its words start with an RTL letter. Words without letters and inline code do not vote; code blocks stay LTR. Blocks choose direction independently of the interface language and other blocks.

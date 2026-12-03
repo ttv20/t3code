@@ -1,33 +1,16 @@
 import "./intl-polyfills";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
-import {
-  I18nStore,
-  InternalGTProvider,
-  type InternalGTProviderProps,
-} from "@generaltranslation/react-core/components";
-import {
-  getReactI18nCache,
-  internalInitializeGTSRA as initializeGT,
-} from "@generaltranslation/react-core/pure";
-import {
-  Suspense,
-  use,
-  useDeferredValue,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { registerUiTranslationCatalog } from "@t3tools/client-runtime/i18n";
 import { resolveLocaleSelection } from "@t3tools/client-runtime/locales";
-import { useLocale } from "gt-react-native";
-import { readSystemLocales } from "./systemLocales";
-import { setActiveLocale } from "./messages";
+import { GTProvider, initializeGT, useLocale } from "gt-react-native";
+import { useState, type ReactNode } from "react";
 import { View } from "react-native";
 
 import { mobilePreferencesAtom } from "../state/preferences";
 import { FormattingLocaleContext } from "./formattingLocale";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "./locales";
+import { readSystemLocales } from "./systemLocales";
 
 // Committed catalogs, so forks and offline installs never reach GT's CDN. English is the source.
 const CATALOGS: Readonly<Record<string, () => unknown>> = {
@@ -49,47 +32,12 @@ const CATALOGS: Readonly<Record<string, () => unknown>> = {
 initializeGT({
   defaultLocale: DEFAULT_LOCALE,
   locales: [...SUPPORTED_LOCALES],
-  loadTranslations: async (locale: string) => CATALOGS[locale]?.() ?? {},
-  cacheExpiryTime: null,
+  loadTranslations: async (locale: string) => {
+    const catalog = CATALOGS[locale]?.() ?? {};
+    registerUiTranslationCatalog(locale, catalog);
+    return catalog;
+  },
 });
-
-const translationPromises = new Map<
-  string,
-  Promise<InternalGTProviderProps["translations"][string]>
->();
-
-function loadTranslations(locale: string) {
-  let promise = translationPromises.get(locale);
-  if (!promise) {
-    promise = getReactI18nCache().loadTranslations(locale);
-    translationPromises.set(locale, promise);
-  }
-  return promise;
-}
-
-// Interface preferences own these conditions; GT must not persist a second locale.
-const keepPreference = () => {};
-
-function ControlledGTProvider(props: { readonly locale: string; readonly children: ReactNode }) {
-  const translations = use(loadTranslations(props.locale));
-  const [i18nStore] = useState(() => new I18nStore());
-  const snapshot = useMemo(() => ({ [props.locale]: translations }), [props.locale, translations]);
-  // Native GT writes its locale asynchronously, then immediately reads the previous native value.
-  return (
-    <InternalGTProvider
-      locale={props.locale}
-      translations={snapshot}
-      region={undefined}
-      enableI18n
-      setLocale={keepPreference}
-      setRegion={keepPreference}
-      setEnableI18n={keepPreference}
-      i18nStore={i18nStore}
-    >
-      {props.children}
-    </InternalGTProvider>
-  );
-}
 
 export function useLanguagePreference(): string {
   const preferences = useAtomValue(mobilePreferencesAtom);
@@ -102,29 +50,35 @@ export function useLanguagePreference(): string {
 export function I18nProvider(props: { readonly children: ReactNode }) {
   const { catalogLocale, formattingLocale } = resolveLocaleSelection(
     useLanguagePreference(),
+    // The device languages, not GT's getLocale(): that answers with the language on screen.
     readSystemLocales(),
     SUPPORTED_LOCALES,
     DEFAULT_LOCALE,
   );
-  // Defer catalog and formatting changes together while the next catalog loads.
-  const selection = useDeferredValue(
-    useMemo(() => ({ catalogLocale, formattingLocale }), [catalogLocale, formattingLocale]),
-  );
   return (
-    <Suspense fallback={<View className="flex-1 bg-screen" />}>
-      <ControlledGTProvider locale={selection.catalogLocale}>
-        <ActiveLocale />
-        <FormattingLocaleContext value={selection.formattingLocale}>
-          {props.children}
-        </FormattingLocaleContext>
-      </ControlledGTProvider>
-    </Suspense>
+    <GTProvider locale={catalogLocale} fallback={<View className="flex-1 bg-screen" />}>
+      <DisplayedLocale catalogLocale={catalogLocale} formattingLocale={formattingLocale}>
+        {props.children}
+      </DisplayedLocale>
+    </GTProvider>
   );
 }
 
-function ActiveLocale() {
-  const locale = useLocale();
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- call-time messages outside React read the committed locale after its catalog loads
-  useEffect(() => setActiveLocale(locale), [locale]);
-  return null;
+/**
+ * GT keeps the current language on screen while another one's catalog loads, or when it fails to.
+ * Dates follow the language on screen, not the one that was asked for.
+ */
+function DisplayedLocale(props: {
+  readonly catalogLocale: string;
+  readonly formattingLocale: string;
+  readonly children: ReactNode;
+}) {
+  const displayedLocale = useLocale();
+  const [formattingLocale, setFormattingLocale] = useState(props.formattingLocale);
+  if (displayedLocale === props.catalogLocale && formattingLocale !== props.formattingLocale) {
+    setFormattingLocale(props.formattingLocale);
+  }
+  return (
+    <FormattingLocaleContext value={formattingLocale}>{props.children}</FormattingLocaleContext>
+  );
 }

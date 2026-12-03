@@ -1,5 +1,7 @@
-import { decodeOptions, gtFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
+import { formatMessageTree, isMessageTree, type MessagePlainValue } from "@generaltranslation/icu";
+import { icuToMessage, messageTreeToIcu } from "@generaltranslation/icu/convert";
+import { mFallback, msg, type M } from "gt-i18n";
+import { hashContent } from "gt-i18n/internal";
 import { nativeLanguageName, resolveLocale } from "./locales.ts";
 import { HEBREW_UI_MESSAGES } from "./locales/he.ts";
 import { ARABIC_UI_MESSAGES } from "./locales/ar.ts";
@@ -72,9 +74,29 @@ const UI_MESSAGES: Readonly<Record<UiLocale, Readonly<Record<string, string>>>> 
 
 type UiTranslationLookup = (locale: UiLocale, source: string) => string | undefined;
 let translationLookup: UiTranslationLookup | undefined;
+const translationCatalogs = new Map<string, Readonly<Record<string, unknown>>>();
 
 export function registerUiTranslationLookup(lookup: UiTranslationLookup): void {
   translationLookup = lookup;
+}
+
+export function registerUiTranslationCatalog(locale: string, catalog: unknown): void {
+  if (catalog && typeof catalog === "object" && !Array.isArray(catalog)) {
+    translationCatalogs.set(locale, catalog as Readonly<Record<string, unknown>>);
+  }
+}
+
+function lookupCatalogMessage(locale: UiLocale, source: string): string | undefined {
+  const catalog = translationCatalogs.get(locale);
+  if (!catalog) return undefined;
+  try {
+    const { tree } = source.includes("{") ? icuToMessage(source) : { tree: source };
+    const target = catalog[hashContent(tree, { $format: "MESSAGE_TREE" })];
+    if (typeof target === "string") return target;
+    if (isMessageTree(target)) return messageTreeToIcu(target);
+  } catch {
+    // Legacy sources can contain literal braces, such as an example command.
+  }
 }
 
 const searchAliasesByLocale = new Map<UiLocale, Map<string, Set<string>>>();
@@ -184,7 +206,7 @@ export function translateUiText(
   const messages = UI_MESSAGES[locale];
   const translated = Object.hasOwn(messages, message)
     ? messages[message]!
-    : (translationLookup?.(locale, message) ?? message);
+    : (translationLookup?.(locale, message) ?? lookupCatalogMessage(locale, message) ?? message);
   return values
     ? translated.replace(/\{(\w+)\}/g, (token, key: string) =>
         Object.hasOwn(values, key) ? String(values[key]) : token,
@@ -192,19 +214,39 @@ export function translateUiText(
     : translated;
 }
 
-export function createUiMessageResolver(locale: UiLocale): MFunctionType {
+const structuredMessagesByLocale = new Map<UiLocale, ReadonlyMap<string, string>>();
+
+function lookupStructuredMessage(locale: UiLocale, source: string): string | undefined {
+  if (!/,(plural|select|selectordinal),/.test(source)) return undefined;
+  let messages = structuredMessagesByLocale.get(locale);
+  if (!messages) {
+    const bySource = new Map<string, string>();
+    for (const [english, translated] of Object.entries(UI_MESSAGES[locale])) {
+      if (!/,\s*(plural|select|selectordinal),/.test(english)) continue;
+      bySource.set(messageTreeToIcu(icuToMessage(english).tree), translated);
+    }
+    messages = bySource;
+    structuredMessagesByLocale.set(locale, messages);
+  }
+  return messages.get(source);
+}
+
+export function createUiMessageResolver(locale: UiLocale): M {
   return ((message, variables) => {
-    if (typeof message !== "string") return message;
-    const decoded = decodeOptions(message);
-    const source = typeof decoded?.$_source === "string" ? decoded.$_source : message;
-    const options = typeof decoded?.$_source === "string" ? decoded : variables;
-    const target = translateUiText(locale, source);
-    return gtFallback(target, {
-      ...options,
-      $locale: target === source ? "en" : locale,
-      $_fallback: source,
+    if (message == null) return message;
+    if (typeof message === "string") return translateUiText(locale, message, variables);
+    const source = messageTreeToIcu(message.tree);
+    const target = lookupStructuredMessage(locale, source) ?? translateUiText(locale, source);
+    if (source === target) return mFallback(message, variables);
+    const values = { ...message.values, ...variables } as Readonly<
+      Record<string, MessagePlainValue>
+    >;
+    const { tree, formats } = icuToMessage(target);
+    return formatMessageTree(tree, locale, values, {
+      formats,
+      timeZone: new Intl.DateTimeFormat().resolvedOptions().timeZone,
     });
-  }) as MFunctionType;
+  }) as M;
 }
 
 /** Translate interface copy; retain numbers, elements and other slot values as supplied. */

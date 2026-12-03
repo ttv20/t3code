@@ -321,21 +321,16 @@ export function ThreadMcpApp(props: {
         const info = await latest.current.toolInfo({ environmentId, input: { ...input, name } });
         if (info._tag !== "Success") throw commandFailure(info);
         if (!info.value.callable)
-          throw new McpAppHostRefusal({ message: gt("This app cannot call that tool.") });
+          throw new McpAppHostRefusal({ message: gt`This app cannot call that tool.` });
         if (
           !info.value.readOnly &&
           !(await confirm(
-            m(
-              msg("Allow {server} to run {tool}?", {
-                server: app.server,
-                tool: info.value.title ?? name,
-              }),
-            ),
+            m(msg`Allow ${{ server: app.server }} to run ${{ tool: info.value.title ?? name }}?`),
             JSON.stringify(args, null, 2),
-            m(msg("Allow", { $context: "verb, confirm button" })),
+            m(msg({ context: "verb, confirm button" })`Allow`),
           ))
         ) {
-          throw new McpAppHostRefusal({ message: gt("Declined by the user.") });
+          throw new McpAppHostRefusal({ message: gt`Declined by the user.` });
         }
         const result = await latest.current.callTool({
           environmentId,
@@ -357,23 +352,23 @@ export function ThreadMcpApp(props: {
         // WebViews cannot prove user activation; confirm links to prevent timer-driven navigation out of T3.
         if (
           !(await confirm(
-            m(msg("Open a link from {server}?", { server: app.server })),
+            m(msg`Open a link from ${{ server: app.server }}?`),
             url,
-            m(msg("Open", { $context: "verb, opens a link" })),
+            m(msg({ context: "verb, opens a link" })`Open`),
           ))
         ) {
           throw new McpAppHostRefusal({ message: "Declined by the user." });
         }
         if (!(await tryOpenExternalUrl(url, "mcp-app"))) {
-          throw new McpAppHostRefusal({ message: gt("The link could not be opened.") });
+          throw new McpAppHostRefusal({ message: gt`The link could not be opened.` });
         }
       },
       sendMessage: async (text) => {
         if (
           !(await confirm(
-            m(msg("Send this message from {server}?", { server: app.server })),
+            m(msg`Send this message from ${{ server: app.server }}?`),
             text,
-            m(msg("Send", { $context: "verb, sends the message" })),
+            m(msg({ context: "verb, sends the message" })`Send`),
           ))
         ) {
           throw new McpAppHostRefusal({ message: "Declined by the user." });
@@ -443,9 +438,9 @@ export function ThreadMcpApp(props: {
         const names = files.map((file) => file.name).join(", ");
         if (
           !(await confirm(
-            m(msg("Save a file from {server}?", { server: app.server })),
+            m(msg`Save a file from ${{ server: app.server }}?`),
             names,
-            m(msg("Save", { $context: "verb, confirm button" })),
+            m(msg({ context: "verb, confirm button" })`Save`),
           ))
         ) {
           throw new McpAppHostRefusal({ message: "Declined by the user." });
@@ -469,11 +464,11 @@ export function ThreadMcpApp(props: {
           }
           if (bytes === undefined)
             throw new McpAppHostRefusal({
-              message: gt("{0} has no contents.", { "0": file.name }),
+              message: gt`${{ value0: file.name }} has no contents.`,
             });
           if (bytes.byteLength > MAX_DOWNLOAD_BYTES) {
             throw new McpAppHostRefusal({
-              message: gt("{0} is too large to save.", { "0": file.name }),
+              message: gt`${{ value0: file.name }} is too large to save.`,
             });
           }
           const shared = await shareGeneratedAttachment({
@@ -483,7 +478,7 @@ export function ThreadMcpApp(props: {
           });
           if (!shared)
             throw new McpAppHostRefusal({
-              message: gt("Sharing is not available on this device."),
+              message: gt`Sharing is not available on this device.`,
             });
         }
       },
@@ -544,7 +539,7 @@ export function ThreadMcpApp(props: {
         </Text>
         <View className="items-center">
           <Button
-            label={gt("Show app")}
+            label={gt`Show app`}
             tone="secondary"
             onPress={() => {
               reopenDocument();
@@ -583,7 +578,7 @@ export function ThreadMcpApp(props: {
           onContentProcessDidTerminate={restart}
           onRenderProcessGone={restart}
           source={source!}
-          accessibilityLabel={gt("{server} app", { server: app.server })}
+          accessibilityLabel={gt`${{ server: app.server }} app`}
           style={{ flex: 1, backgroundColor: "transparent" }}
           nestedScrollEnabled
           decelerationRate={webViewDecelerationRate}
