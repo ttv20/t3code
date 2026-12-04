@@ -732,6 +732,16 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
     direction: inherit;
   }
 
+  /*
+   * Autocomplete fields place their icons by the interface direction. Keep the field's box in
+   * that direction too, so its icon padding stays on the icon's side, and resolve the text's
+   * own direction from its content.
+   */
+  input[data-slot="autocomplete-input"][dir="auto"] {
+    direction: inherit;
+    unicode-bidi: plaintext;
+  }
+
   /* Mixed-language copy keeps its own reading order in either UI direction. */
   p {
     unicode-bidi: plaintext;
