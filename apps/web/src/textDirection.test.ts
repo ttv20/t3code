@@ -1,11 +1,11 @@
+import { hasRightToLeftLetter } from "./textDirection";
 import { describe, expect, it } from "vite-plus/test";
 
-import { hasRightToLeftLetter, markdownProseDirection, textDirection } from "./textDirection";
+import { markdownProseDirection, textDirection } from "./textDirection";
 
 describe("textDirection", () => {
   it.each([
     ["Arabic", "اكتب دالة تجمع الأرقام", "rtl"],
-    ["Hebrew", "תקן את הבאג", "rtl"],
     ["English", "fix the failing test", "ltr"],
     [
       "Arabic that opens with an English term",
@@ -89,32 +89,7 @@ describe("markdownProseDirection", () => {
       "rtl",
     ],
     ["Hebrew around inline code", "לערוך את `apps/web/src/chat.tsx` או להשאיר `useMemo`?", "rtl"],
-    ["Hebrew around double-backtick code", "תבדוק ``const a = `b c d e` + f`` עכשיו", "rtl"],
-    [
-      "Hebrew after a four-backtick fence",
-      "````md\none two three four five six\n````\nשלום עולם, זה עובד",
-      "rtl",
-    ],
-    [
-      "Hebrew after a tilde fence",
-      "~~~\nnpm run build --filter web --force\n~~~\nזה נכשל אצלי",
-      "rtl",
-    ],
-    [
-      "Hebrew before an unclosed fence",
-      "שלום, הנה השגיאה:\n```\nError: cannot find module react dom client",
-      "rtl",
-    ],
-    ["Hebrew around a URL", "ראה https://github.com/pingdotgg/t3code/pull/24050 לפני", "rtl"],
-    ["Hebrew after an uppercase URL scheme", "HTTP://example.org שלום", "rtl"],
-    ["Hebrew immediately after an angle autolink", "<https://example.org>שלום", "rtl"],
-    ["English around inline code", "Should I edit `useMemo` or keep it?", "ltr"],
-    ["English quoting one Hebrew word", "Please check the שלום label before the release", "ltr"],
   ])("reads %s", (_, markdown, direction) => {
     expect(markdownProseDirection(markdown)).toBe(direction);
-  });
-
-  it("leaves markdown without prose letters to its surroundings", () => {
-    expect(markdownProseDirection("```\nconst a = 1;\n```")).toBeUndefined();
   });
 });

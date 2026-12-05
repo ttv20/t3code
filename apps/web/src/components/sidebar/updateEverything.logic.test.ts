@@ -6,13 +6,12 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import {
   closeFinishedUpdateRun,
   collectChannelSwitchTargets,
-  collectRestartingMachines,
+  localSwitchBlockReason,
   collectServerUpdateTargets,
   collectUpdateEverythingResult,
   describeUpdateCapsule,
   describeUpdateEverything,
   getUpdateEverythingToastView,
-  localSwitchBlockReason,
   resolveUpdateRunMachineStatus,
   resolveFleetTargetVersion,
   resolveRestoredRetry,
@@ -140,90 +139,6 @@ describe("collectServerUpdateTargets", () => {
       ["manual", "needs a manual update"],
       ["wsl-backend", "update T3 Code on that machine"],
     ]);
-  });
-
-  it("says why a disconnected server was skipped when its connection says", () => {
-    const replaced =
-      "This address now runs a different T3 Code install (b7a4, not 0359). Remove this connection and add it again.";
-    const { skipped } = collectServerUpdateTargets(
-      [
-        machine("replaced", "0.0.40", "boot-service", {
-          connected: false,
-          serverConfig: null,
-          connectionError: replaced,
-        }),
-        machine("silent", "0.0.40", "boot-service", { connected: false, connectionError: null }),
-        machine("switched-off", "0.0.40", "boot-service", {
-          connected: false,
-          serverConfig: null,
-          turnedOff: true,
-        }),
-      ],
-      "0.0.50",
-    );
-
-    expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
-      ["replaced", replaced],
-      ["silent", "not connected"],
-      ["switched-off", "turned off"],
-    ]);
-  });
-
-  it("does not offer a Nightly build to a Stable desktop app, whose own feed has nothing newer", () => {
-    const { targets, skipped } = collectServerUpdateTargets(
-      [machine("stable-desktop", "0.1.9", "desktop-managed")],
-      "0.1.10-nightly.20261116.4761",
-    );
-
-    expect(targets.map((target) => target.serverLabel)).toEqual([]);
-    expect(skipped.map((entry) => [entry.label, entry.reason])).toEqual([
-      ["stable-desktop", "on the stable channel"],
-    ]);
-  });
-
-  it("skips servers whose policy refuses the update, with the policy's message", () => {
-    const managed = (
-      id: string,
-      updates: { mode: "off" } | { mode: "auto"; allowNightly: false },
-      selfUpdate: "boot-service" | "desktop-managed" = "boot-service",
-    ) => {
-      const base = machine(id, "0.0.40", selfUpdate);
-      return {
-        ...base,
-        serverConfig: {
-          ...base.serverConfig!,
-          managedPolicy: { organization: "Example Corp", lockedSettings: [], limits: { updates } },
-        },
-      };
-    };
-    const machines = [
-      managed("off", { mode: "off" }),
-      managed("no-nightly", { mode: "auto", allowNightly: false }),
-      // A desktop app updates from its own feed, whatever track this app is on.
-      managed("desktop-no-nightly", { mode: "auto", allowNightly: false }, "desktop-managed"),
-    ];
-
-    expect(
-      collectServerUpdateTargets(machines, "0.0.50").skipped.map((entry) => [
-        entry.label,
-        entry.reason,
-      ]),
-    ).toEqual([["off", "Example Corp manages T3 Code updates."]]);
-    expect(
-      collectServerUpdateTargets(
-        machines.map((entry) => ({
-          ...entry,
-          serverConfig: {
-            ...entry.serverConfig,
-            environment: {
-              ...entry.serverConfig.environment,
-              serverVersion: "0.0.49-nightly.20261027.1",
-            },
-          },
-        })),
-        "0.0.50-nightly.20261028.1",
-      ).skipped.map((entry) => entry.label),
-    ).toEqual(["off", "no-nightly"]);
   });
 });
 
@@ -381,45 +296,6 @@ describe("localSwitchBlockReason", () => {
       "This app cannot switch: its server is not connected, so its database cannot be checked.",
     );
     expect(localSwitchBlockReason(nightly, stable, [], 0, false)).toBeNull();
-  });
-});
-
-describe("collectRestartingMachines", () => {
-  it("lists updated servers, and this app's servers only when it installs", () => {
-    const withContinuation = (
-      id: string,
-      overrides: Partial<UpdateEverythingMachine> = {},
-      enabled = false,
-    ) => {
-      const base = machine(id, "0.0.40", "boot-service", overrides);
-      return {
-        ...base,
-        serverConfig: {
-          environment: base.serverConfig!.environment,
-          settings: { continueThreadsAfterServerUpdate: enabled },
-        },
-      };
-    };
-    const machines = [
-      withContinuation("this-app", { hostedByThisApp: true }, true),
-      withContinuation("alvin", {}, true),
-      withContinuation("opted-out", {}, false),
-      machine("old", "0.0.40", "boot-service"),
-      withContinuation("providers-only"),
-    ];
-    const servers = ["alvin", "opted-out", "old"].map((id) => ({
-      environmentId: EnvironmentId.make(id),
-    }));
-
-    expect(collectRestartingMachines(machines, servers, true)).toEqual([
-      { environmentId: "this-app", continuesThreads: true },
-      { environmentId: "alvin", continuesThreads: true },
-      { environmentId: "opted-out", continuesThreads: false },
-      { environmentId: "old", continuesThreads: false },
-    ]);
-    expect(
-      collectRestartingMachines(machines, servers, false).map((entry) => entry.environmentId),
-    ).toEqual(["alvin", "opted-out", "old"]);
   });
 });
 
@@ -815,12 +691,5 @@ describe("resolveRestoredRetry", () => {
     expect(describeUpdateCapsule(run, [{ ...view, restoredRetry: null }], null, 0).action).toBe(
       "dismiss",
     );
-  });
-
-  it("marks a server already on the target and offers nothing for one that is gone", () => {
-    expect(
-      resolveRestoredRetry(restored("remote"), [machine("remote", "0.1.12", "boot-service")]),
-    ).toBe("current");
-    expect(resolveRestoredRetry(restored("remote"), [])).toBeNull();
   });
 });

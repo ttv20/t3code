@@ -13,7 +13,6 @@ import { ENVIRONMENT_MACHINE_SYMBOLS } from "../../components/EnvironmentMachine
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { ListActionRow as SettingsActionRow } from "../../components/ui/ListActionRow";
-import { formatBytes } from "../../lib/formatBytes";
 import {
   clearClientCacheAtom,
   clientCacheSummaryAtom,
@@ -23,6 +22,7 @@ import { useServerConfigs } from "../../state/entities";
 import { useSavedRemoteConnections } from "../../state/use-remote-environment-registry";
 import { SettingsScreen } from "./components/SettingsScreen";
 import { SettingsSection } from "./components/SettingsSection";
+import { formatBytes } from "@t3tools/shared/formatBytes";
 
 export function SettingsClientStorageRouteScreen() {
   const gt = useGT();

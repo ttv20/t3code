@@ -13,6 +13,15 @@ import {
   isInsideMarkdownCode,
   threadContextRecord,
 } from "@t3tools/shared/composerContextReferences";
+import { pullRequestComposerContext } from "@t3tools/client-runtime/pull-request-agent-tasks";
+import { environmentComposerContext } from "../../lib/composerContext";
+import { uuidv4 } from "../../lib/uuid";
+import {
+  getComposerDraftSnapshot,
+  setComposerDraftContext,
+  useComposerDraftSelection,
+} from "../../state/use-composer-drafts";
+import { USAGE_LIMITS_COMMAND } from "@t3tools/shared/usageLimits";
 import {
   detectComposerTrigger,
   replaceTextRange,
@@ -41,14 +50,6 @@ import { Atom } from "effect/reactivity";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useEffect, useState } from "react";
 
-import { environmentComposerContext, pullRequestComposerContext } from "../../lib/composerContext";
-import { uuidv4 } from "../../lib/uuid";
-
-import {
-  getComposerDraftSnapshot,
-  setComposerDraftContext,
-  useComposerDraftSelection,
-} from "../../state/use-composer-drafts";
 import type { ComposerEditorSelection } from "../../components/ComposerEditor";
 import { providerWorkspaceSnapshotRefresh } from "../../state/provider-workspace-snapshot-refresh";
 import {
@@ -68,7 +69,6 @@ import {
   type ComposerEnvironmentCandidate,
 } from "@t3tools/client-runtime/composerThreadItems";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import { USAGE_LIMITS_COMMAND } from "@t3tools/shared/usageLimits";
 
 const EMPTY_THREAD_SHELLS: ReadonlyArray<EnvironmentThreadShell> = [];
 const EMPTY_PROJECTS: ReadonlyArray<ComposerProjectCandidate> = [];

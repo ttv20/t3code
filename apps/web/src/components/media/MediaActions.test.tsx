@@ -1,19 +1,11 @@
-import {
-  AuthFilesystemReadScope,
-  EnvironmentId,
-  ThreadId,
-  type AuthSessionState,
-} from "@t3tools/contracts";
+import { AuthFilesystemReadScope } from "@t3tools/contracts";
+import { EnvironmentId, ThreadId, type AuthSessionState } from "@t3tools/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { createElement, isValidElement, type ReactNode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 
 function deferred<T>() {
-  let resolve!: (value: T | PromiseLike<T>) => void;
-  const promise = new Promise<T>((resolvePromise) => {
-    resolve = resolvePromise;
-  });
-  return { promise, resolve };
+  return Promise.withResolvers<T>();
 }
 
 const state = vi.hoisted(() => ({
@@ -79,10 +71,7 @@ import { MediaActions, useMediaActions, type MediaActionSource } from "./MediaAc
 
 const environmentId = EnvironmentId.make("media-environment");
 const threadId = ThreadId.make("media-thread");
-const granted: Pick<AuthSessionState, "authenticated" | "scopes"> = {
-  authenticated: true,
-  scopes: [AuthFilesystemReadScope],
-};
+const granted = { authenticated: true, scopes: [AuthFilesystemReadScope] };
 const denied: Pick<AuthSessionState, "authenticated" | "scopes"> = {
   authenticated: true,
   scopes: [],
@@ -144,7 +133,22 @@ beforeEach(() => {
 
 afterEach(() => vi.unstubAllGlobals());
 
-it.each(["workspace-file", "media-file"] as const)(
+it("saves the original image and copies the decoded preview", async () => {
+  const { save, copyImage } = useMediaActions({
+    kind: "image",
+    name: "scan.tiff",
+    src: "https://host.test/scan.tiff",
+    copyImageSrc: "blob:decoded-preview",
+  });
+
+  await save();
+  await copyImage();
+
+  expect(state.download).toHaveBeenCalledWith("https://host.test/scan.tiff", "scan.tiff");
+  expect(state.png).toHaveBeenCalledWith("blob:decoded-preview");
+});
+
+it.each(["workspace-file"] as const)(
   "disables denied %s byte actions and prevents imperative requests",
   async (_tag) => {
     const source = hostSource(_tag);

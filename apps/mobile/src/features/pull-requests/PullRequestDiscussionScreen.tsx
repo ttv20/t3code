@@ -31,10 +31,10 @@ import { PullRequestCompletionSuggestions } from "./PullRequestCompletionSuggest
 import { PullRequestMarkdown, PullRequestMarkdownRepository } from "./PullRequestMarkdown";
 import { PullRequestAvatar } from "./PullRequestPresentation";
 import { PullRequestCommentFooter } from "./PullRequestReactions";
-import { pullRequestReviewKey } from "./pullRequestReviewDrafts";
 import { usePullRequestCompletions } from "./usePullRequestCompletions";
 import { pullRequestTarget, type PullRequestParams } from "./usePullRequestDiff";
 import { usePullRequestPermissions } from "./usePullRequestPermissions";
+import { pullRequestReviewKey } from "@t3tools/client-runtime/pull-request-review-drafts";
 
 import { m } from "../../i18n/messages";
 

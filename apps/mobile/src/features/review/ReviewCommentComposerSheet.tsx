@@ -31,8 +31,10 @@ import {
 } from "./reviewCommentSelection";
 import { changeTone, DiffTokenText, ReviewChangeBar } from "./reviewDiffRendering";
 
+import type { ReviewRenderableLineRow } from "./reviewModel";
+
 const REVIEW_COMMENT_PREVIEW_MAX_LINES = 5;
-const NO_LINES: ReturnType<typeof getSelectedReviewCommentLines> = [];
+const NO_LINES: ReadonlyArray<ReviewRenderableLineRow> = [];
 const NO_HIGHLIGHTS: ReturnType<typeof highlightReviewSelectedLines> = {};
 
 type ReviewCommentComposerSheetProps = StaticScreenProps<{

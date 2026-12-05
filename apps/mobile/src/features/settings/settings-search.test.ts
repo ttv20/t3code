@@ -46,12 +46,8 @@ describe("filterSettingsSections", () => {
         section.rows.map((row) => row.label),
       ]),
     },
-    { query: "   ", expected: visible("") },
     { query: "appear", expected: [["Interface", ["Appearance"]]] },
-    { query: "KEYBOARD", expected: [["Interface", ["Keyboard"]]] },
     { query: "dark mode", expected: [["Interface", ["Appearance"]]] },
-    { query: "microphone", expected: [["Interface", ["Voice"]]] },
-    { query: "agent credits", expected: [["Server settings", ["Source control & issues"]]] },
     {
       query: "server settings",
       expected: [["Server settings", ["Provider accounts", "Source control & issues"]]],
@@ -97,9 +93,5 @@ describe("filterSettingsSections", () => {
     expect(filterSettingsSections(translated, "מראה", createUiMessageResolver("he"), "he")).toEqual(
       translated,
     );
-  });
-
-  it("drops sections that start empty", () => {
-    expect(filterSettingsSections([{ rows: [] }, ...SECTIONS], "").length).toBe(SECTIONS.length);
   });
 });

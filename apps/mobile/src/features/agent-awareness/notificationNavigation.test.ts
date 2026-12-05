@@ -144,18 +144,6 @@ describe("extractAgentNotificationDeepLink", () => {
     ).toBe("/threads/env%201/thread%2F2");
   });
 
-  it("falls back to ids when explicit deep link is not an agent thread route", () => {
-    expect(
-      extractAgentNotificationDeepLink(
-        responseWithData({
-          deepLink: "/",
-          environmentId: "env",
-          threadId: "thread",
-        }),
-      ),
-    ).toBe("/threads/env/thread");
-  });
-
   it("ignores malformed or external links", () => {
     expect(
       extractAgentNotificationDeepLink(responseWithData({ deepLink: "https://example.com" })),

@@ -8,6 +8,7 @@ import { AppBar } from "../../../components/ui/AppBar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   letterStopNotes,
+  reviewGuideState,
   stepTourPosition,
   stopFilePaths,
 } from "@t3tools/client-runtime/review-guide-tour";
@@ -34,7 +35,7 @@ import { usePullRequestPermissions } from "../usePullRequestPermissions";
 import { GuideNotice } from "./GuideNotice";
 import { GuideOutline } from "./GuideOutline";
 import { ReviewGuideExcerpt } from "./ReviewGuideExcerpt";
-import { reviewGuideState } from "./reviewGuideState";
+
 import { useReviewGuide } from "./useReviewGuide";
 
 export type GuideStopParams = PullRequestParams & {

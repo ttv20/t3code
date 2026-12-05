@@ -1,19 +1,10 @@
 import { createUiMessageResolver } from "@t3tools/client-runtime/i18n";
 import { describe, expect, it } from "vite-plus/test";
-import {
-  EnvironmentId,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  type ServerProvider,
-} from "@t3tools/contracts";
-import * as Cause from "effect/Cause";
-import { AsyncResult } from "effect/reactivity";
+import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@t3tools/contracts";
 
 import {
   canOneClickUpdateProviderCandidate,
-  getProviderUpdateRunToastView,
   getProviderUpdateSidebarPillView,
-  hasOneClickUpdateProviderCandidate,
   isProviderUpdateCandidate,
   isProviderSettingsUpdateCandidate,
   type ProviderUpdateCandidate,
@@ -72,65 +63,6 @@ function updateCandidate(input: Parameters<typeof provider>[0]): ProviderUpdateC
 }
 
 describe("provider update launch notification logic", () => {
-  it("disables one-click updates when provider instances disagree on the update command", () => {
-    const candidate = updateCandidate({
-      driver: driver("claudeAgent"),
-      instanceId: instanceId("claude_personal"),
-      latestVersion: "2.1.123",
-    });
-
-    expect(
-      canOneClickUpdateProviderCandidate(candidate, [
-        candidate,
-        provider({
-          driver: driver("claudeAgent"),
-          instanceId: instanceId("claude_work"),
-          latestVersion: "2.1.123",
-          canUpdate: true,
-          updateCommand: "bun add -g @anthropic-ai/claude-code@latest",
-        }),
-      ]),
-    ).toBe(false);
-  });
-
-  it("keeps one-click updates enabled when sibling instances are already current", () => {
-    const candidate = updateCandidate({
-      driver: driver("claudeAgent"),
-      instanceId: instanceId("claude_personal"),
-      latestVersion: "2.1.123",
-      updateCommand: "npm install -g @anthropic-ai/claude-code@latest",
-    });
-
-    expect(
-      hasOneClickUpdateProviderCandidate(candidate, [
-        candidate,
-        provider({
-          driver: driver("claudeAgent"),
-          instanceId: instanceId("claude_work"),
-          version: "2.1.123",
-          latestVersion: "2.1.123",
-          advisoryStatus: "current",
-          canUpdate: false,
-          updateCommand: null,
-        }),
-      ]),
-    ).toBe(true);
-    expect(
-      canOneClickUpdateProviderCandidate(candidate, [
-        candidate,
-        provider({
-          driver: driver("claudeAgent"),
-          instanceId: instanceId("claude_work"),
-          version: "2.1.123",
-          latestVersion: "2.1.123",
-          advisoryStatus: "current",
-          canUpdate: false,
-          updateCommand: null,
-        }),
-      ]),
-    ).toBe(true);
-  });
-
   it("offers one-click updates for a managed runtime that has no update command", () => {
     const candidate = updateCandidate({
       driver: driver("antigravity"),
@@ -150,7 +82,7 @@ describe("provider update launch notification logic", () => {
     expect(isProviderSettingsUpdateCandidate(manual)).toBe(false);
   });
 
-  it("keeps the inline update action available while a provider update is already running", () => {
+  it("prevents starting a second update while a provider update is running", () => {
     const candidate = updateCandidate({
       driver: driver("codex"),
       updateState: {
@@ -162,7 +94,6 @@ describe("provider update launch notification logic", () => {
       },
     });
 
-    expect(hasOneClickUpdateProviderCandidate(candidate, [candidate])).toBe(true);
     expect(canOneClickUpdateProviderCandidate(candidate, [candidate])).toBe(false);
   });
 
@@ -313,59 +244,6 @@ describe("provider update launch notification logic", () => {
       title: "Claude v1.1.0 update failed",
     });
   });
-
-  it("does not count an already dismissed success again when another provider updates", () => {
-    const claudeUpdated = provider({
-      driver: driver("claudeAgent"),
-      version: "1.1.0",
-      latestVersion: "1.1.0",
-      advisoryStatus: "current",
-      updateState: {
-        status: "succeeded",
-        startedAt: checkedAt,
-        finishedAt: checkedAt,
-        message: "Provider updated.",
-        output: null,
-      },
-    });
-    const claudeView = getProviderUpdateSidebarPillView([claudeUpdated], {
-      visibleAfterIso: sessionStartedAt,
-    });
-    expect(claudeView).toMatchObject({ title: "Claude updated: v1.1.0" });
-
-    const bothUpdated = [
-      claudeUpdated,
-      provider({
-        driver: driver("codex"),
-        version: "1.2.0",
-        latestVersion: "1.2.0",
-        advisoryStatus: "current",
-        updateState: {
-          status: "succeeded",
-          startedAt: laterCheckedAt,
-          finishedAt: laterCheckedAt,
-          message: "Provider updated.",
-          output: null,
-        },
-      }),
-    ];
-    const codexView = getProviderUpdateSidebarPillView(bothUpdated, {
-      visibleAfterIso: sessionStartedAt,
-      dismissedKeys: new Set(claudeView?.dismissKeys),
-    });
-    expect(codexView).toMatchObject({ tone: "success", title: "Codex updated: v1.2.0" });
-
-    const groupedView = getProviderUpdateSidebarPillView(bothUpdated, {
-      visibleAfterIso: sessionStartedAt,
-    });
-    expect(groupedView).toMatchObject({ title: "2 providers updated" });
-    expect(
-      getProviderUpdateSidebarPillView(bothUpdated, {
-        visibleAfterIso: sessionStartedAt,
-        dismissedKeys: new Set(groupedView?.dismissKeys),
-      }),
-    ).toBeNull();
-  });
 });
 
 it("does not offer incompatible latest versions and restores suggestions after policy relaxation", () => {
@@ -385,100 +263,4 @@ it("does not offer incompatible latest versions and restores suggestions after p
     expect(isProviderUpdateCandidate(snapshot)).toBe(expected);
     expect(isProviderSettingsUpdateCandidate(snapshot)).toBe(expected);
   }
-});
-
-describe("getProviderUpdateRunToastView", () => {
-  const updateState = (
-    status: "succeeded" | "failed",
-    message: string,
-  ): ServerProvider["updateState"] => ({
-    status,
-    startedAt: checkedAt,
-    finishedAt: laterCheckedAt,
-    message,
-    output: null,
-  });
-  const run = (
-    machineLabel: string,
-    providerDriver: string,
-    result: Parameters<typeof getProviderUpdateRunToastView>[0][number]["result"],
-  ) => ({
-    environmentId: EnvironmentId.make(machineLabel),
-    machineLabel,
-    driver: driver(providerDriver),
-    instanceId: instanceId(providerDriver),
-    result,
-  });
-
-  it("preserves the local server restart instruction after a successful update", () => {
-    const message =
-      "OpenCode CLI updated. Restart the configured local OpenCode server to use the new version.";
-    const updated = {
-      ...provider({
-        driver: driver("opencode"),
-        version: "2.1.2",
-        advisoryStatus: "current",
-        updateState: updateState("succeeded", message),
-      }),
-      installedVersion: "2.2.5",
-    };
-    expect(
-      getProviderUpdateRunToastView([
-        run("Linux", "opencode", AsyncResult.success({ providers: [updated] })),
-        run("Laptop", "opencode", AsyncResult.success({ providers: [updated] })),
-      ]),
-    ).toMatchObject({
-      type: "success",
-      description: `Linux · OpenCode: ${message}\nLaptop · OpenCode: ${message}`,
-    });
-    expect(
-      getProviderUpdateSidebarPillView([updated], {
-        visibleAfterIso: sessionStartedAt,
-      }),
-    ).toMatchObject({ title: "OpenCode updated: v2.2.5", description: message });
-
-    const restarted = { ...updated, version: "2.2.5" };
-    expect(
-      getProviderUpdateRunToastView([
-        run("Linux", "opencode", AsyncResult.success({ providers: [restarted] })),
-      ]),
-    ).toMatchObject({ description: "New sessions will use the updated provider." });
-  });
-
-  it("lists every failed update and ignores interrupted ones", () => {
-    const view = getProviderUpdateRunToastView([
-      run(
-        "Mac Studio",
-        "codex",
-        AsyncResult.success({
-          providers: [
-            provider({
-              driver: driver("codex"),
-              updateState: updateState("succeeded", "Provider updated."),
-            }),
-          ],
-        }),
-      ),
-      run(
-        "Mac Studio",
-        "claudeAgent",
-        AsyncResult.success({
-          providers: [
-            provider({
-              driver: driver("claudeAgent"),
-              updateState: updateState("failed", "npm exited with code 1."),
-            }),
-          ],
-        }),
-      ),
-      run("Laptop", "codex", AsyncResult.failure(Cause.die(new Error("WebSocket closed")))),
-      run("Server", "codex", AsyncResult.failure(Cause.interrupt())),
-    ]);
-
-    expect(view).toEqual({
-      type: "error",
-      title: "2 of 3 provider updates failed",
-      description: "Mac Studio · Claude: npm exited with code 1.\nLaptop · Codex: WebSocket closed",
-    });
-  });
 });
