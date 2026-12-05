@@ -451,6 +451,12 @@ it("does not persist a provisional workspace default after releasing inactive st
 
 it("re-reads tracked folders while a new worktree has no repository to offer", async () => {
   using screen = setup();
+  mocks.projects.mockReturnValue(
+    screen.projects.map((p) => ({
+      ...p,
+      trackedFolders: [{ path: `${p.workspaceRoot}/child`, name: "child" }],
+    })),
+  );
   await screen.render(true);
   expect(screen.current.workspaceMode).toBe("worktree");
   expect(mocks.refreshRepositoryChoices).toHaveBeenCalledOnce();
@@ -460,6 +466,15 @@ it("re-reads tracked folders while a new worktree has no repository to offer", a
   expect(mocks.refreshRepositoryChoices).toHaveBeenCalledTimes(2);
 
   act(() => screen.current.setWorkspaceMode("local"));
+  act(() => mocks.appActive.forEach((onActive) => onActive()));
+  expect(mocks.refreshRepositoryChoices).toHaveBeenCalledTimes(3);
+
+  mocks.repositoryChoices.mockReturnValue({
+    choices: [{ path: "/a/child", label: "child" }],
+    tracksGitRepositories: true,
+    refresh: mocks.refreshRepositoryChoices,
+  });
+  await screen.render(true);
   expect(mocks.appActive.size).toBe(0);
 });
 
