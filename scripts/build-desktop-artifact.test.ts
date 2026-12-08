@@ -655,7 +655,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         const path = yield* Path.Path;
         const fixture = yield* makeWindowsPayloadFixture({ copyUnpackedNatives: true });
         // Match the loose-file count of the current Windows release payload.
-        for (let index = 0; index < 102; index += 1) {
+        for (let index = 0; index < 139; index += 1) {
           yield* fs.writeFileString(
             path.join(fixture.packagedAppDir, `runtime-${index}.dll`),
             "MZ",
@@ -680,7 +680,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         ]);
 
         assert.equal(result.packagedAppDir, fixture.packagedAppDir);
-        assert.equal(result.fileCount, 107);
+        assert.equal(result.fileCount, 144);
         assert.deepStrictEqual(result.unpackedFiles, ["node_modules/native/addon.node"]);
         assert.isBelow(result.fileCount, WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT);
         assert.deepStrictEqual(secondAsar, firstAsar);
