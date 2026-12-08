@@ -42,6 +42,7 @@ import {
   deriveThreadRuntime,
   isBackgroundWorkStopPending,
   presentRunStop,
+  providerGoalControls,
   threadRuntimeHasInterruptibleRun,
 } from "./threadExecution.ts";
 
@@ -869,23 +870,22 @@ describe("presentProviderGoal", () => {
     ).toBe("המטרה הושהתה");
   });
   it("summarizes Codex accounting and offers resume once the goal stops short", () => {
-    expect(
-      presentProviderGoal(
-        {
-          objective: "Ship the feature",
-          status: "paused",
-          tokensUsed: 12_400,
-          tokenBudget: 50_000,
-          timeUsedSeconds: 245,
-        },
-        false,
-      ),
-    ).toEqual({
+    const goal = {
+      objective: "Ship the feature",
+      status: "paused" as const,
+      tokensUsed: 12_400,
+      tokenBudget: 50_000,
+      timeUsedSeconds: 245,
+    };
+    expect(presentProviderGoal(goal, false)).toEqual({
       title: "Goal paused",
       objective: "Ship the feature",
       usage: "12k / 50k tokens · 4m 5s",
-      canResume: true,
     });
+    expect(
+      providerGoalControls({ goal, driver: ProviderDriverKind.make("codex"), busy: false })
+        .canResume,
+    ).toBe(true);
   });
 
   it("counts Claude evaluator checks and never offers resume", () => {
@@ -895,8 +895,14 @@ describe("presentProviderGoal", () => {
       title: "Pursuing goal",
       objective: "All tests pass",
       usage: "1 check",
-      canResume: false,
     });
+    expect(
+      providerGoalControls({
+        goal: { objective: "All tests pass", status: "paused" },
+        driver: ProviderDriverKind.make("claudeAgent"),
+        busy: false,
+      }).canResume,
+    ).toBe(false);
     expect(
       presentProviderGoal({ objective: "All tests pass", status: "complete", checks: 0 }, false)
         .usage,

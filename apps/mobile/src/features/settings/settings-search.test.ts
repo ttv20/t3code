@@ -69,7 +69,7 @@ describe("filterSettingsSections", () => {
     {
       query: "ממשק",
       locale: "he" as const,
-      expected: [["Interface", ["Appearance", "Keyboard", "Voice", "General"]]],
+      expected: [["Interface", ["Appearance", "Chat", "Keyboard", "Voice", "General"]]],
     },
     { query: "גודל הגופן", locale: "he" as const, expected: [["Interface", ["Appearance"]]] },
     { query: "appearance", locale: "he" as const, expected: [["Interface", ["Appearance"]]] },
