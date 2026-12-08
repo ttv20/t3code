@@ -273,4 +273,13 @@ describe("resolveTimelineMinimapPreview", () => {
     });
     expect(preview?.userText).toBe("Build log");
   });
+  it("keeps single tildes as the user message bubble shows them", () => {
+    const preview = resolveTimelineMinimapPreview({
+      id: "turn-1",
+      rowIndex: 0,
+      userText: "Deploy takes 2~3 days, review 4~5 days",
+      assistantText: null,
+    });
+    expect(preview?.userText).toBe("Deploy takes 2~3 days, review 4~5 days");
+  });
 });

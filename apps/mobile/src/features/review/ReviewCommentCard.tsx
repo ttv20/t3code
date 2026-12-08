@@ -1,14 +1,17 @@
 import { useMessages } from "gt-react-native";
 import { memo, useMemo, useState } from "react";
 import { getFiletypeFromFileName } from "@pierre/diffs/utils/getFiletypeFromFileName";
-
-import { Text as NativeText, ScrollView, StyleSheet, View, type ColorValue } from "react-native";
-import { SymbolView } from "../../components/ui/AppSymbol";
-import { AppText as Text } from "../../components/ui/AppText";
-import { useUniwindTheme } from "../../lib/useUniwindTheme";
+import { ScrollView, StyleSheet, Text as NativeText, View, type ColorValue } from "react-native";
+import { isUserAuthoredReviewComment } from "@t3tools/shared/reviewCommentFormat";
 import { SelectableMarkdownText } from "../../native/SelectableMarkdownText";
-import { resolveNativeReviewDiffView } from "../diffs/nativeReviewDiffSurface";
 import { useMarkdownPreviewStyles } from "../files/FileMarkdownPreview";
+import { AppText as Text } from "../../components/ui/AppText";
+import { SymbolView } from "../../components/ui/AppSymbol";
+
+import { useUniwindTheme } from "../../lib/useUniwindTheme";
+
+import { resolveNativeReviewDiffView } from "../diffs/nativeReviewDiffSurface";
+
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { useAppearanceCodeSurface } from "../settings/appearance/useAppearanceCodeSurface";
 import { useMarkdownCodeHighlight } from "../threads/markdownCodeHighlightState";
@@ -169,6 +172,7 @@ export const ReviewCommentCard = memo(function ReviewCommentCard(props: {
         <View className="px-3 py-3">
           <SelectableMarkdownText
             markdown={props.comment.text}
+            userMessage={isUserAuthoredReviewComment(props.comment)}
             textStyle={markdownStyles.nativeTextStyle}
           />
         </View>

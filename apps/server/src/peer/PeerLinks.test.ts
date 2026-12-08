@@ -89,7 +89,7 @@ const makeA = (
   secrets?: typeof ServerSecretStore.layer,
   machine?: Layer.Layer<never>,
 ) =>
-  layerLinkingEnvironment(descriptor, secrets, undefined, machine).pipe(
+  layerLinkingEnvironment(descriptor, secrets, undefined, undefined, machine).pipe(
     Layer.build,
     Effect.map((context) => ({
       links: Context.get(context, PeerLinks.PeerLinks),
@@ -231,6 +231,28 @@ it.effect("links with a pairing code, and the peer holds its agents to the limit
         removed: true,
         endedThere: false,
       });
+    }),
+  ).pipe(Effect.provide(NodeHttpServer.layerTest)),
+);
+
+it.effect("the peer names a linked environment by its current name after it is renamed", () =>
+  Effect.scoped(
+    Effect.gen(function* () {
+      const b = yield* serveB(box);
+      const renamable: { -readonly [K in keyof typeof laptop]: (typeof laptop)[K] } = { ...laptop };
+      const a = yield* makeA(renamable);
+      yield* a.links.link({
+        url: b.url,
+        pairingCode: (yield* b.auth.issuePairingCredential({
+          access: "auto",
+          purpose: "peer-link",
+        })).credential,
+        access: "auto",
+      });
+      expect((yield* probe(a)).caller).toBe("T3 Code · Laptop");
+
+      renamable.label = "Desk";
+      expect((yield* probe(a)).caller).toBe("T3 Code · Desk");
     }),
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
 );

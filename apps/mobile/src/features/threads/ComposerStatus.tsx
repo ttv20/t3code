@@ -74,7 +74,7 @@ export function ComposerStatus(props: {
     environments,
     usage !== null && focused && !props.hidden && props.connected,
   );
-  const now = useVisibleSecondClock(usage !== null && !props.hidden, 60_000);
+  const now = useVisibleSecondClock(usage !== null && !props.hidden, undefined, 60_000);
   const windows = [usage?.session, usage?.weekly].filter((window) => window != null);
   if (context === null && windows.length === 0) return null;
 

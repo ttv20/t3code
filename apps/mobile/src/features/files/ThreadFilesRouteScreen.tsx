@@ -11,6 +11,7 @@ import {
 import { useGT, useMessages } from "gt-react-native";
 import { type ComponentProps, type ReactNode, useId, useMemo, useState } from "react";
 import { Platform, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useAtomValue } from "@effect/atom-react";
 import {
@@ -66,6 +67,18 @@ import {
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { ThreadRouteScreen } from "../threads/ThreadRouteScreen";
 import { FileMarkdownPreview } from "./FileMarkdownPreview";
+import { FileTreeBrowser } from "./FileTreeBrowser";
+import { useFileTreeEntries } from "./useFileTreeEntries";
+import { preloadWorkspaceFileContents } from "./preload-workspace-file";
+import { SourceFileSurface } from "./SourceFileSurface";
+import { ThreadFileNavigatorPane } from "./thread-file-navigator-pane";
+
+import { Toast } from "../../components/ui/Toast";
+
+import { WorkspaceFileImagePreview } from "./WorkspaceFileImagePreview";
+import { WorkspaceFilePreviewError } from "./WorkspaceFilePreviewError";
+import { WorkspaceFileVideoPreview } from "./WorkspaceFileVideoPreview";
+import { WorkspaceFileWebPreview } from "./WorkspaceFileWebPreview";
 import {
   basename,
   fileHeaderSubtitle,
@@ -79,17 +92,9 @@ import {
   resolveWorkspaceRelativeFilePath,
 } from "./filePath";
 import { FilePreviewLoading, FilePreviewNotice } from "./FilePreviewFeedback";
-import { FileTreeBrowser } from "./FileTreeBrowser";
-import { preloadWorkspaceFileContents } from "./preload-workspace-file";
-import { SourceFileSurface } from "./SourceFileSurface";
-import { ThreadFileNavigatorPane } from "./thread-file-navigator-pane";
-import { useFileTreeEntries } from "./useFileTreeEntries";
+
 import { useWorkspaceFileAssetUrlState } from "./workspaceFileAssetUrl";
 import { MOBILE_FULL_FILE_MAX_BYTES, useFullFileText } from "./useFullFileText";
-import { WorkspaceFileImagePreview } from "./WorkspaceFileImagePreview";
-import { WorkspaceFilePreviewError } from "./WorkspaceFilePreviewError";
-import { WorkspaceFileVideoPreview } from "./WorkspaceFileVideoPreview";
-import { WorkspaceFileWebPreview } from "./WorkspaceFileWebPreview";
 
 function FilesBrowserHeader(props: {
   readonly projectName: string;
@@ -668,6 +673,7 @@ export function ThreadFilesTreeScreen(props: ThreadFilesRouteScreenProps) {
 export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
   const navigation = useNavigation();
   const gt = useGT();
+  const insets = useSafeAreaInsets();
   const { fileInspector } = useWorkspacePaneState();
   const { appearance, setCodeWordBreak } = useAppearancePreferences();
   const params = props.route.params;
@@ -1192,6 +1198,15 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
         source={fullScreenPreview}
         onRequestClose={() => setFullScreenPreview(null)}
       />
+      {Platform.OS === "ios" && mediaActions.saved ? (
+        <View
+          pointerEvents="none"
+          className="absolute inset-x-6 z-50"
+          style={{ bottom: insets.bottom + 12 }}
+        >
+          <Toast message={gt`Saved to Photos`} singleLine />
+        </View>
+      ) : null}
     </View>,
   );
 }

@@ -19,7 +19,7 @@ import {
 import { AsyncResult } from "effect/reactivity";
 import * as Haptics from "expo-haptics";
 import { useEffect, useRef, useState } from "react";
-import { Platform, ToastAndroid } from "react-native";
+import { AccessibilityInfo, Platform, ToastAndroid } from "react-native";
 
 import { normalizeNativeMarkdownUrl } from "../lib/markdownLinks";
 
@@ -37,6 +37,8 @@ import { environmentSession } from "./session";
 import { mediaLibraryKind, saveToMediaLibrary } from "../lib/saveToMediaLibrary";
 
 type MediaMenuActionId = MediaActionId | "add-to-chat";
+
+const SAVED_CONFIRMATION_MS = 2_000;
 
 function allowsHostMedia(session: SessionGrantInput | null) {
   return session === null || sessionGrantsScope(session, AuthFilesystemReadScope);
@@ -76,9 +78,17 @@ export function useMediaActions(
   );
   const libraryKind = source ? mediaLibraryKind(source.mimeType) : null;
   const controller = useRef<AbortController | null>(null);
+  const savedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [busy, setBusy] = useState<"share" | "save-to-library" | "attach-file" | null>(null);
+  const [saved, setSaved] = useState(false);
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- cancels page-owned work and stops updating busy state on unmount
-  useEffect(() => () => controller.current?.abort(), []);
+  useEffect(
+    () => () => {
+      controller.current?.abort();
+      if (savedTimer.current !== null) clearTimeout(savedTimer.current);
+    },
+    [],
+  );
 
   const run = (
     kind: NonNullable<typeof busy>,
@@ -166,19 +176,33 @@ export function useMediaActions(
 
   const saveToLibrary = () =>
     run("save-to-library", async (source, signal) => {
+      if (savedTimer.current !== null) {
+        clearTimeout(savedTimer.current);
+        savedTimer.current = null;
+      }
+      setSaved(false);
       const file = await localMediaFile(source, signal);
       if (!file) return;
-      const saved = signal.aborted
+      const result = signal.aborted
         ? null
         : await settlePromise(() => saveToMediaLibrary(file.uri, source.mimeType, source.name));
       file.dispose();
-      if (saved === null) return;
-      if (AsyncResult.isFailure(saved)) throw squashAtomCommandFailure(saved);
+      if (result === null) return;
+      if (AsyncResult.isFailure(result)) throw squashAtomCommandFailure(result);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      if (!signal.aborted) {
+        setSaved(true);
+        savedTimer.current = setTimeout(() => {
+          savedTimer.current = null;
+          setSaved(false);
+        }, SAVED_CONFIRMATION_MS);
+      }
       // The menu or viewer stays as it was, so Android says where the file went.
       if (Platform.OS === "android") {
         const folder = libraryKind === "video" ? "Movies/T3 Code" : "Pictures/T3 Code";
         ToastAndroid.show(gt`Saved to ${{ folder }}`, ToastAndroid.SHORT);
+      } else if (Platform.OS === "ios") {
+        AccessibilityInfo.announceForAccessibility(m(msg("Saved to Photos")));
       }
     });
 
@@ -285,6 +309,9 @@ export function useMediaActions(
     title: reference?.kind === "file" ? reference.path : reference?.url,
     actions,
     sharing: busy === "share",
+    saving: busy === "save-to-library",
+    saved,
     share,
+    saveToLibrary,
   };
 }

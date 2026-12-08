@@ -1,6 +1,8 @@
 import * as Notifications from "expo-notifications";
 import { AppState, Platform } from "react-native";
 
+import { whenRootNavigationReady } from "../../lib/rootNavigation";
+import { consumeAndroidLaunchIntent } from "../../native/androidLaunchIntent";
 import { setAndroidThreadOnScreen } from "./androidNotifications";
 import { foregroundNotificationBehavior } from "./foregroundNotificationBehavior";
 import { routeAgentNotificationResponseOnce, threadDeepLinkOnScreen } from "./notificationPayload";
@@ -35,6 +37,7 @@ export function setAgentNotificationPathname(pathname: string): void {
  * notification's deep link through `navigate`.
  */
 export function installAgentNotificationNavigation(navigate: (href: string) => void): () => void {
+  let disposed = false;
   const handledResponseIds = new Set<string>();
   Notifications.setNotificationHandler({
     handleNotification: (notification) =>
@@ -50,12 +53,23 @@ export function installAgentNotificationNavigation(navigate: (href: string) => v
   });
   void consumeLastAgentNotificationResponse({
     getLastResponse: () => Notifications.getLastNotificationResponseAsync(),
-    clearLastResponse: () => Notifications.clearLastNotificationResponseAsync(),
+    clearLastResponse: async () => {
+      await Notifications.clearLastNotificationResponseAsync();
+      if (disposed) return;
+      // Wait for root navigation readiness so Android's ReactContext has an attached currentActivity.
+      whenRootNavigationReady(() => {
+        if (disposed) return;
+        void consumeAndroidLaunchIntent("notification").catch((error: unknown) => {
+          console.warn("[notifications] failed to consume launch notification intent", error);
+        });
+      });
+    },
     handleResponse,
   });
 
   return () => {
     appStateSubscription.remove();
+    disposed = true;
     subscription.remove();
     Notifications.setNotificationHandler(null);
   };

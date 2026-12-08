@@ -34,6 +34,7 @@ import { Sheet } from "../../components/ui/Sheet";
 import { PdfPreview } from "../../components/PdfPreview";
 import { m } from "../../i18n/messages";
 import { downloadAndShareAttachment } from "../../lib/attachmentDownload";
+import { removeDocumentPickerCacheFiles } from "../../lib/composerImages";
 import { beginForegroundHandoff } from "../../lib/foreground-handoff";
 import { usePreviewStreamAccess } from "../../state/preview";
 import { previewPromptText } from "./previewPromptText";
@@ -74,6 +75,7 @@ type NativeStreamBridge = {
 
 async function sendFilesToPage(chooser: PreviewStreamFileChooser, pick: boolean) {
   const body = new FormData();
+  const stagedUris: string[] = [];
   if (pick) {
     const { getDocumentAsync } = await import("expo-document-picker");
     const endHandoff = beginForegroundHandoff();
@@ -84,6 +86,7 @@ async function sendFilesToPage(chooser: PreviewStreamFileChooser, pick: boolean)
       endHandoff();
     }
     for (const asset of result.canceled ? [] : result.assets) {
+      stagedUris.push(asset.uri);
       body.append("file", {
         uri: asset.uri,
         name: asset.name,
@@ -91,12 +94,16 @@ async function sendFilesToPage(chooser: PreviewStreamFileChooser, pick: boolean)
       } as unknown as Blob);
     }
   }
-  const response = await fetch(chooser.uploadUrl, {
-    method: "POST",
-    body,
-    credentials: chooser.credentials ? "include" : "omit",
-  });
-  if (!response.ok) throw new Error((await response.text()) || m(msg("The upload was refused.")));
+  try {
+    const response = await fetch(chooser.uploadUrl, {
+      method: "POST",
+      body,
+      credentials: chooser.credentials ? "include" : "omit",
+    });
+    if (!response.ok) throw new Error((await response.text()) || m(msg("The upload was refused.")));
+  } finally {
+    await removeDocumentPickerCacheFiles(stagedUris);
+  }
 }
 
 function offerDownload(download: PreviewStreamDownload) {

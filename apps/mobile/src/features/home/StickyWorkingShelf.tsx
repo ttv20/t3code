@@ -15,7 +15,7 @@ export function StickyWorkingShelf(props: {
   readonly renderItem: (
     item: ThreadListV2ListItem,
     gesture: ReturnType<typeof useNativeGesture>,
-  ) => ReactElement;
+  ) => ReactElement | null;
   readonly onScrollBeginDrag: () => void;
 }) {
   const gesture = useNativeGesture();

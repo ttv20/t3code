@@ -7,7 +7,7 @@ import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime
 import type { ComposerContextRecord, EnvironmentId } from "@t3tools/contracts";
 import { AsyncResult } from "effect/reactivity";
 import { Image } from "expo-image";
-import { useId, useState } from "react";
+import { use, useEffect, useId, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { assetImageSource } from "../lib/assetImageSource";
@@ -24,6 +24,7 @@ import { AppText as Text } from "./ui/AppText";
 import * as Dialog from "./ui/Dialog";
 import { FilePreviewModal } from "./ui/FilePreviewModal";
 import { PresentationSource } from "./ui/NativePresentation";
+import { SheetOpenContext } from "./ui/SheetOpenContext";
 
 export function ComposerContextAttachment(props: {
   record: Extract<ComposerContextRecord, { attachmentId: string }>;
@@ -49,13 +50,21 @@ export function ComposerContextAttachment(props: {
   const error = localPreview.error ? gt`The local file is unavailable. Attach it again.` : null;
   const [sharing, setSharing] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
+  const sheetOpen = use(SheetOpenContext);
+  const shareRequest = useRef<AbortController | null>(null);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- aborts the in-flight share once its sheet starts closing or unmounts
+  useEffect(() => {
+    if (!sheetOpen) shareRequest.current?.abort();
+    return () => shareRequest.current?.abort();
+  }, [sheetOpen]);
   const uri = local
     ? localPreview.uri
     : (inlineUri ?? (asset._tag === "Success" ? asset.url : null));
   const share = async () => {
-    if (sharing) return;
+    if (shareRequest.current) return;
     setSharing(true);
     const controller = new AbortController();
+    shareRequest.current = controller;
     const result = await settlePromise(async () => {
       if (local) {
         const preview = await loadLocalAttachmentPreview(local, controller.signal);
@@ -76,6 +85,8 @@ export function ComposerContextAttachment(props: {
         sourceIdentifier: shareSourceIdentifier,
       });
     });
+    if (controller.signal.aborted) return;
+    shareRequest.current = null;
     setSharing(false);
     if (AsyncResult.isFailure(result)) {
       const cause = squashAtomCommandFailure(result);
