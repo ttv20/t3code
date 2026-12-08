@@ -810,7 +810,6 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
     scale: -1 1;
   }
 
-  ::highlight(t3-assistant-citation) {
   /* The cited reply carries the marker and the animated opacity. */
   [data-citation-highlighted]::highlight(t3-assistant-citation),
   [data-citation-highlighted] ::highlight(t3-assistant-citation) {
