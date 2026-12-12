@@ -95,6 +95,14 @@ import {
 import { workspaceDetailRouter } from "./features/layout/workspace/workspace-detail-selection";
 import { DEFAULT_SETTINGS_PAGE } from "./features/layout/workspace/workspace-tab-navigation";
 
+import {
+  FullscreenThreadRouteScreen,
+  ThreadRouteScreen,
+} from "./features/threads/ThreadRouteScreen";
+import { McpAppFullscreenScreen } from "./features/threads/McpAppFullscreenScreen";
+
+import { WelcomeRouteScreen } from "./features/connection/WelcomeRouteScreen";
+
 import { AddProjectDestinationRoute } from "./features/projects/AddProjectDestinationRoute";
 import {
   AddProjectLocalRoute,
@@ -152,6 +160,11 @@ import { SettingsKeyboardRouteScreen } from "./features/settings/SettingsKeyboar
 import { SettingsLegalRouteScreen } from "./features/settings/SettingsLegalRouteScreen";
 import { SettingsNotificationsRouteScreen } from "./features/settings/SettingsNotificationsRouteScreen";
 import {
+  SettingsVoiceAdvancedRouteScreen,
+  SettingsVoiceRouteScreen,
+} from "./features/settings/SettingsVoiceRouteScreen";
+import { SettingsVoiceModelsRouteScreen } from "./features/settings/SettingsVoiceModelsRouteScreen";
+import {
   SettingsOpenSourceLicenseRouteScreen,
   SettingsOpenSourceLicensesRouteScreen,
 } from "./features/settings/SettingsOpenSourceLicensesRouteScreen";
@@ -159,17 +172,10 @@ import { SettingsProjectGroupingRouteScreen } from "./features/settings/Settings
 import { SettingsProjectOverviewRouteScreen } from "./features/settings/SettingsProjectOverviewRouteScreen";
 import { SettingsProviderAccountsRouteScreen } from "./features/settings/SettingsProviderAccountsRouteScreen";
 import { SettingsRouteScreen } from "./features/settings/SettingsRouteScreen";
-import { SettingsVoiceModelsRouteScreen } from "./features/settings/SettingsVoiceModelsRouteScreen";
-import { SettingsVoiceRouteScreen } from "./features/settings/SettingsVoiceRouteScreen";
+
 import { SettingsLabsRouteScreen } from "./features/settings/ThreadSettingsSections";
 import { ShowcaseReadyMarker } from "./features/showcase/ShowcaseCaptureCoordinator";
 
-import { McpAppFullscreenScreen } from "./features/threads/McpAppFullscreenScreen";
-
-import {
-  FullscreenThreadRouteScreen,
-  ThreadRouteScreen,
-} from "./features/threads/ThreadRouteScreen";
 import { UsageLimitAccountScreen } from "./features/usage/UsageLimitsPooled";
 import { UsageRouteScreen } from "./features/usage/UsageRouteScreen";
 import { WorkflowRunRouteScreen } from "./features/workflows/WorkflowRunRouteScreen";
@@ -214,6 +220,7 @@ const ROUTE_TITLES: Readonly<Record<string, string | Msg>> = {
   SettingsProjectOverview: msg("Projects"),
   SettingsKeyboard: msg("Keyboard"),
   SettingsVoice: msg("Voice"),
+  SettingsVoiceAdvanced: msg("Advanced"),
   SettingsFollowUp: msg({ context: "noun, settings page title" })`Chat`,
   SettingsScheduledTasks: msg("Scheduled tasks"),
   SettingsScheduledTaskNew: msg("New scheduled task"),
@@ -384,6 +391,11 @@ const SETTINGS_SCREENS = {
   SettingsVoice: createNativeStackScreen({
     screen: SettingsVoiceRouteScreen,
     linking: { path: "settings/voice", alias: ["settings/microphone"] },
+    options: settingsPage(),
+  }),
+  SettingsVoiceAdvanced: createNativeStackScreen({
+    screen: SettingsVoiceAdvancedRouteScreen,
+    linking: "settings/voice/advanced",
     options: settingsPage(),
   }),
   SettingsVoiceModels: createNativeStackScreen({
@@ -886,6 +898,14 @@ const RootStackConfig = createWorkspaceStackNavigator({
       linking: "settings/legal",
       options: modalRoute({ header: "solid" }),
     }),
+    Welcome: createNativeStackScreen({
+      screen: WelcomeRouteScreen,
+      options: {
+        ...immersiveRoute({ fullWidth: true }),
+        animation: "none",
+        statusBarStyle: "light",
+      },
+    }),
     ConnectOnboarding: createNativeStackScreen({
       screen: ConnectOnboardingRouteScreen,
       linking: "connect-onboarding",
@@ -903,7 +923,10 @@ const RootStackConfig = createWorkspaceStackNavigator({
     ConnectionsNew: createNativeStackScreen({
       screen: ConnectionsNewRouteScreen,
       linking: "connections/new",
-      options: sheetRoute({ detent: 0.55, maxDetent: 0.7 }),
+      options: ({ route }) =>
+        route.params?.mode === "direct"
+          ? sheetRoute({ detent: "full" })
+          : sheetRoute({ detent: 0.55, maxDetent: 0.7 }),
     }),
     NotFound: createNativeStackScreen({
       screen: NotFoundScreen,

@@ -15,9 +15,11 @@ import { useRef, useState } from "react";
 import { TextInput, View } from "react-native";
 import { m } from "../../i18n/messages";
 
+import * as Dialog from "../../components/ui/Dialog";
+import { ProviderIcon } from "../../components/ProviderIcon";
 import { AppText as Text } from "../../components/ui/AppText";
 import { ControlPill } from "../../components/ui/ControlPill";
-import * as Dialog from "../../components/ui/Dialog";
+
 import { ListActionRow } from "../../components/ui/ListActionRow";
 import { Menu } from "../../components/ui/Menu";
 import { serverEnvironment } from "../../state/server";
@@ -67,9 +69,11 @@ function useProviderInstanceMutation(environment: SettingsTarget) {
 export function ClaudeAccount({
   environment,
   provider,
+  divider,
 }: {
   readonly environment: SettingsTarget;
   readonly provider: ServerProvider;
+  readonly divider: boolean;
 }) {
   const gt = useGT();
   const [editing, setEditing] = useState(false);
@@ -122,14 +126,17 @@ export function ClaudeAccount({
     );
   }
   return (
-    <View className="border-t border-border-subtle">
+    <View className={divider ? "border-t border-border-subtle" : undefined}>
       <View className="min-h-16 flex-row items-center gap-3 px-4 py-3">
+        <ProviderIcon provider={provider.driver} size={22} />
         <View className="min-w-0 shrink grow gap-0.5">
           <Text textRole="body" className="text-foreground" numberOfLines={1}>
             {name}
           </Text>
           <Text textRole="footnote" className="text-foreground-muted" numberOfLines={2}>
-            {[status, configDir || gt`Default config folder`].filter(Boolean).join(" · ")}
+            {[name === "Claude" ? null : "Claude", status, configDir || gt`Default config folder`]
+              .filter(Boolean)
+              .join(" · ")}
           </Text>
         </View>
         {editing ? null : (

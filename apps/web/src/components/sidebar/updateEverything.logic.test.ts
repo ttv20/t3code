@@ -1,3 +1,4 @@
+import { ProviderDriverKind } from "@t3tools/contracts";
 import { createUiMessageResolver } from "@t3tools/client-runtime/i18n";
 import * as messages from "~/i18n/messages";
 import { EnvironmentId, type ServerSelfUpdateCapability } from "@t3tools/contracts";
@@ -410,9 +411,24 @@ describe("describeUpdateEverything", () => {
         },
       ],
       providerMachines: [
-        { environmentId: id("npm"), label: "bb-1", providers: ["Codex", "Claude"] },
-        { environmentId: id("local"), label: "Mainbook", providers: ["Codex"] },
-        { environmentId: id("manual"), label: "alvin", providers: ["Claude"] },
+        {
+          environmentId: id("npm"),
+          label: "bb-1",
+          candidates: [
+            { driver: ProviderDriverKind.make("codex") },
+            { driver: ProviderDriverKind.make("claudeAgent") },
+          ],
+        },
+        {
+          environmentId: id("local"),
+          label: "Mainbook",
+          candidates: [{ driver: ProviderDriverKind.make("codex") }],
+        },
+        {
+          environmentId: id("manual"),
+          label: "alvin",
+          candidates: [{ driver: ProviderDriverKind.make("claudeAgent") }],
+        },
       ],
       skipped: [
         { environmentId: id("manual"), label: "alvin", reason: "needs a manual update" },
@@ -562,7 +578,7 @@ describe("update everything summary", () => {
       { label: "busy", outcome: { status: "skipped" } },
     ],
     providers: [
-      { status: "updated" },
+      { status: "updated", driver: ProviderDriverKind.make("codex"), message: null },
       { status: "interrupted" },
       { status: "failed", line: "box · Codex: npm exited with code 1." },
     ],

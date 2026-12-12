@@ -224,12 +224,45 @@ export function sliceThoughtPreviewSource(text: string): string {
 
 const thoughtPreviews = new Map<string, MarkdownExtensions>();
 
-/** Compact reasoning keeps formulas while flattening other Markdown into label text. */
-export function thoughtPreviewMarkdown(fallback: string): MarkdownExtensions {
-  let extensions = thoughtPreviews.get(fallback);
+/**
+ * Compact reasoning keeps formulas while flattening other Markdown into label text.
+ * Already-flattened text passes "text", so a `<Button>` from its code spans still shows.
+ */
+export function thoughtPreviewMarkdown(fallback: string, html?: "text"): MarkdownExtensions {
+  const key = `${html ?? ""}:${fallback}`;
+  let extensions = thoughtPreviews.get(key);
   if (!extensions) {
-    extensions = { preview: { fallback, maxLength: THOUGHT_PREVIEW_MAX_LENGTH } };
-    thoughtPreviews.set(fallback, extensions);
+    extensions = {
+      preview: { fallback, maxLength: THOUGHT_PREVIEW_MAX_LENGTH, ...(html && { html }) },
+    };
+    thoughtPreviews.set(key, extensions);
   }
   return extensions;
+}
+
+const PATH_TOKEN_PATTERN =
+  /(^|[\s־\-([{'"`])((?:(?:~\/|\.{1,2}\/|\/|[A-Za-z]:\\)[^\s"'`<>()[\]{}]+|[A-Za-z0-9_.@-]+\/(?:[^\s"'`<>()[\]{}/]+\/[^\s"'`<>()[\]{}]+|[^\s"'`<>()[\]{}/]+\.[A-Za-z0-9]{1,10})))/g;
+
+export function splitWorkEntryPathTokens(
+  text: string,
+): Array<{ readonly text: string; readonly isPath: boolean }> {
+  const matches = [...text.matchAll(PATH_TOKEN_PATTERN)];
+  if (matches.length === 0) return [{ text, isPath: false }];
+
+  const parts: Array<{ readonly text: string; readonly isPath: boolean }> = [];
+  let cursor = 0;
+  for (const match of matches) {
+    const prefix = match[1] ?? "";
+    const token = match[2] ?? "";
+    const tokenStart = match.index + prefix.length;
+    if (tokenStart > cursor) {
+      parts.push({ text: text.slice(cursor, tokenStart), isPath: false });
+    }
+    parts.push({ text: token, isPath: true });
+    cursor = tokenStart + token.length;
+  }
+  if (cursor < text.length) {
+    parts.push({ text: text.slice(cursor), isPath: false });
+  }
+  return parts;
 }

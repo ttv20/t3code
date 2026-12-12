@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- Build configuration reads the installed external package's export names.
+// oxlint-disable effecttsgo/node-builtin-import -- Build configuration reads the installed external package's export names.
 import * as NodeModule from "node:module";
 
 export function cliUndiciRequirePlugin() {

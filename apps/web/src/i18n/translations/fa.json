@@ -41,6 +41,11 @@
     ["organization"],
     "'s policy does not allow project worktree layout commands."
   ],
+  "7f077a6f7a5a8548": [
+    "Prepare context while the agent works with ",
+    ["providers"],
+    ". In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
+  ],
   "5d32a2f2dc3fa825": "Use default",
   "9166fb07e13f1ba7": "When you return",
   "6df173423afc9e8e": "Before the cache expires (beta)",
@@ -244,6 +249,14 @@
   "8e4409d2062d8f3d": "Could not get a pairing code there",
   "123b603bb41f3798": "Could not link",
   "778771cda9fabf61": "a machine",
+  "0f383e3376d7de0b": ["Checking access on ", ["target"], "…"],
+  "375a5129f8602c27": [["target"], " is turned off in this app."],
+  "99cddd640ca89e9f": "Turn it on to link without a pairing code.",
+  "36f90da0385c22bf": ["Connecting to ", ["target"], "…"],
+  "a225a064cdcfc41a": [["target"], " has not approved this device yet."],
+  "9a0dec0467a9d35e": ["Could not connect to ", ["target"], "."],
+  "308d0f4d21435be5": [["target"], " is not online in T3 Code."],
+  "8b02d3cdb4d6ac64": "Start T3 Code there, then reconnect to link without a pairing code.",
   "3286abe604774ebb": "منتظر پاسخ در گفتگو اصلی هستم",
   "c2214771bde36125": "Linked a machine",
   "2cf067643b7be5e5": ["Linked ", ["target"]],
@@ -2686,6 +2699,11 @@
   "bc1e9f13486ec3a5": [["host"], " is waiting for someone to approve this device"],
   "48914c27b7c236c1": [["host"], " runs an older T3 Code"],
   "1264a8595d7f54c0": "This device's clock is off",
+  "4b3c32488aeb6888": ["This device's session on ", ["host"], " expired"],
+  "4f999b756625e3c9": ["This device's access to ", ["host"], " was revoked"],
+  "2c0262f6931c8c4d": ["T3 Code on ", ["host"], " did not receive this device's sign-in"],
+  "96b19540d3b0d48b": "T3 Connect rejected this device's sign-in proof",
+  "133b5b6c6db541b9": ["T3 Code on ", ["host"], " rejected this device's sign-in proof"],
   "7f1fbbeca06af652": [["host"], " is not linked to your T3 Connect account"],
   "a74cb03733de05dd": "T3 Connect returned an error",
   "9cb566bb725d2984": [["host"], "'s tunnel is still being set up"],
@@ -2702,6 +2720,7 @@
   "c987a6d0235cc6c4": "This device can't reach T3 Connect",
   "8f820ec6dbabefd2": ["This device can't reach ", ["host"], "'s tunnel"],
   "5ec39810fe974f5c": ["T3 Connect could not reach ", ["host"], "'s tunnel"],
+  "99764ff16fb386f2": ["This device does not have permission to access ", ["host"]],
   "51ae508ed80acee6": ["T3 Code on ", ["host"], " did not accept this device"],
   "0bdc021cb93821d7": ["T3 Code on ", ["host"], " did not answer"],
   "bb54c41bcdcd711b": [
@@ -2731,6 +2750,45 @@
     ["host"],
     ", then retry."
   ],
+  "f121312ffb55e385": [
+    "This device's session on ",
+    ["host"],
+    " expired. Retry, or sign out of T3 Connect and sign in again."
+  ],
+  "296de0abdaad2844": [
+    "This device's session on ",
+    ["host"],
+    " expired. Pair it again with a new pairing link from ",
+    ["host"],
+    "."
+  ],
+  "055014fc8f5555d6": [
+    "This device's access to ",
+    ["host"],
+    " was revoked. Retry, or approve this device again on ",
+    ["host"],
+    "."
+  ],
+  "f74bda2f439dc17e": [
+    "This device's access to ",
+    ["host"],
+    " was revoked. Pair it again with a new pairing link from ",
+    ["host"],
+    "."
+  ],
+  "2e7dc4607c528a79": "Retry. If it keeps failing, sign out of T3 Connect and sign in again.",
+  "16c7db717f07a9cc": [
+    "Check whether a reverse proxy in front of ",
+    ["host"],
+    " is stripping the Authorization header, or pair this device again with a new pairing link from ",
+    ["host"],
+    "."
+  ],
+  "f6b8265f592c9ff9": [
+    "Retry. If it keeps failing, check any proxy between this device and ",
+    ["host"],
+    ", or pair this device again."
+  ],
   "959db46811a67482": "Check that this device is signed in to the same T3 Connect account as the host.",
   "08623649139481e8": [
     "On ",
@@ -2759,6 +2817,23 @@
   "886730f4461ac81a": "A VPN, firewall, or ad blocker on this device can block T3 Connect.",
   "78e71c35396e1200": "A VPN, firewall, or DNS filter on this device can block the tunnel.",
   "1a91e028fcc66d25": "Try another network, or add a direct route such as a Tailscale address.",
+  "cfce15ec99663778": [
+    "This device's sign-in to ",
+    ["host"],
+    " does not grant the required access. Retry, or sign out of T3 Connect and sign in again."
+  ],
+  "be9c037310085460": [
+    "This device's sign-in to ",
+    ["host"],
+    " does not grant the required access. Pair it again with a pairing link from ",
+    ["host"],
+    " that grants the needed permissions."
+  ],
+  "a424fe10a4cfed9d": [
+    "T3 Code on ",
+    ["host"],
+    " did not accept this device's sign-in. Retry, or sign out of T3 Connect and sign in again."
+  ],
   "a13e24621d73dee1": [
     "This device's sign-in to ",
     ["host"],
@@ -2791,6 +2866,9 @@
     ["expected"],
     "). Remove this connection and add it again."
   ],
+  "57b997ea239b01eb": "The environment did not receive credentials for this request.",
+  "4e35f20768655e8d": "The environment session has expired.",
+  "3db2fe8775c0c11c": "The environment session was revoked.",
   "6a7eefcdebd51956": "اعتبار محیط نامعتبر است.",
   "0a923bdf389555ac": "اعتبار محیطی دسترسی لازم را نمی دهد.",
   "b554ce38015db36b": "محیط درخواست احراز هویت را رد کرد.",
@@ -2873,6 +2951,7 @@
   "52b4d993806cfd39": ["این مرورگر نمی تواند ", ["codec"], " را رمزگشایی کند."],
   "76db937530aeb1a3": ["رسیور ویدئو : ", ["message"]],
   "9689a1f05388dacc": "This browser cannot play this device's WebRTC stream.",
+  "fb333d76045b519b": "This device is no longer available. Open it again to continue.",
   "a39d28427152ff07": "این Device Hub فیدهای ثابت Duo را ارائه نمی دهد.",
   "f87190afbed03e8a": "پخش جریانی دستگاه  دریافت ویدیو را متوقف کرد. در حال اتصال مجدد…",
   "734a300760368b8c": ["This browser cannot decode this device's ", ["codec"], " stream."],
@@ -3345,6 +3424,8 @@
   "bebcd316dae945d9": "این فقط ورودی های پروژه را حذف می کند، نه فایل های روی دیسک.",
   "35dbd4fa0d95b57e": "سایر ورودی‌های این پروژه گروه‌بندی‌شده تحت تأثیر قرار نگرفته‌اند.",
   "0e54bead1984a4c7": "این عمل قابل واگرد نیست.",
+  "dfed99393c514126": "This environment session has expired. Refresh the page or pair this device again.",
+  "e86e515f1ecc08b7": "This environment session was revoked. Pair this device again to restore access.",
   "fc2ffe5f298d89fa": "این جلسه محیطی دیگر معتبر نیست (invalid_credential). صفحه را بازخوانی کنید یا از آن خارج شوید و T3 Code را دوباره باز کنید.",
   "f35ed412353e4761": "محیط به درخواست درخواست ادغام پاسخ نداد.",
   "fbd8f6c6e68baa18": "محیط حذف شد.",
@@ -3570,8 +3651,9 @@
   "be0b1613de92e6ea": [["count"], "m"],
   "2623428ac6566efa": [["count"], "h"],
   "0494da6b334ce1dc": [["count"], "d"],
+  "41c31c6ea26aba37": "Organize",
+  "cdba86ce40c29852": "دست بردارید",
   "99176868269d7231": "بیشتر",
-  "d45dc451f6f567a2": "Arrange",
   "768276567a03861e": "علامت‌گذاری به‌عنوان تکمیل‌شده",
   "9d8419ae066f8832": "Reorder",
   "a0e3354bdf2fe7d5": "پین",
@@ -3745,6 +3827,8 @@
     ]
   ],
   "7ac271fd763812bc": "پیام در صف",
+  "d01cbbcbbb3545c6": "حرکت به بالا",
+  "020d18c320e5dd3f": "به پایین حرکت کنید",
   "45fefda8ed839d5d": "نمی تواند گفتگو را همگام کند.",
   "da591440b6b0d949": "فعالیت قبلی بارگیری نشد.",
   "716d2957c562c136": "Work history changed. Retry loading it.",
@@ -3804,6 +3888,7 @@
   "66b784f787acf8c1": "ضبط صدای دیگری در حال حاضر فعال است.",
   "8863b8ff85b21afd": "رونویسی صدای  در دسترس نیست.",
   "2f7255bb3a8f19cc": "دسترسی به میکروفون  برای ورودی صوتی مورد نیاز است.",
+  "a5f87c8cf33a6fcb": "No microphone found.",
   "9f7fb2408b2b8d4c": "ضبط صدا شروع نشد.",
   "1772cf06f647b1bf": "ضبط صدا قطع شد.",
   "5b8c82da953a2290": "وقتی برنامه به پس‌زمینه منتقل شد، ورودی صوتی  متوقف شد.",
@@ -3817,7 +3902,6 @@
   "8596c2ed86e11334": "Invalid speech stream response.",
   "f821e2d5a7b9f13b": "The voice connection closed. Please record again.",
   "08a665e9d68c0120": "Could not connect to live transcription.",
-  "83d4b58f3b272668": "Voice recordings are limited to five minutes.",
   "e5dd1bc7e06d05c5": "Could not send microphone audio.",
   "2aa7bc5b038bc9b2": "Could not finish live transcription.",
   "35bce3e0c031e2f9": "فشرده سازی زمینه انجام نشد",
@@ -5567,11 +5651,13 @@
   "dcfb78b72269e855": ["Continued for ", ["duration"]],
   "01d648b9b0fedad7": "Continued",
   "5ede12d8455e7071": "Earlier work",
+  "ee4d104c54e60bd3": "نمایندگان",
   "01a5a4203bb508e0": ["در حال اجرای ", ["program"]],
   "d0afd5296ea5b685": ["Failed ", ["program"]],
   "fa8fc2599c4baea4": ["Declined ", ["program"]],
   "9381c8db61c7b0d4": ["Stopped ", ["program"]],
   "2916e741be39d31d": ["Ran ", ["program"]],
+  "eaf3beb8101eccd9": "None selected",
   "49b406b255637447": "Preview limited to files under 50 MB.",
   "ad271893f311ae30": "This archive contains more than 2,048 entries.",
   "81cddad25a0e45f4": "An archive path is too long to preview.",
@@ -5636,6 +5722,7 @@
   "69643c4709fff61e": [["hours"], "h ", ["minutes"], "m ", ["seconds"], "s"],
   "49be54dbb30869ff": [["hours"], "h ", ["seconds"], "s"],
   "a0617ef433010e57": "PR",
+  "c58b93a7d1fc5b54": "Issue",
   "419f0d628cf40808": "شاخه",
   "ade9e61c4ba82bd0": "پروژه",
   "bbb46141e6b2842e": "ID or link",
@@ -6090,6 +6177,7 @@
   "6218c3fb8624cbcd": "فقط اعلان‌ها",
   "763ad513af5fa9d2": "فقط صدا",
   "9dd3469b2a5a9163": "اعلان ها با صدا",
+  "1fc9a5b50f2757e7": "Could not open the thread window",
   "19b2e495ea84d16a": "در حال بارگیری پیام ها...",
   "4998b32b94fbd13b": "همگام سازی پیام ها...",
   "b93a0fc300745519": "Could not sync messages",
@@ -6130,6 +6218,8 @@
   "39616a09efe97827": "عادی",
   "46869d51bf04342d": "نسبت ابعاد قفل",
   "7dbe0ec516217751": "نسبت تصویر را باز کنید",
+  "9bcd5d376f71671d": "This browser tab is in the main window",
+  "8d5cae422ef84b98": "Return to main window to view browser",
   "ccb938b1de43bad1": [["label"], ". برای تغییر اندازه از کلیدهای جهت دار استفاده کنید."],
   "8fef72f17b8b2003": "اندازه نمای مرورگر را از لبه چپ تغییر دهید",
   "4273d02029fb65eb": "اندازه نمای مرورگر را از لبه سمت راست تغییر دهید",
@@ -6487,6 +6577,7 @@
   "809d0e3585ae77f9": "Subagent threads cannot start side chats.",
   "2bf8fbd744403f7e": "Side chats are not ready yet. Try again in a moment.",
   "d8eefaa63f4e7c6d": "Update this environment's T3 Code server to use side chats.",
+  "7ce4baaec52762dd": "Return to the main window to start a side chat.",
   "04c97ae61f290b83": "Side chats start after the first message.",
   "48b6684ebd5e0190": "Available once the thread's worktree is set up.",
   "f8abce94738017ae": "متن فشرده نشد.",
@@ -6553,14 +6644,16 @@
   "571ffaa4bc0b1432": "گفتگو جدید بدون پروژه",
   "9a9813c9ac981d18": "Triage an issue",
   "e11e974339bb75ad": "An agent investigates a T3 Code problem and helps file an issue",
+  "cfbdf75fdb0c8102": "Custom frontend",
+  "3fe91fa543770231": "Configure…",
+  "a348c948219c6dbf": "Restore bundled frontend",
   "f6386ab1adfc0f0a": "در گفتگو فعلی پیدا کنید",
   "0a11016604287688": "Find on page in browser",
   "1e4799a24780496c": "پیوند سریع را کپی کنید",
   "e7c030ee935e6eff": "پیوند سریع را با مخزن و مدل کپی کنید",
-  "39314babd17a059d": "پیوند درخواست ادغام را کپی کنید",
-  "646a8bc95b317f8c": "Copy thread",
   "a9d175e987c826db": "درخواست ادغام پیوند به گفتگو",
   "521642b9445bb6f1": "Show linked items",
+  "1157f537c401b4c1": "Show subagents",
   "ee6c5844f9bfa854": "Share with guest",
   "2d3d7b18b952105e": "جلسه نماینده را مجدداً راه اندازی کنید",
   "9f8126ae246984b2": "جلسه نماینده  دوباره راه اندازی می شود",
@@ -6673,7 +6766,6 @@
   "f844c41fac2d339c": "جریان",
   "69154433587763c0": "هیچ عملکرد منطبقی وجود ندارد.",
   "90c3a382ecefa0ce": "هیچ دستور، پروژه، یا گفتگو ای مطابقت ندارد.",
-  "55d9530a0a1374e0": ["Settings · ", ["section"]],
   "4aba6b8ab9dc0484": "روشن",
   "cfa1cbe98de1978a": "تیره",
   "7c067f50ce59afde": "انتخاب تم ذخیره نشد",
@@ -6885,6 +6977,9 @@
   "b787aa9ced655c64": "Laptop",
   "1dee05196915a0c0": "مینی پی سی",
   "e72aa4c8d6e56a06": "Workstation",
+  "de15a761c845d969": "مسابقه قبلی",
+  "0a64b8e3c2f85eed": "مسابقه بعدی",
+  "a5c773ea160bd33a": "بستن پیدا کردن",
   "02f954df6654aca8": "کشیدن آخرین تغییرات...",
   "d200c02e56cb9211": "شروع عملیات کنترل نسخه...",
   "ee305820609daa52": [
@@ -7571,12 +7666,14 @@
   "8bd90cda18ebade3": "شاخه این گفتگو هنوز درخواست ادغامی ندارد.",
   "a6eca6c52b605d23": "This thread has no linked items.",
   "7c0ef22b4d86d3b2": "دستگاه‌های  فقط از یک گفتگو در دسترس هستند.",
+  "812a2837be6f89a7": "This thread has no subagents yet.",
   "55c60f20f43cc38d": "فقط در برنامه دسکتاپ موجود است.",
   "867cd06c54968cc5": "زمانی که یک پروژه باز است در دسترس است.",
   "087a6522627d7159": "برای مخازن Git موجود است.",
   "73b40c54f292b3df": "هنوز درخواستی برای کشش در این شاخه وجود ندارد.",
   "e5fd2e5bc474f6f6": "No linked items available.",
   "386a6a7a91f8971f": "موجود از یک گفتگو.",
+  "af78759c2937cec5": "No subagents in this thread yet.",
   "a431afada3e32d25": "Available after the first message.",
   "e16e8202786b7d0a": "tab را نادیده بگیرید",
   "b9a80f392159f169": "tab را بی صدا کنید",
@@ -7587,6 +7684,8 @@
   "3b14d39c5094189f": "Linked items",
   "1764defd1d3b1deb": "دستگاه",
   "c3117cc485d775d5": "شبیه ساز iOS یا شبیه ساز اندروید را تماشا کنید.",
+  "9a471246c0b75e69": "Subagents",
+  "87c43dba480dd8e0": "Watch and open subagents running for this thread.",
   "e00d3a5841d2ccdc": "Ask a side question while this thread keeps working.",
   "39727ba5f67a4a40": ["Thread on ", ["label"]],
   "f95dc5670367329e": "needs approval",
@@ -7610,6 +7709,7 @@
   "b45794e76c7f37f1": ["Workspace panel: ", ["title"]],
   "d9175a848697d7aa": "Workspace panel",
   "e11629372e332e53": "سطح پنل را اضافه کنید",
+  "b7d923328bbaa631": ["Add panel surface (", ["shortcut"], ")"],
   "eb2279b8e7b7659f": "برگه های پانل اسکرول",
   "0a4d897ac2f3206b": "برگه ها را به سمت چپ اسکرول کنید",
   "325de97987514769": "برگه ها را به سمت راست اسکرول کنید",
@@ -7762,7 +7862,6 @@
   "feb74aaaa671c005": "آن زمان چرت زدن گذشته است. زمان دیگری را انتخاب کنید.",
   "9fc9c45ad6a9bd17": "عملکرد گفتگو  در دسترس نیست",
   "c09ae2eda0c0bdb5": "این اتصال نمی تواند یک یا چند گفتگو انتخاب شده را تغییر دهد.",
-  "b80b9f86f2172c46": "همهٔ پروژه‌ها",
   "7f1ecb85ce32596b": "کپی شاخه ناموفق بود",
   "373e4ba119612e4e": "کپی شناسه گفتگو ناموفق بود",
   "98fc8937fe327596": "عنوان گفتگو نمی تواند خالی باشد",
@@ -7787,9 +7886,9 @@
     ]
   ],
   "a775ec2c21165f4b": "در به تعویق انداختن گفتگوها ناموفق بود",
-  "4155b76a259950e4": ["تسویه  (", ["count"], ")"],
   "09c559484f1464e3": ["به تعویق انداختن (", ["count"], ")"],
   "bc5ec5a92e253965": "سفارشی…",
+  "4155b76a259950e4": ["تسویه  (", ["count"], ")"],
   "0dd9c50df357f591": ["علامت‌گذاری خوانده نشده (", ["count"], ")"],
   "fc5b2a4b55f5fcc0": ["حذف (", ["count"], ")"],
   "67b15904fced4288": [
@@ -7804,10 +7903,8 @@
   ],
   "fda0450ccea561e4": "این کار برای همیشه تاریخچه مکالمه را برای این گفتگوها پاک می کند.",
   "2f1902bea5d4da3c": "در حذف گفتگوها ناموفق بود",
-  "d8110806b37e275e": "نمی تواند گفتگو ایجاد کند",
   "d83ad0e030e11756": "Project created",
   "34a59f5a86403a52": "Could not turn thread into a project",
-  "47ceb9578c6420dc": "به روز رسانی تسویه خودکار انجام نشد",
   "d496164500ab1b6d": "Path در دسترس نیست",
   "aed3c03f29d8a756": "این گفتگو فضای کاری path برای کپی ندارد.",
   "4bc62b1c19ddcfc8": ["آرشیو گفتگو \"", ["title"], "\"؟"],
@@ -7816,10 +7913,6 @@
   "5e26a7ec14a66804": ["گفتگو \"", ["title"], "\" حذف شود؟"],
   "58be89b53188dea6": "این کار برای همیشه تاریخچه مکالمه این گفتگو را پاک می کند.",
   "2713f967f437f01d": "گفتگو حذف نشد",
-  "2a75a0477e58f02c": ["Projects: ", ["projects"]],
-  "985e9f1dac7c604e": "پروژه های جستجوی",
-  "c5411f9b4e5753a8": "پروژه های جستجوی ...",
-  "a39800db88f2d5c6": ["تنظیمات پروژه  برای ", ["project"]],
   "67869bdb794465ef": "نتایج جستجوی گفتگو",
   "234faf7d865dd9e7": "Couldn't search thread messages",
   "783b07af89f80cc1": "هیچ گفتگوی یافت نشد",
@@ -7845,7 +7938,6 @@
   "663f4b255cfd45d7": "تکمیل‌شده",
   "3fa8f2db539948b2": "در حال بارگذاری",
   "b655b62eded46c1a": "Could not load older threads. Retry",
-  "08ff4b5e32bc46b8": "هیچ پروژه منطبقی وجود ندارد.",
   "6392f9e0f61ae70c": "هنوز پروژه ای وجود ندارد",
   "19df05d390e2c3ae": "نمایش همه پروژه ها",
   "84fa7d3765db7e84": "هنوز هیچ گفتگوی وجود ندارد",
@@ -7937,6 +8029,9 @@
   "3cfff9baf0809826": "Guest request",
   "fdfb7966ab932a7c": "ورودی  مورد نیاز است",
   "c14ef1651db95d7f": "گفتگو را باز کنید",
+  "d1f5354a78226035": "This thread is in its own window",
+  "8f854df0cff4fba4": "Bring back here",
+  "42b160509203f90d": "Show window",
   "f3de0e2fedbaace6": "Could not load this thread",
   "70bdebaa3d291d3b": "گفتگو  در دسترس نیست",
   "a351ebbdcf1a3f7a": "This thread is on an environment this app is not connected to.",
@@ -8255,6 +8350,18 @@
   ],
   "07c842b71b071d03": [["tooltipLead"], ": ", ["title"]],
   "81a0a9e28d128393": "فرآیند پایانه  در حال اجرا است",
+  "231c9f85d96ddef0": ["Issue ", ["key"], ": ", ["title"], ", ", ["state"]],
+  "35e3215e8ad8e268": ["Issue ", ["key"], ": ", ["title"]],
+  "aa39617918698ec0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " linked issue"],
+        "other": [["count"], " linked issues"]
+      }
+    ]
+  ],
   "156e2b42b0b5133e": [
     [
       "count",
@@ -8310,6 +8417,7 @@
   "0f1b6a056664b5d9": "قادر به باز کردن path نیست",
   "6a3e1703658aff72": "قادر به مقداردهی اولیه libghostty-vt نیست",
   "8b9207fb5f694c45": [["message"], ". Close and reopen the terminal to retry."],
+  "75564189a4660dd1": "Find in terminal",
   "7ddf4a6c388df5f9": "Single",
   "8439849a7c713585": "یکپارچه",
   "bceed73aed25e9b6": "ساید بای ساید",
@@ -8354,6 +8462,7 @@
   "5c6a6009aedbf1d0": "همه را انتخاب کنید",
   "24c98c5086b8e76e": "هیچ کدام را انتخاب نکنید",
   "bbc5a6605d82655d": [["status"], ": ", ["title"]],
+  "d5fee41d56b41893": "File excerpt",
   "ebabfd5ade14ab44": "نظر بررسی",
   "46514921584caa25": [
     [
@@ -8398,6 +8507,7 @@
   "293377eb25ebdf48": "پیش نمایش حاشیه نویسی",
   "9ffc2b5860b3aaa4": "upload failed",
   "5b472f57107b9a40": "attach again",
+  "663b7ebb68c09c16": ["برای ", ["name"], " بارگذاری مجدد را امتحان کنید"],
   "6ab65beb9ec9bbb5": ["Preview video attachment, ", ["name"], ", ", ["size"]],
   "6e47058eabb1f3f2": ["File attachment, ", ["name"], ", ", ["size"]],
   "9026f76bd6864dd6": [["name"], " با این پیش نویس ذخیره نشد. برای ارسال دوباره آن را ضمیمه کنید."],
@@ -8406,6 +8516,7 @@
   "2015dc02d7941a79": "عکس صفحه  در دسترس نیست",
   "2011a2b6ad6ad620": [["label"], ". نمایش جزئیات"],
   "235efc13ab0959f1": ["باز کردن ", ["kind"], " ", ["label"], ": ", ["title"]],
+  "da60b023e109ece8": ["Image attachment, ", ["name"], ", ", ["size"], ", ", ["status"]],
   "d8b012879dd4aea8": ["پیوست تصویر ، ", ["name"], "، ", ["size"]],
   "c8cd74c7315ff2e9": ["زمینه در دسترس نیست، ", ["label"]],
   "37f1cbba3275d771": "این نصب از معماری صحیح استفاده می کند.",
@@ -8449,6 +8560,7 @@
   "6fe02f72ebeedc56": "پیکربندی کنید",
   "1a1f6c37865a03ce": "پیاده‌سازی",
   "b4126ac8b7bff51c": "اشکال زدایی",
+  "a58c31c2faf929f3": "اسکریپت  یافت نشد.",
   "d24bd290598ff8dc": "This connection cannot change project actions.",
   "63e94a56d1d6fda2": "این اتصال نمی تواند میانبرهای صفحه کلید را تغییر دهد.",
   "23aec268bfdb8bfa": "Name is required.",
@@ -8509,6 +8621,29 @@
   "acddde18cffaf642": "Move to group",
   "f5abe37d221769d7": "New group…",
   "78b96e6088c4cb45": "Remove from group",
+  "53f81ff92ff07943": "شناسه گفتگو",
+  "5d17cc8341b19ee1": "Thread link",
+  "f9849d33b5718e2e": "پین را بردارید",
+  "1d0c0c1419decff5": "پین",
+  "7e902de2e09b5afc": "پایان تعویق",
+  "05c1a270adf3cba8": "تعویق",
+  "f80e32a081fb3147": "لغو علامت تکمیل‌شده",
+  "aefb74928bd5de6a": "علامت‌گذاری به‌عنوان تکمیل‌شده",
+  "9d28d58651b90271": "خوانده نشده علامت گذاری کنید",
+  "37217296b2d03faf": "Move to project…",
+  "be9c6f9e4e9bd781": "Turn into project",
+  "73b1134b02efda15": "Continue on another machine…",
+  "afa99739f00a3690": "Share with guest…",
+  "73d28359cd450c43": "Rename…",
+  "3c857a9759c68dc6": "در حال ایجاد دوباره…",
+  "a63790d180d14271": "عنوان را بازسازی کنید",
+  "fcdec2506ba52c87": "Organize",
+  "4e4aef4304d3d46b": "Return to main window",
+  "fdce7a834dd0dc4e": "Pop out into window",
+  "4412f47232ce48f8": "دست بردارید",
+  "232e5d23fb153493": "بایگانی",
+  "3929694003d683ca": "Delete…",
+  "22cdd22bba830acc": "حذف",
   "4764ea56fa675e1b": "در گفتگو پیدا کنید",
   "b0ee53f27b5d15c8": ["گفتگو جدید در ", ["branch"]],
   "b57c98da94af259e": "گفتگو را باز کنید",
@@ -8516,23 +8651,11 @@
   "f3d6329e49155a25": "گفتگو را حل کنید",
   "62430a10261a50af": "حل کردن گفتگو",
   "b4ed06cfd051c3f4": "گفتگو بیدار",
-  "05c1a270adf3cba8": "تعویق",
   "8b6b79702f5776bd": "تغییر نام گفتگو",
-  "3c857a9759c68dc6": "در حال ایجاد دوباره…",
-  "a63790d180d14271": "عنوان را بازسازی کنید",
-  "9d28d58651b90271": "خوانده نشده علامت گذاری کنید",
-  "37217296b2d03faf": "Move to project…",
-  "73b1134b02efda15": "Continue on another machine…",
-  "c3f232dde5df8094": "نمایش همه پروژه ها",
-  "67e4f470a455ad23": ["فیلتر  توسط ", ["project"]],
-  "be9c6f9e4e9bd781": "Turn into project",
   "662e3aee2fab6995": "رفتار تنظیم خودکار",
   "b342eb56e62beedd": "Follow settings",
   "8f769eaef1b7d7e8": "هرگز",
-  "1f8bf7d711574275": "گفتگو",
-  "53f81ff92ff07943": "شناسه گفتگو",
   "875235e18aff9e7e": "گفتگو بایگانی",
-  "22cdd22bba830acc": "حذف",
   "6ac6617c5cc58099": "Title generation failed.",
   "9c3335ce1b33fac4": "در ایجاد مجدد عنوان گفتگو ناموفق بود",
   "c08c99c7d9ab54c8": [
@@ -8793,6 +8916,8 @@
   "540d71acaee1e158": "T3 Code نتوانست گفتگو جدیدی باز کند.",
   "6e01e12de3f3f856": "This machine cannot start threads without a project.",
   "2154e532c4f5d9e7": "Starting triage…",
+  "d8110806b37e275e": "نمی تواند گفتگو ایجاد کند",
+  "47ceb9578c6420dc": "به روز رسانی تسویه خودکار انجام نشد",
   "73a5d7d37a9886ae": "Thread actions unavailable",
   "26510fdbb3f18bcb": "This thread has not loaded yet.",
   "bc7f37aa902e403d": "زمانی که ارائه دهنده فعال است نمی توان بایگانی کرد.",
@@ -8803,9 +8928,6 @@
   "9ade536105186bfc": "سرور این محیط هنوز از پین کردن پشتیبانی نمی کند. سرور را برای استفاده از پین به روز کنید.",
   "9f6d295cdaf7958b": "سرور این محیط هنوز از مرتب کردن مجدد گفتگوهای پین شده پشتیبانی نمی کند. سرور را برای مرتب کردن مجدد پین ها به روز کنید.",
   "3b890173a6021412": "سرور این محیط را برای مرتب کردن مجدد گفتگوهای فعال به روز کنید.",
-  "d1b05dce314d9c1e": "Unpin thread \"this thread\"?",
-  "d76787f796274a3c": ["گفتگو \"", ["title"], "\" را باز کنید؟"],
-  "6695b76e97426e7a": "این گفتگو گفتگو را از بخش پین شده شما خارج می کند.",
   "705d2c620bd5c963": "گفتگو حذف شد، اما پیمایش انجام نشد",
   "e7948a6f2bea1555": "واگرد بایگانی انجام نشد",
   "99a1e8b0fadf39c2": "این گفتگو تنها گفتگوی است که به این worktree لینک شده است:",
@@ -8817,6 +8939,11 @@
   "397b79de870fa784": "Pinned 1 thread",
   "f61766fb193b1c87": "لغو پین انجام نشد",
   "94a54b6af4ff09a7": "حل و فصل  لغو نشد",
+  "54604e3f4e62f601": ["Unpin group \"", ["name"], "\"?"],
+  "a7c968e6e1d16e87": "This will move the group's threads out of your pinned section.",
+  "d1b05dce314d9c1e": "Unpin thread \"this thread\"?",
+  "d76787f796274a3c": ["گفتگو \"", ["title"], "\" را باز کنید؟"],
+  "6695b76e97426e7a": "این گفتگو گفتگو را از بخش پین شده شما خارج می کند.",
   "d87195520fdeccd9": "Delete thread \"this thread\"?",
   "73ea724d46b688d0": "Sidebar shown",
   "1ed74c01ee24f8c4": "Sidebar hidden",
@@ -8933,10 +9060,99 @@
       }
     ]
   ],
-  "7bd8c69e96c39d0f": "Clipboard API is unavailable while copying pull request link.",
-  "094eb44f1a7fd0a1": "Failed to copy pull request link to the clipboard.",
+  "0105dde41a49394c": [
+    "Clipboard API is unavailable while copying ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "درخواست ادغام"
+      }
+    ],
+    " link."
+  ],
+  "107f6f2346d8a602": [
+    "Failed to copy ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "merge request",
+        "other": "درخواست ادغام"
+      }
+    ],
+    " link to the clipboard."
+  ],
+  "ade31d8f3cd4a6ba": [
+    "Copy ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "MR",
+        "other": "PR"
+      }
+    ],
+    " link"
+  ],
+  "c1326b53eb15df5e": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Change request",
+        "mr": "MR",
+        "other": "PR"
+      }
+    ],
+    " link copied"
+  ],
+  "0132728080519974": [
+    "Failed to copy ",
+    [
+      "term",
+      "select",
+      {
+        "cr": "change request",
+        "mr": "MR",
+        "other": "PR"
+      }
+    ],
+    " link"
+  ],
   "4bb536911ff6387f": "Clipboard API is unavailable while copying thread.",
   "c9a0425e19eb9812": "Failed to copy thread to the clipboard.",
+  "646a8bc95b317f8c": "Copy thread",
+  "48bc18e9f974edac": "Clipboard API is unavailable while copying file path.",
+  "368555ae3a707e23": "Failed to copy file path to the clipboard.",
+  "11e0375b8134ab22": "File path copied",
+  "b8cf40695721fb68": "Failed to copy file path",
+  "2eb72a7acdbc040b": "Clipboard API is unavailable while copying browser URL.",
+  "1ea98fb1513b6a6b": "Failed to copy browser URL to the clipboard.",
+  "59cd571af059f811": "Copy browser URL",
+  "c0f31b9d40b4aa85": "Browser URL copied",
+  "d5b4e63a37c269b0": "Failed to copy browser URL",
+  "b05ae817465ddd3d": "Clipboard API is unavailable while copying issue link.",
+  "8b6b2e00da0850df": "Failed to copy issue link to the clipboard.",
+  "00db45070352eb0e": "Copy issue link",
+  "c1239f4991e5cfc4": "Issue link copied",
+  "6e4585dde54a2de5": "Failed to copy issue link",
+  "05194d9cc16021dc": "Clipboard API is unavailable while copying folder path.",
+  "d5e3da8fe4351191": "Failed to copy folder path to the clipboard.",
+  "bffc0568e5a8a02f": "Copy folder path",
+  "0a764ad416af5d9f": "Folder path copied",
+  "8b7fe7c0b46f87af": "Failed to copy folder path",
+  "105692901fd804b5": "Clipboard API is unavailable while copying commit SHA.",
+  "6073fdce618424d0": "Failed to copy commit SHA to the clipboard.",
+  "2c3e0ec0fbb00819": "Copy commit SHA",
+  "a045b52b2f442f74": "Commit SHA copied",
+  "04e228d8ab05eeb2": "Failed to copy commit SHA",
+  "7bd8c69e96c39d0f": "Clipboard API is unavailable while copying pull request link.",
+  "094eb44f1a7fd0a1": "Failed to copy pull request link to the clipboard.",
   "7f7093c3dd4d29db": "This file changed since the diff was loaded. Refresh the diff to expand it.",
   "faeae1a4eb3f9ca2": "فرمت تفاوت پشتیبانی نشده. نمایش پچ خام.",
   "75e52cedfdbdcedd": "وصله تجزیه نشد. نمایش پچ خام.",
@@ -9041,12 +9257,14 @@
   "8af3d20d36190e87": "Could not start voice input",
   "5dc7320dc334362a": "Apple Speech does not support this language.",
   "a14781cd50458095": "Apple Speech is not available on this Mac.",
+  "f53cbd95b3fd5650": "The model downloaded, but this environment could not select it. Try again.",
+  "578735bb1c0efe74": "Voice input is ready",
+  "f0b5887a12663c84": "Press the microphone to start dictating.",
+  "e6a7b5c15491a5bc": "The model is not ready. Try downloading it again.",
+  "0237efa9069e2814": "Could not download the model. Check this environment's connection and try again.",
   "7e735a3b67b2254b": "No model matches your language. Choose a model or change the language in Voice settings.",
   "9fd5212336a33d65": "Could not load transcription models. Check the connection and try again.",
   "9e9ada12d7c7276a": "Voice input is not available",
-  "f53cbd95b3fd5650": "The model downloaded, but this environment could not select it. Try again.",
-  "e6a7b5c15491a5bc": "The model is not ready. Try downloading it again.",
-  "0237efa9069e2814": "Could not download the model. Check this environment's connection and try again.",
   "1b2183fa95a0b204": [["provider"], " via ", ["environment"]],
   "f9aca37d9d1c0ab4": "Voice input has no draft to record into.",
   "1b97c33e42a717f1": "The draft's environment is unavailable for transcript cleanup.",
@@ -9269,8 +9487,11 @@
   "8203f2f0724e25c3": "روی متن انتخاب شده نظر دهید",
   "392f151cfaf9c7cc": "Enter برای ذخیره نظر استناد. فرمان/Ctrl+Enter برای ذخیره و ارسال؛ Shift+Enter برای یک خط جدید.",
   "719979312f837062": "اضافه کردن یک نظر اختیاری...",
+  "49e356fb6a8bc6f1": ["Save to composer (", ["shortcut"], ")"],
   "5faaba2f94d48413": "نظر را کوتاه کنید",
   "55ea4384a5bea291": "ذخیره",
+  "b667ece21d884a48": ["Save and send (", ["shortcut"], ")"],
+  "5b77aa0071e5b735": "ارسال",
   "f4238bce6dd83f34": [
     "Comments can contain up to",
     " ",
@@ -9280,6 +9501,9 @@
     },
     " characters."
   ],
+  "3c8a9de1773bb67a": "Discard your comment?",
+  "97585565390197f6": "دور بریزید",
+  "abac141768d80661": "به ویرایش ادامه دهید",
   "4ba4497d44b69930": "پاسخ ذکر شده را نمی توان باز کرد",
   "9589508432b3f913": "برای امتحان مجدد روی نقل قول کلیک کنید.",
   "6d81f52fa8882a54": "متن نقل قول تغییر کرده است",
@@ -9357,7 +9581,6 @@
   "dda50387fe076103": "یک پروژه بالا را برای شروع یک گفتگو انتخاب کنید",
   "94722bcbd8fb621e": "یک ارائه دهنده را در تنظیمات فعال کنید تا پیام ارسال کند",
   "aa043d5d3cbc027c": "Use suggested prompt",
-  "1729510a38d64340": "Live transcription",
   "f8f53a7be3e36bb7": [
     "Switch to",
     " ",
@@ -9437,7 +9660,6 @@
   "3276283a85b605cb": "Image attachment",
   "2b42c1091a72572f": "پیش نویس پیوست ممکن است باقی بماند",
   "92628396c558d315": "آماده سازی",
-  "663b7ebb68c09c16": ["برای ", ["name"], " بارگذاری مجدد را امتحان کنید"],
   "ca2186d929e928bc": [["name"], " را حذف کنید"],
   "144142ac0ee6dd52": ["بازی ", ["name"]],
   "d02690dfa6033e39": "دوباره وصل کنید",
@@ -9539,6 +9761,7 @@
   "3f3fb47cac945d51": "Stopping",
   "e7bc4bcbd3a22324": "نسل توقف",
   "5274e0fdc6fa45c5": "Stopping…",
+  "00965e5fc25107db": ["Interrupt (", ["shortcut"], ")"],
   "54ecd49e45235577": "وقفه",
   "b81daff902d87761": "سوال قبلی",
   "786e36352b17e2bf": "قبلی",
@@ -9567,10 +9790,13 @@
   "b40f317a248dc666": "Recording",
   "50fbd8d1734a2f2a": "Transcribing…",
   "bcf43ae7b6c16ae5": "Cleaning up…",
+  "802c2f17566cc3ae": "Retry transcription",
   "21755d6e9eaa5f1c": "Start voice input",
-  "3a81dfd73de98e14": "Cancel voice input",
+  "af3f008d527296eb": "Stop voice input",
+  "6756ae8537340415": "Esc discards the recording",
   "6d1165b931746846": "پرش",
-  "7a69052b947a709b": "Finish voice input",
+  "44efb3045fac788d": "Cancel download",
+  "cfabc77556534791": "No speech heard",
   "f2b995a78c426a3c": ["دستورهای پنهان شده: ", ["count"], ". انبار را باز کنید"],
   "fdef2f64c0315320": "پیش‌نویس‌های ذخیره‌شده",
   "d016468aeddc1f00": "(خالی)",
@@ -9658,9 +9884,11 @@
   "5c40f1cc9782862d": "برای نمایش حساب کلیک کنید",
   "e8077c880effb48e": "برای مخفی کردن حساب کلیک کنید",
   "6df4c22a9ae17336": "مدیریت استفاده",
-  "4c363d865e9f082e": "یک پروژه را انتخاب کنید",
   "348af08b0abfeedd": "یک پروژه اضافه کنید",
+  "4c363d865e9f082e": "یک پروژه را انتخاب کنید",
   "3054a3b9fe618eeb": ["In group ", ["name"]],
+  "985e9f1dac7c604e": "پروژه های جستجوی",
+  "c5411f9b4e5753a8": "پروژه های جستجوی ...",
   "1bbfd30a652f7e0f": "یا بدون پروژه شروع کنید",
   "f003a9f95602d5f5": [
     {
@@ -9670,6 +9898,7 @@
     " to start"
   ],
   "99c183d2407cd36d": "یک پروژه برای شروع اضافه کنید",
+  "08ff4b5e32bc46b8": "هیچ پروژه منطبقی وجود ندارد.",
   "90f531e74be9f1ea": ["چه چیزی را باید در ", ["project"], " بسازیم؟"],
   "e89f7d6b263386e0": "What should we build?",
   "2c283e575bd29741": "Media",
@@ -9814,6 +10043,14 @@
     " that another machine can reach. Enter its https or Tailscale address."
   ],
   "7ebb23e6bf9b19e8": "کد جفت شدن",
+  "fa895ba7c209a3e5": [
+    "Your session on ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " cannot create pairing codes."
+  ],
   "e8235ebb43ad7228": "Create a link on a machine: Settings → Sharing & access → Authorized clients → Create link, then paste its code here.",
   "328711cef53afae8": [
     "Create a link on ",
@@ -9856,6 +10093,13 @@
     "…"
   ],
   "c3e8cd9bf44e2f43": "Showing what was read before.",
+  "df5fdc7a4d8c2be3": [
+    "در ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "40feda290b02e463": ["زبان: ", ["language"]],
   "851e344cd1d660bb": "بسته بندی خط را غیرفعال کنید",
   "7680872380257a67": "خطوط بسته بندی",
@@ -9869,8 +10113,8 @@
   "1b701d046029f013": "فایل در مرورگر باز نمی شود",
   "e302f2ff8b95e12b": "Failed to copy relative path",
   "62464c2e857ca14f": "Failed to copy full path",
-  "b0f0eb1ac68d5dc8": "بریده‌دان  API در دسترس نیست.",
   "c0da2587fc795ced": "پیش نمایش رسانه",
+  "0a669d9783403000": "باز کردن تفاوت",
   "ca22903258f8a238": "در مرورگر یکپارچه باز شود",
   "46377bad527326ed": "دانلود کنید",
   "ca2745d6d9c14356": ["گزینه های فایل برای ", ["label"]],
@@ -9927,6 +10171,11 @@
     " app"
   ],
   "247271111f0b1553": ["Sign in to ", ["server"]],
+  "6a8ce5846e51d3bd": ["Turn off ", ["server"], " for agents in T3 Code"],
+  "44217ed844aab32e": ["Don't ask to sign in to ", ["server"], " again"],
+  "f43fa890850a3e27": "Turned off",
+  "34866ffe6c166212": "Turn off",
+  "7833bb766b06f6d4": "Don't ask again",
   "03266c0790a8be16": ["Signed in to ", ["server"]],
   "f52e87345a345e4a": [["server"], " needs a sign-in in T3 Code"],
   "40444c5493b45927": "The agent needs this sign-in to use the server. You'll finish it in your browser.",
@@ -9970,6 +10219,7 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " tokens"],
   "be8f34b3eb795bd9": "Couldn't load work. Click to retry.",
   "af6bc7ae73374c91": "Loading work history",
+  "015a485547489ae6": "No messages yet",
   "70267e0b78c1df51": "برای شروع مکالمه پیامی ارسال کنید.",
   "8c2d81e40e6a8454": [
     {
@@ -10241,13 +10491,20 @@
   "c9036646186708d6": "Update this environment's T3 Code server to browse issues.",
   "d11234c744676a1e": ["Show ", ["label"]],
   "993dcd04611f9571": "ایمن ذخیره کنید",
+  "37369a29116b293b": "Back to subagents",
   "c4e024a0269050de": ["Delete side chat \"", ["title"], "\"?"],
   "a64b88f40d61fcbb": "This permanently clears its conversation history.",
   "a35ead4a249eb413": "Could not delete the side chat",
+  "82da957e7e4f0b27": "نمی تواند جریان کار را متوقف کند",
+  "4366cec76d6e7174": "نتوانست عامل فرعی را متوقف کند",
   "1c6364f171ad0ff0": "Adds this side chat to the main thread's next message.",
   "45c215da3febd92d": "Delete side chat",
   "62f78eb2a68beddf": "Close side chat",
+  "8d085c9ed0273724": "کل گردش کار را متوقف کنید",
+  "e7f34f4a3a1ad8ad": "عامل فرعی را متوقف کنید",
   "a5e57fdfde50aade": "به چت اضافه کنید",
+  "70821a606b7a7b4f": "کل گردش کار را متوقف کنید",
+  "3237699bd13dd4bb": "عامل فرعی را متوقف کنید",
   "492a438bf9dbd45d": "This side chat was deleted.",
   "255a537ab23ddd2d": "This thread is no longer available.",
   "40e1974e273b1144": ["مهارت  ", ["label"]],
@@ -10379,7 +10636,6 @@
     },
     " بیشتر"
   ],
-  "35e3215e8ad8e268": ["Issue ", ["key"], ": ", ["title"]],
   "0d98ad687ea383e8": [
     [
       "count",
@@ -10601,13 +10857,18 @@
   "a082cfba804653ff": ["Context: ", ["used"], "% used"],
   "c881c77ced4aa81e": ["Context: ", ["usedTokens"], " tokens used"],
   "e284d76bb8a2f715": [["used"], " of ", ["max"], " tokens"],
+  "f706aecb14cff5d5": ["Input: ", ["tokens"], ", ", ["cached"], " cached"],
+  "4dfea773d58f15a8": ["Input: ", ["tokens"]],
+  "a9de1f058a7e1f55": ["Output: ", ["tokens"]],
   "95937b8d260b6a03": [["timeLeft"], "% of the window left"],
   "faee49a94a7f52f7": ["Resets in ", ["duration"], " · ", ["time"]],
   "97e259062514b692": [["left"], "% باقی مانده است"],
+  "ce5c14971ba74aae": [["label"], ": ", ["used"], "% used"],
   "b2623d5adf5b4887": [["label"], ": ", ["left"], "% left"],
   "8e3bdf76bd97ef90": "Signed-in accounts",
   "f6729ad1815600e9": ["+", ["percent"], "% in ", ["duration"], " · ", ["time"]],
   "cc79e9adf707d227": ["از شاخهٔ ", ["sources"]],
+  "ca834f7ebabb9f37": [["label"], ": ", ["used"], "% used across ", ["accounts"], " accounts"],
   "bdcef6cf8a531442": [["label"], ": ", ["left"], "% left across ", ["accounts"], " accounts"],
   "fb9a968239b0bfc2": [["label"], ": ", ["value"]],
   "3484ce88f43275a5": "Clipboard API is unavailable while copying admin request.",
@@ -10619,9 +10880,6 @@
   "eb14f029220a1981": "خطا را رد کنید",
   "e2dd1df33d37f171": "محدودیت استفاده  ChatGPT رسیده است",
   "847d9f569fae7112": "Copy request for admin",
-  "de15a761c845d969": "مسابقه قبلی",
-  "0a64b8e3c2f85eed": "مسابقه بعدی",
-  "a5c773ea160bd33a": "بستن پیدا کردن",
   "4a4f474fd09e90fd": ["Moving to ", ["machine"]],
   "735861fe5a3126ac": ["Continues on ", ["machine"]],
   "54636ba8f7b5d514": "This thread was moved here over a limited link",
@@ -10671,7 +10929,6 @@
       }
     ]
   ],
-  "70821a606b7a7b4f": "کل گردش کار را متوقف کنید",
   "14172f88d51d8511": "ناموفق بود",
   "2a61b633ec5035a5": "هنوز هیچ نماینده ای وجود ندارد",
   "46a1f59b084a6fbe": "شروع می شود",
@@ -10704,8 +10961,6 @@
   "2f1833ad03b2c8e2": "نمایندگان قبلی",
   "a5e8accd9ab1ecdd": "Could not merge back",
   "23d9cb78e50a71b5": "Could not disconnect agent session",
-  "4366cec76d6e7174": "نتوانست عامل فرعی را متوقف کند",
-  "82da957e7e4f0b27": "نمی تواند جریان کار را متوقف کند",
   "7816664d19416de2": ["به ", ["parentTitle"], " برگردید"],
   "4573882893fc6858": "بازگشت به گفتگوی منبع",
   "7de8abc5df9004cc": "قبل از ادغام مجدد در این فورک یک اجرا را انجام دهید",
@@ -10714,6 +10969,7 @@
   "70072b424c800470": ["عامل فرعی ", ["threadTitle"], " را متوقف کنید"],
   "010274c4de338057": ["Lineage · ", ["runningCount"], " در حال اجرا"],
   "205aebd39280171b": "Lineage",
+  "06dea1c0b1c820eb": "Open subagents in panel",
   "e9cc11706d0f04d4": "اقدامات بیشتر گفتگو",
   "e570baebc968676c": ["Side chats · ", ["runningSideChats"], " running"],
   "f3867dc4375508d8": "Side chats",
@@ -10724,14 +10980,6 @@
     },
     " failed"
   ],
-  "df5fdc7a4d8c2be3": [
-    "در ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "3237699bd13dd4bb": "عامل فرعی را متوقف کنید",
   "075398ac562d74b0": "جلسه عامل را قطع کنید",
   "dc702d4d869058ac": ["Could not add ", ["name"]],
   "e1aa7836151aae97": ["Repository ", ["name"]],
@@ -10773,6 +11021,9 @@
   ],
   "92347683e33e9f02": "Forward to this machine, for any app here",
   "3c7763243445b28d": "Stop server",
+  "ab3eb29c2afd79f9": "Needs input",
+  "bb587c71ad619254": "Could not load subagents",
+  "56a3cb02e961194c": "No subagents yet",
   "98221e86b713e652": "در حال بررسی…",
   "82bae19370780d87": "دوباره بررسی کنید",
   "16a8dea865f34121": "Destination project",
@@ -10807,7 +11058,6 @@
   "77dfbefcf82a7a2e": "درخواست مجوز",
   "d59f43c16eeb635a": "تأیید دسترسی برنامه",
   "bc19acf16bc1916c": "درخواست دسترسی به برنامه",
-  "9c65d76ca030950f": "Waiting for approval",
   "b7419ed1c775db7e": "Provider process is gone. Interrupt or restart the run to respond.",
   "d7dd8bda8962c48f": "Pasted text",
   "799ec087e40f686e": "فایل",
@@ -10944,6 +11194,16 @@
   "3a02a2fef4bc8115": "فعالیت",
   "2e3883e61e916493": "تصویر",
   "ba2e438fdf4bed98": "تماس های ابزار",
+  "63765670d612e2c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " active agent"],
+        "other": [["count"], " active agents"]
+      }
+    ]
+  ],
   "f4863adc6ba72b82": "اسکریپت راه اندازی",
   "573cc24c455d486e": [
     "Background setup is still running: ",
@@ -11057,6 +11317,7 @@
   ],
   "0832a03c4dc5eac4": "گفتگو ایجاد شد",
   "34a2e814d1437969": "Mic blocked",
+  "e7f7a1847aaf1a15": "No mic found",
   "fd863349018b1913": "Draft unavailable",
   "d5bb0dc2473a1317": "Already recording",
   "ed7434ecdbb51112": "Voice input unavailable",
@@ -11067,11 +11328,9 @@
   "a69eb07b7056a217": "Couldn’t finish",
   "030c223510aac9d2": "Transcription failed",
   "7451ec36a3e4cc08": "Draft changed",
-  "cfabc77556534791": "No speech heard",
   "4088b8d2029e575b": "Mic failed",
   "d6fd95d65cb98387": "Mic disconnected",
   "34e472ad2c868a09": "Open voice settings",
-  "802c2f17566cc3ae": "Retry transcription",
   "f9106424bd118ead": "دوباره امتحان کنید",
   "6f2675f0185e0a7c": "Record again",
   "a3edb5a4f8bb2dce": "خطای ورودی صوتی را رد کنید",
@@ -11080,7 +11339,6 @@
   "fa38abe377bfcea4": "Saved microphone",
   "2d305326dda2e5da": "سیستم پیش فرض",
   "0dc5834118cf4447": "Set up voice input",
-  "578735bb1c0efe74": "Voice input is ready",
   "f65628d38ac7f74e": [
     "Download a speech model once. Your audio is transcribed on ",
     ["destination"],
@@ -11292,6 +11550,7 @@
   "0a58171324dc365f": "پیش نمایش باز نشد",
   "d20f79d41609a48e": "بلوک کد چت",
   "31b60d3150b19482": "این سوال نمی تواند پیوست ها را بپذیرد.",
+  "422734bb99eac85f": ["می‌توانید در هر پیام حداکثر تا فایل ", ["max"], " را پیوست کنید."],
   "ae7c801438d57a3c": ["'", ["name"], "' could not be read as an image."],
   "e6fe89c225496515": [
     "'",
@@ -11299,7 +11558,6 @@
     "' is not a supported image type. Attach GIF, HEIC, HEIF, JPEG, PNG, or WebP images."
   ],
   "019717b4c58809c6": ["'", ["name"], "' is too large to attach, even after compression."],
-  "422734bb99eac85f": ["می‌توانید در هر پیام حداکثر تا فایل ", ["max"], " را پیوست کنید."],
   "d4e09351930b6f94": ["'", ["name"], "' is empty or could not be read."],
   "c6ccb0295c76cfbb": ["خمیر بزرگ به عنوان ", ["name"], " متصل شده است"],
   "e21de5544877528d": [
@@ -11396,6 +11654,8 @@
   "5608ecc50b01947d": "Stashed machines can't go in an answer",
   "ef4cb923bcc27e45": "فایل های ذخیره شده  متعلق به محیط دیگری هستند",
   "accf62d0df299c53": "این دستور را در محیطی که فایل های آن را دریافت کرده است بازیابی کنید.",
+  "3a642798c6a63f6d": "Stashed thread mentions belong to another environment",
+  "766a05f89d701f65": "Restore this prompt in an environment that can read those threads.",
   "0fd73b26bb7d56d5": "Restore this prompt once its images are saved.",
   "ba7c2c6a906261d5": "بازیابی شده ممکن است دوباره در انبار ظاهر شود",
   "8cab6f88570418eb": "ذخیره‌سازی مرورگر  به‌روزرسانی را رد کرد، بنابراین این ورودی پس از بارگیری مجدد همچنان وجود دارد.",
@@ -11494,7 +11754,6 @@
   "403ea72058c9e917": "دوباره امتحان کنید",
   "0b4734029bbd1829": "اسکریپت حذف شد، اما میانبر صفحه کلید آن حذف نشد زیرا مجوز تغییر کرد.",
   "547d15c444d601ac": "اسکریپت ذخیره شد، اما این اتصال دیگر نمی تواند میانبرهای صفحه کلید را تغییر دهد.",
-  "a58c31c2faf929f3": "اسکریپت  یافت نشد.",
   "ba23dd67ab86b83e": ["عملکرد  حذف شده \"", ["name"], "\""],
   "a2a2f8a1295648e2": "نامشخص",
   "5fb57d41f6b19fc6": "عمل حذف نشد",
@@ -12117,6 +12376,7 @@
   "3c36a7c887389a2b": "گرفتن عکس از صفحه نمایش  انجام نشد. دوباره امتحان کنید.",
   "d42b8c628ac8a27d": "پاسخ غیرمنتظره فولد اندروید.",
   "c586847a4804bd0e": ["فرمان Fold  ناموفق بود (", ["status"], ")."],
+  "1d693f240f41851d": "Quote",
   "f3722f25e8b86480": "حذف نظر",
   "af7899e312a4e8a6": "نظر بدهید…",
   "2460963f1dc69e20": ["در مورد خطوط ", ["rangeLabel"], " نظر دهید"],
@@ -12319,6 +12579,9 @@
     },
     ". Check the link's path or locate the file in Files."
   ],
+  "dcb66ca96253d444": "Quote selection in composer",
+  "d1e9fedec3944e77": "Comment on selection",
+  "742ebcf8df19d4d8": "نظر",
   "a88409ec4e4a99a3": "The font could not be loaded.",
   "e57f07999371a29c": "Font previews are limited to 10 MB.",
   "2e6b284aee404f34": "The font is unavailable.",
@@ -12655,13 +12918,13 @@
   "920a5aff23fb3601": "Could not refresh this issue",
   "3ae8121f7b01bef0": "Issue title",
   "133d7c7d7e275e56": "عنوان را ویرایش کنید",
+  "43fd78982dfdb01f": "توضیحات",
+  "5409427d66947407": "ویرایش توضیحات",
+  "0b1272e86761a7d9": "_توضیحی ارائه نشده است._",
   "92e0c20d16914811": "برچسب های",
   "ceb04aa7bec4922a": "Changing labels needs triage access on this tracker.",
   "d37430d49c7b81e2": "Assignees",
   "6c153c606975ca7d": "Changing assignees needs triage access on this tracker.",
-  "43fd78982dfdb01f": "توضیحات",
-  "5409427d66947407": "ویرایش توضیحات",
-  "0b1272e86761a7d9": "_توضیحی ارائه نشده است._",
   "7a35b2050efbd057": ["Activity (", ["count"], ")"],
   "7bab2b82defa0500": "You cannot comment here.",
   "516def6f5a881e00": "Closes this issue",
@@ -12672,6 +12935,7 @@
   "9d82ebf35bfb4043": "Nothing has happened here yet.",
   "72676bb6ee0259c2": "وضعیت",
   "b41dac24853bef0c": "مشارکت",
+  "b80b9f86f2172c46": "همهٔ پروژه‌ها",
   "5bcb1854d06fdb27": [["hidden"], " پنهان شد"],
   "e339f34bb2e4ad66": "هر",
   "2b234896c0ffea22": [
@@ -12883,8 +13147,6 @@
   "adf5b34fa8c2558e": "Could not save video",
   "2bf54d619b02857b": "Could not copy image",
   "8e895f4bf587d789": "Could not complete media action",
-  "48bc18e9f974edac": "Clipboard API is unavailable while copying file path.",
-  "368555ae3a707e23": "Failed to copy file path to the clipboard.",
   "1e881dda0ba6c531": "Clipboard API is unavailable while copying URL.",
   "bcc11c0a63bb6a3c": "Failed to copy URL to the clipboard.",
   "ae26a6644424c579": "Preparing image download…",
@@ -12907,6 +13169,16 @@
   "c437138069a08cb9": "این تصویر خیلی بزرگ است یا ابعاد قابل استفاده ندارد. در عوض آن را ذخیره کنید.",
   "4f4ef19ac038646d": "کپی تصویر در این مرورگر در دسترس نیست.",
   "d884ad0270324bcf": "تصویر را نمی توان به PNG تبدیل کرد.",
+  "0bf62ec4a057e34d": "Could not sign in",
+  "32597d36fc24d5f2": "Try again, or skip for now.",
+  "f3884f4e29e50718": "Sign in with GitHub",
+  "4ce0ed431793c08c": "Sign in with Google",
+  "ac1c9d60f51adb0b": "Sign in with email",
+  "02b46c0369b573ca": "Sign in with a passkey",
+  "271368293f28803c": "Welcome",
+  "47707c446d5d4f6b": "فعلا رد شوید",
+  "edf393ff951b533a": "Welcome to T3 Code",
+  "f932a5c20cca3fa7": "Sign in below for the best experience",
   "4c55f95d7bf70897": "نمی تواند تنظیمات را بخواند",
   "a88b5d1676f9a308": "هنوز در حال اتصال است",
   "a57764994115b134": "تنظیمات ذخیره شده شما بارگیری نشد.",
@@ -12985,7 +13257,6 @@
   ],
   "b56e9401514cd4dd": "نصب به پایان نرسید",
   "33d42c9d59f5feb3": "تنظیمات شما ذخیره نشد. دوباره امتحان کنید.",
-  "271368293f28803c": "Welcome",
   "6736fa884520a914": "Projects · after your first agent is ready",
   "20ef7845b99603bb": "در حال وارد کردن …",
   "e15b25bd53fb80a4": [
@@ -13021,7 +13292,6 @@
   "c3d8d2c3bec5635f": "Set up",
   "5efc72c86adec3f5": "این اتصال نمی تواند پایانه ها را کنترل کند.",
   "441292fac46ad155": "This connection cannot manage agents.",
-  "ee4d104c54e60bd3": "نمایندگان",
   "179565d65b7426ab": "Add more agents",
   "df94c015517e1027": "Set up an agent",
   "1f8486f9b5a75976": "Could not save usage access",
@@ -13334,6 +13604,7 @@
   "fd70fd2901ce4695": "Attach to chat",
   "f5c8b08a9b00899b": "کپی کردن اسکرین شات path امکان پذیر نیست",
   "a46a40ee11ab130e": "ضبط path کپی نمی شود",
+  "b0f0eb1ac68d5dc8": "بریده‌دان  API در دسترس نیست.",
   "409b7b3fddc75973": "ضبط را متوقف نمی کند",
   "cb25da6e6a0ee47f": "ضبط را شروع نمی کند",
   "51c6114e19228270": "گرفتن اسکرین شات امکان پذیر نیست",
@@ -13451,19 +13722,6 @@
   "2fa87a620c5db1e0": "درخواست ادغام پیوند",
   "49c4ec00e1d9271b": "یک درخواست ادغام را با URL آن یا با شماره آن برای مخزن این گفتگو به این گفتگو پیوست کنید.",
   "0c29d9cc83d6b7a4": "Could not save maintainer access",
-  "0132728080519974": [
-    "Failed to copy ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "MR",
-        "other": "PR"
-      }
-    ],
-    " link"
-  ],
   "df7748381aa2e73b": [
     "Failed to copy ",
     [
@@ -13882,6 +14140,19 @@
   "23185f14edb9c8ae": "نظرات خط معلق را کنار بگذارید",
   "9864e63ca4ff358a": "بستن ویرایشگر پیام",
   "29fb3b6df867952f": "نظر",
+  "3b15f9504d621ef8": "بررسی ارسال نشد",
+  "30f9faf608c0b074": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Change request",
+        "mr": "Merge request",
+        "other": "درخواست ادغام"
+      }
+    ],
+    " approved"
+  ],
   "ea920c951eb5d3d8": "تضادها را حل کنید",
   "d5c847f276c0b2f0": [
     ["label"],
@@ -13891,6 +14162,8 @@
   "5bfd2fec5d870931": "تایید...",
   "b581e95321046024": "تأیید را تأیید کنید؟",
   "4126e9ffcc03ecca": "گردش کار را برای اجرا تأیید کنید",
+  "444097f14feb63c5": "تایید شده است",
+  "1549a5d96bbb3b25": "تایید",
   "249c643b02ef3ea5": [
     "Check out this",
     " ",
@@ -13914,6 +14187,7 @@
   "9118979e7d982335": "آماده برای بررسی",
   "68be0490e24fc785": "گردش کار را برای اجرا تأیید کنید",
   "981704551d2ae102": "تأیید را تأیید کنید؟",
+  "dc51df37e4ab575c": "بررسی را تمام کنید",
   "cfed8e1691896c65": "بازگشت به درخواست‌های ادغام این گفتگو",
   "a1eaadb274d99e6f": [
     "Open ",
@@ -14183,6 +14457,23 @@
   ],
   "becf3e34a74397c7": "Couldn't check stack membership",
   "6b9d2b7e175ebfa0": "در حال بررسی عضویت پشته…",
+  "1957ad8996a70911": [
+    "Queued (#",
+    ["position"],
+    ", ",
+    [
+      "state",
+      "select",
+      {
+        "locked": "locked",
+        "mergeable": "ready to merge",
+        "other": "awaiting checks",
+        "queued": "waiting",
+        "unmergeable": "cannot merge"
+      }
+    ],
+    ")"
+  ],
   "d3e7281c3d7f33f1": "ادغام خودکار",
   "d37a348d26551bcc": [
     "Collapse ",
@@ -14480,6 +14771,7 @@
   "4a0fe16bbac8d9cf": "یک واکنش اضافه کنید",
   "0a1e46afca4b6be6": "حل نشدن",
   "fa70d2a49fb3a393": "حل کنید",
+  "80b5e637e4e2b99b": "Comments must be anchored to a line within the diff.",
   "704006c1c712ddb9": "این نظر را رد کنید",
   "7df673527a70fc21": [
     [
@@ -14502,21 +14794,7 @@
   "9dde74668b73ad29": "پاسخ دهید",
   "0bfeccb3889fefd7": "نظر",
   "c92c71007261fb79": "بررسی  ارسال شد",
-  "1549a5d96bbb3b25": "تایید",
-  "30f9faf608c0b074": [
-    [
-      "term",
-      "select",
-      {
-        "cr": "Change request",
-        "mr": "Merge request",
-        "other": "درخواست ادغام"
-      }
-    ],
-    " approved"
-  ],
   "0521b5748d7f17ca": "درخواست تغییرات",
-  "3b15f9504d621ef8": "بررسی ارسال نشد",
   "796008d45d7ae861": "The host refused the review. Your draft is still here to try again.",
   "58b486c702e22919": "نظر خود را خلاصه کنید (اختیاری)",
   "6cbed79da5c82edb": "بررسی خود را خلاصه کنید (برای درخواست تغییرات لازم است)",
@@ -15100,32 +15378,6 @@
   "ab01f9bb26df7457": "همه",
   "b665a3402d3b6132": "درخواست‌های کشش را به‌روزرسانی کنید",
   "3e68dc9ebf575f54": "درخواست‌های ادغام",
-  "0105dde41a49394c": [
-    "Clipboard API is unavailable while copying ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "درخواست ادغام"
-      }
-    ],
-    " link."
-  ],
-  "107f6f2346d8a602": [
-    "Failed to copy ",
-    [
-      "term",
-      "select",
-      {
-        "cr": "change request",
-        "mr": "merge request",
-        "other": "درخواست ادغام"
-      }
-    ],
-    " link to the clipboard."
-  ],
   "a29603c0eaad2794": "درخواست‌های کششی را جستجو کنید، یا برچسب: اشکال",
   "15ee8bc75c1646fe": "ابتدا یک درخواست ادغام را انتخاب کنید",
   "73b5306b70c02abc": "Loading pull requests…",
@@ -15305,7 +15557,6 @@
   "573791b020560b33": "همه چک ها پاس شده است",
   "0e5132973ebc16b0": "برخی از بررسی ها موفقیت آمیز نبودند",
   "9aac6b5a4c32e535": "برخی از بررسی ها هنوز کامل نشده اند",
-  "444097f14feb63c5": "تایید شده است",
   "1c995f89461b6918": "Approved earlier changes",
   "359dba03e38fe003": "Changes requested earlier changes",
   "bc9204b56ac17f2f": "Review dismissed earlier changes",
@@ -15739,23 +15990,32 @@
   "d63271c7d563fbea": "حذف",
   "a71dbfe78544267d": ["Delete ", ["title"]],
   "e2bc2d1444889418": "اقدام گفتگو بایگانی شده انجام نشد",
+  "e15dec65e9af7991": "گفتگوی بایگانی‌شده‌ای وجود ندارد",
+  "de02a440be900529": "Threads you archive stay here and can be restored at any time.",
+  "478049513e5dde48": "Archive a thread",
+  "f0e943bdf993c7da": "From its menu in the sidebar.",
+  "96e36e0333af5535": "Settled threads",
+  "ce399c8daf2eb57c": "Cleared from Settled.",
   "b248f0d328e78d43": "در حال بارگیری گفتگوها بایگانی شده",
   "27c561953cf60eb0": "گفتگوهای بایگانی شده بارگیری نشد",
-  "e15dec65e9af7991": "گفتگوی بایگانی‌شده‌ای وجود ندارد",
   "d0091af66f464127": "بررسی محیط های متصل.",
-  "733f2678bd120c7e": "گفتگوهای بایگانی‌شده اینجا نمایش داده می‌شوند.",
-  "d0f1c09ce8cffc05": [
-    "Archived ",
+  "5792186af998d39a": [
+    "Archived",
+    " ",
     {
       "i": 1,
-      "v": "rt"
+      "v": "v"
     },
     " · Created ",
     {
       "i": 2,
-      "v": "rt"
+      "v": "v"
     }
   ],
+  "6926af8ef81aa40a": "دسکتاپ",
+  "e29138233134f2b1": "موبایل",
+  "b496347fa0c25ab7": "Tablet",
+  "cf351d5d12aa11e4": "Bot",
   "71b051cc106b540c": [
     [
       "count",
@@ -15785,6 +16045,7 @@
   "0f789aa53e979191": "در حال لغو…",
   "c3634a39f8c033a6": "لغو",
   "09ba343962484e0f": "نقطه پایانی جفت کردن کد QR و استفاده از URL است",
+  "a04b8b310b86dada": "فقط کد را کپی کنید",
   "dd89d1ad1667ec1e": ["برای ", ["duration"], " متصل شد"],
   "4c036a30f07c7caf": ["آخرین اتصال در ", ["time"]],
   "3590f38baae16865": "هنوز متصل نشده است.",
@@ -15805,7 +16066,6 @@
   "c70997735272aa6c": "توکن و جفت را از کلاینت دیگری با استفاده از میزبان قابل دسترسی این باطن کپی کنید.",
   "13488d9b83ff07dc": "به اشتراک بگذارید",
   "5adbfd44f824ee4e": "از طریق این دستگاه به آن دسترسی پیدا کنید",
-  "8da0cf9e4d783da6": "فقط کد را کپی کنید",
   "ee9a4237b04b3cf5": "QR برای این نقطه پایانی وجود ندارد. دستگاه دیگری که پیوند حلقه بک را اسکن می کند خودش شماره گیری می کند. در عوض URL را برای استفاده در این دستگاه کپی کنید.",
   "415be9664d98e332": "این دستگاه",
   "ee9249732796c1e0": "Use in another app (MCP)",
@@ -15836,6 +16096,16 @@
   "4b4f2abe09e6fc61": "فاصله واکشی Git را کاهش دهید",
   "77b6d6c4da179db9": "فاصله واکشی Git در ثانیه",
   "5211c9a084b5167e": "فاصله واکشی Git را افزایش دهید",
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ff4ad0fdb7121f7d": "فاصله سلامت ارائه دهنده را کاهش دهید",
   "87d58280a7c49e0e": "فاصله سلامت ارائه دهنده در ثانیه",
   "7c02954ce7ad1812": "فاصله سلامت ارائه دهنده را افزایش دهید",
@@ -15857,7 +16127,6 @@
   "e05df18a60c4310e": "خط مشی مشترک",
   "1a242d5421628927": "کنترل می کند که آیا کار پس زمینه ممکن است پس از شروع یک بازه مشترک اجرا شود یا خیر.",
   "77fdf9a4e5c0285d": "وضعیت شاخه راه دور را در پس‌زمینه به‌روزرسانی کنید.",
-  "a28418c4fb8f07c2": "ثانیه",
   "ec045fc4902f8611": "فاصله سلامت ارائه دهنده",
   "bae66b38e31db722": "در دسترس بودن ارائه دهنده، نسخه ها و وضعیت احراز هویت را بازخوانی کنید. به روز رسانی کاتالوگ مدل از بررسی های به روز رسانی ارائه دهنده پیروی می کند.",
   "4105164e21ea3baf": "میزبان پاور مانیتور",
@@ -16581,6 +16850,7 @@
   "0b94a344e96fcd76": "قبلاً به صورت محلی در دسترس است",
   "6f07262f55e55748": "متصل شد",
   "d0ff3301635f91ab": "نمایش خطا",
+  "2a2a42b92a143046": "This device host no longer exists.",
   "22ae7f418a124cfb": "ذخیره میزبان",
   "95ba87d3f22e9cdd": "Device list may be incomplete",
   "265a9156386708bf": "iOS list may be incomplete",
@@ -17258,7 +17528,7 @@
   "b5bff551bd7a6858": "Composer: Start or Finish Dictation",
   "2f33fd4ba878579a": "Queue: Send First Queued Message",
   "f86dc7ceaa1160a9": "ویرایش آخرین پیام در صف",
-  "e0d3d1518b158237": "Pull Request: Copy Link or Thread",
+  "10f133661b6c6ca9": "Copy Link: Right Panel or Thread",
   "7becdc6f3255bcdb": "نمایش یا پنهان کردن نوار کناری",
   "1f7a97cb2d7aeefd": "رفتن به عقب",
   "c772c85d5f2f8eea": "رفتن به جلو",
@@ -17302,6 +17572,7 @@
   "ea0324bb5ddefc34": "شروع گفتگو در فضای کاری فعلی",
   "a12ba346e38de964": "شروع گفتگو بدون پروژه",
   "9885c51393e9dc11": "جستجو در گفتگو",
+  "5e8bbccb58ddd7fe": "Chat: Cite Selection",
   "8d71d280ab32e12a": "باز کردن ویرایشگر دلخواه",
   "7966c09e415a4f70": "نمایش یا پنهان کردن انتخابگر مدل",
   "3f1877579ffd92cf": "انتخاب ارائه‌دهندهٔ قبلی",
@@ -17311,6 +17582,7 @@
   "1c49865d3474a6fc": "گفتگو: بعدی",
   "f3d8f81de0f3f663": "گفتگو: علامت‌گذاری به‌عنوان تکمیل‌شده",
   "81af34b9e2bb4ed7": "گفتگو: سنجاق کردن",
+  "33f48a29f21532b7": "Thread: Pop Out into Window",
   "8298dd9ebe225f36": "Thread: Regenerate Title",
   "e1fd2948276c18e3": "گفتگو: لغو",
   "a3bcedcc70a86ee9": "نمایش هزینهٔ مصرف",
@@ -17386,17 +17658,17 @@
   "2f50aa20dc2b1bf0": "Thread groups",
   "d15c3375b72fa1de": "Show folder threads on two lines: the title, then the items you place on the sidebar thread card in Appearance.",
   "6601877529f4e924": "Two-line folder rows",
+  "4d8fc9313e363b2d": "Open a thread in its own window, from its title or right-click menu.",
+  "d5955ff43dc976f4": "Thread pop-out windows",
   "53d1365efb943e75": "Share a thread with a guest who watches it live in a browser and sends messages you approve. Sign in to T3 Connect to use guest links.",
   "8d64869059ad6f90": "Guest links",
-  "1c1929d5704758d3": "Linked environments",
   "612cd1682e2c6ea7": "Run multi-step workflows from files in the workflows folder of this server's T3 home. Open them from the command palette. While off, nothing in that folder runs; runs wait until it is on again.",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "How many skipped runs each workflow keeps in its history. Older skipped runs are deleted; runs that did something are always kept.",
   "a8db80235fa5f820": "Reset skipped runs kept to default",
   "b02798098387a77e": "Skipped runs kept",
   "bb45f1f3e73b1a88": "مخلوط",
-  "1fdf38562bbcf86e": "Show a predicted next message in the empty composer after a Claude or Codex turn. Tab uses it. Each is an extra cached request on your plan. Needs Codex 0.165+. Claude threads update on restart.",
-  "ab8c13ed56c1c28b": "Suggest next prompt",
+  "bfe8496c33b2169d": "Background compaction",
   "4674823505f89562": "Agents reach HTTP MCP servers through T3 Code, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "MCP gateway",
   "a9a30551ce8c448f": "Simlock device hosts",
@@ -17413,16 +17685,6 @@
       "c": "Sharing & access"
     },
     ". Turning it off stops every guest link."
-  ],
-  "bff0033ea41eb38e": [
-    "Let agents here work on your other machines, and theirs here. Turn it on for each machine, then link them in",
-    " ",
-    {
-      "t": "Link",
-      "i": 1,
-      "c": "اتصال‌ها"
-    },
-    ". While off, nothing new starts over a link; running tasks finish."
   ],
   "ce6a3933a976ac7e": [
     "Let the Device panel lease simulators and emulators from your own",
@@ -17447,6 +17709,7 @@
   "3aea27773d2ebc38": "Another address…",
   "9cab5bd6475291cf": "Check this address",
   "03ce9bea5f88ddbd": "This app cannot confirm it is one of your machines. The pairing code you paste is sent there.",
+  "906ff163a619191c": "Use a pairing code instead",
   "30b696434167411f": "پیوند داده شد",
   "80bbda74ee500b82": "Machine",
   "613383a88d730855": "Link several environments",
@@ -17626,6 +17889,7 @@
   "c684ff9c409fc8c0": "Client secret",
   "2645be659a9140fb": "Issuer, if not the server's own",
   "7cdd2d273988c65d": "Token endpoint, if not on the issuer's address",
+  "ef9d2fa913e924e7": "This MCP server no longer exists.",
   "27b44316eab62b46": "Add server",
   "47ad995f980033f7": "T3 Code already has a server with this name.",
   "d5ae1220fef464ca": "Use lowercase letters, digits, - and _, starting with a letter.",
@@ -17645,7 +17909,6 @@
   "6cb2ba29a0e46a59": "Microphone testing is unavailable in this browser. Use HTTPS or the desktop app.",
   "e1acd960a4559a88": "No audio was recorded. Try again.",
   "d951f80d14c53fe4": "Could not record microphone audio. Try again.",
-  "a5f87c8cf33a6fcb": "No microphone found.",
   "44e71e90eca5da2f": "Could not access the microphone.",
   "81884cf4474c0fab": "Record",
   "dd2d9da97c1faf1f": "Recording time",
@@ -17740,15 +18003,18 @@
   "cb07d6a2663a0d1d": "هیچ اقدامی پیکربندی نشده است.",
   "b6153d9339da71e2": "در حال تسویه",
   "bb6cd3da051f9de8": "پیش نمایش  · فقط دسکتاپ",
-  "1b183aaa62d2de13": "دستورات  که در صندوق این پروژه یا worktree آن با میانبرهای اختیاری اجرا می شوند.",
+  "53504c3ce6a2d7d3": "Default actions",
+  "863dde9b86f04626": "Inherited by every project on this environment unless overridden.",
   "ad1f1aefc728e522": "Different actions across checkouts",
   "05cca2c86b13b183": "Narrow the selection above to one checkout to edit its list. Adding an action here adds it to every selected checkout.",
+  "eafd7a8385a152ce": "Runs in each project's checkout or worktree, with an optional shortcut.",
+  "fc15ae821dce55c3": "Runs in this checkout or its worktree, with an optional shortcut.",
+  "35d8256c1b3e02ba": "افزودن",
   "90e03ca401b2b7cc": "t3.json نامعتبر است",
   "29095c755b4a1320": "یک t3.json در این نسخهٔ محلی وجود دارد اما تجزیه نمی شود، بنابراین هر کنش و نمادی که اعلام می کند نادیده گرفته می شود. دستور JSON و مقادیر نماد را بررسی کنید.",
   "df4cf566c6d08a4b": "اسکریپت ها را وارد کنید",
   "2aaeffe4fe3d29d7": "واردات  از t3.json",
   "84f1752d64c3152e": "اقدامات اعلام شده توسط این نسخهٔ محلی را بدون اینکه ابتدا آنها را ویرایش کنید اضافه کنید.",
-  "3b893da0373ab50e": "افزودن عمل",
   "7802c1a28d81ded4": "This provider is not available on this environment.",
   "ac497701853768ee": [["provider"], " is turned off."],
   "200ff55eaf23c2f1": [["provider"], " is unavailable."],
@@ -17921,6 +18187,7 @@
   "f1e5c1be1ac92361": "تایید",
   "fcb5f3c4d4753326": "This connection cannot approve commands. Use a client that can use the terminal.",
   "8e312c92e9aaa529": "پروژه ای را برای مدیریت نام، نماد، پرداخت ها و اقدامات آن انتخاب کنید.",
+  "1fc8349c3ff7e61a": "پروژه های شما",
   "067beea7d8f6e2c9": "Show all environments",
   "eb576a5feda7b535": "باز",
   "e134599f9e75ef5e": "رنگ برجسته",
@@ -18261,7 +18528,6 @@
   "b66d68c080ce9070": "نصب را لغو کنید",
   "5970e844f127f37f": "زمان اجرا دانلود شده را حذف کنید",
   "b539d9ac22f1d10e": "وضعیت راه اندازی را دوباره امتحان کنید",
-  "47707c446d5d4f6b": "فعلا رد شوید",
   "b745d481a18e6108": "خاموش",
   "66767f7dc1521327": "PR را بخوانید",
   "37db37a785bc7fb1": "بخوانید و عمل کنید",
@@ -18710,6 +18976,15 @@
   "0f484a0f0e6fd385": ["Loading scheduled tasks on ", ["environments"]],
   "b8a4f85c2d1fe38e": ["Could not load scheduled tasks: ", ["environments"]],
   "8e9ec7138b378b59": ["No tasks on ", ["environments"]],
+  "e28153207f21dbf5": "Daily at 02:00",
+  "c7ad0565a997b609": "Nightly dependency check",
+  "a9578aef80c2bf95": "Update outdated dependencies and open a PR if tests pass.",
+  "e8026bc1ecebaeb9": "Weekdays at 09:30",
+  "6e3e60deba762662": "Triage new issues",
+  "4d9fd9a664938601": "Label and summarize issues opened since yesterday.",
+  "3a213909e52af774": "Every 6 hours",
+  "6cb54d08789d796f": "Watch flaky tests",
+  "0b56144cfba079e9": "Rerun the flaky suite and report tests that failed twice.",
   "c234d189cb320d47": "Never run",
   "fc52382a95ac165d": "در حال اجرا",
   "5ff891d376a6312e": "Succeeded",
@@ -18733,6 +19008,16 @@
     " را دوباره وصل کنید تا کارهای برنامه ریزی شده آن را مشاهده کنید."
   ],
   "fc29cdce9f0c7403": "وظایف برنامه ریزی شده بارگیری نشد",
+  "077259073ec2e2e7": "No scheduled tasks yet",
+  "6d130bb4120262af": "A task runs a prompt on a schedule, in a project checkout or a new worktree, and shows up in the sidebar as a thread when it runs.",
+  "6c58d7f5133ae3a8": "Start from an example",
+  "b4a448c0c71dc178": "How a run works",
+  "007a765ab70443ef": "On schedule",
+  "6f761b53152a16a0": "The task starts at its time as long as the environment is running.",
+  "f7f0a9d69c94e53c": "In its workspace",
+  "97a623ff8f124677": "A project checkout or a fresh worktree, with the model you chose.",
+  "c5883735186dbe90": "As a thread",
+  "f280632a884eba1f": "It lands in the sidebar as a thread, like any other run.",
   "cb7082b43eca91e3": "در حال بارگیری وظایف برنامه ریزی شده…",
   "5c31830a0107114a": ["Delete \"", ["title"], "\"?"],
   "916cac37cfe13e64": "This cannot be undone.",
@@ -18841,6 +19126,8 @@
       }
     ]
   ],
+  "22061727f95c9104": "Gate script",
+  "fd57ce952a2aa416": "optional",
   "663236966ce34e4c": "ذخیره کار",
   "732147fca729ea83": "ایجاد وظیفه",
   "5baf27d764acc26d": "Run only when every filter matches. Other requests are logged as filtered. Separate “is one of” values with commas; a value can't contain a comma.",
@@ -18890,9 +19177,11 @@
   "a844a27ea5562bea": "Coalescing runs the latest payload once when the window from the first delivery closes. Empty keys run normally.",
   "3251afd79525a3fd": "نیاز به امضا دارد",
   "c44384bc2871dca0": "درخواست‌های بدون امضای معتبر HMAC-SHA256 را رد کنید.",
+  "b2c855fe7aff25cf": "اجرا شود",
   "aceef99b454c3fd2": "زمان اجرا",
   "06c1387ed52a09c7": "در",
   "c252355a8f2e8f2d": "اجرا هر",
+  "b751a2090c6d9411": "Runs before each scheduled run. The agent starts only if it exits 0.",
   "a64cd4ce499fb678": "فعال",
   "a8fad08ceff4e04f": "کارهای غیرفعال ذخیره می شوند اما اجرا نمی شوند.",
   "defe064067aaf23a": "مخفی ذخیره شده، enter یک مقدار جدید برای جایگزینی",
@@ -19093,6 +19382,7 @@
   "8093a166374c3111": "انیمیشن های پنل",
   "4289aa2fe13992f5": "Language",
   "fa9bf2fee2be2a40": "جهت رابط کاربری",
+  "c3a48b9bbe9004ae": "Show usage consumed",
   "3ac964c639e5b2de": "فرمت زمان",
   "6a994710fa6038b8": "اعلان های درون برنامه ای",
   "34e6a30e96e3a25c": "گروه بندی پروژه",
@@ -19109,10 +19399,11 @@
   "5b0e2687bc15a535": "Sidebar thread rows",
   "7ab7e47220db2448": "وضعیت پیش‌فرض فایل‌های مقایسهٔ تغییرات",
   "705185649eb930eb": "تغییر فضای خالی تفاوت",
-  "462923364881e9ec": "Open pull requests and changes panels proactively",
+  "1108860eb12b1a2c": "Open subagents, pull requests, and changes panels proactively",
   "086390aaf8ac8864": "مهارت ها را در منوی اسلش نشان دهید",
   "a8b9148b7c375981": "ویرایشگر پیام با قالب‌بندی",
   "707775b217e0ff0b": "میانبر ارسال پیام",
+  "291741e84bb0c0fd": "Resize image attachments",
   "606a5e428d8689d7": "رفتار پیگیری",
   "a31a6194d7041928": "Open subagents and side chats in",
   "9ef3a733ac26bb62": "Tool calls in chat",
@@ -19155,6 +19446,7 @@
   "d270fb0473096c24": "Reset quit shortcut behavior to default",
   "3d5b9f9cfd475dd8": "رفتار میانبر را ترک کنید",
   "5800d26cbadde60a": "Display",
+  "39b83a62239554fc": "Reset usage limit bar direction to default",
   "62510e88066336b3": "Reset language to default",
   "3f671ca6449aa067": "Reset time format to default",
   "f2450e56e5c042ec": "فرمت مهر زمانی",
@@ -19164,6 +19456,8 @@
   "38eb041dfa98da64": "Reset rich text composer to default",
   "eeaf7e17a6924e98": "انتخاب کنید چه زمانی Enter یک درخواست ارسال کند یا یک خط جدید درج کند",
   "9258c0e31a62c306": "Reset send shortcut to default",
+  "0385e3e3daecde0e": "Scale attached images to at most 2000px on the longest edge. Turn off to keep original dimensions up to 10 MB; some providers reject oversized images in long threads. Saved on this device.",
+  "1665f300c7036112": "Reset image attachment resizing to default",
   "67684646fd3d0740": "همچنین مهارت ها را در منوی فرمان / قرار دهید. مهارت ها همیشه وقتی $ را تایپ می کنید ظاهر می شوند.",
   "5330d83faeb09d76": "Reset skills in slash menu to default",
   "35e215c75ee4d42c": "پیگیری",
@@ -19222,8 +19516,11 @@
   "ff16061e72d7207b": "Reset default diff file state to default",
   "2af9803f8d97f2e2": "جمع‌شده",
   "0f2f621b14cb9594": "بازشده",
-  "ac6e0ccffc526b89": "ابتدا درخواست‌های ادغام مرتبط را باز می‌کند. در غیر این صورت، برای تغییر حداقل ۳ فایل یا ۵۰ خط، بخش تغییرات باز می‌شود.",
+  "5343a6d5a58c9fee": "Open active subagents and linked pull requests first. Otherwise, open Changes for edits to at least 3 files or 50 lines.",
   "04f0afcb696860e0": "Reset proactive panels to default",
+  "1fdf38562bbcf86e": "Show a predicted next message in the empty composer after a Claude or Codex turn. Tab uses it. Each is an extra cached request on your plan. Needs Codex 0.165+. Claude threads update on restart.",
+  "c6fcc247fc1ddb08": "Reset suggest next prompt to default",
+  "ab8c13ed56c1c28b": "Suggest next prompt",
   "d0f59e3bd18a620a": "When to compact an idle Claude thread over 200,000 tokens: after you return, just before its prompt cache expires, or never. Each Claude provider can override this.",
   "c4187917b1a58a7f": "Reset compact idle threads to default",
   "e4ca6af30278cfd4": "New projects",
@@ -19284,6 +19581,7 @@
   "84f3d2cefc8d2a74": "پیش از حذف گفتگو و تاریخچهٔ پیام‌های آن، تأیید بگیرید.",
   "ca169211b232a6c4": "Ask before closing terminals and stopping their running processes.",
   "3fc130f1e8170073": "حالت نگه داشتن  نیز با دو فشار سریع خارج می شود.",
+  "3c6389b97a0c96f7": "Fill usage limit bars from 0% to 100% used instead of draining the remaining allowance.",
   "72c7fda6ae301e6d": "System default follows your browser or OS language.",
   "b9ebecdb8db71466": "سیستم  به طور پیش فرض از تنظیمات ساعت سیستم عامل یا مرورگر شما پیروی می کند.",
   "62f8a7774dc1ffb7": "افزودن به صف",
@@ -19739,7 +20037,7 @@
       }
     ]
   ],
-  "10a85bb6ce4c7947": [
+  "4982cc81f15d2b83": [
     [
       "count",
       "plural",
@@ -19900,7 +20198,6 @@
   "2c5ad3233c3687d6": "وارد شده است",
   "2cc1ee6977e4b43a": "Approve the app on GitHub to finish signing in.",
   "7979a498bb621ce5": "A far higher GitHub API rate limit than a personal token or gh login.",
-  "f3884f4e29e50718": "Sign in with GitHub",
   "c97e21dd6897fa79": [
     "Signed in as",
     {
@@ -20144,6 +20441,16 @@
   "06488e13efb35ebc": "محل  Worktree",
   "95e2dbc011342486": [["label"], " را کاهش دهید"],
   "d3f2820b22c3cd5c": [["label"], " در چند روز"],
+  "10a85bb6ce4c7947": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "day",
+        "other": "روز"
+      }
+    ]
+  ],
   "878dfa56ffa95ed2": [["label"], " را افزایش دهید"],
   "643ce90b70e3e880": "worktrees",
   "6b24800eb19dce6d": "فایل‌های لاگ قبلی",
@@ -20287,7 +20594,6 @@
       }
     }
   ],
-  "97585565390197f6": "دور بریزید",
   "9d751177d2dfe094": "اتصال",
   "1be0173cb31a7f78": "Use it",
   "55691ca2a2110600": "Thread titles and other generated text",
@@ -20357,6 +20663,7 @@
   "2e487089c231536b": "Service",
   "c732b08a5fa8c3d7": "Base URL",
   "3953d1cccd71ab7e": "Name (optional)",
+  "ab87d14b862648c5": "This text generator no longer exists.",
   "9d9bb2b3999c408b": [
     {
       "i": 1,
@@ -20651,6 +20958,7 @@
   "ca1bdac0c5379462": ["Check ", ["server"], " again"],
   "4f9386d0bebc066a": ["More for ", ["server"]],
   "68175de4e6df4d1d": ["Remove ", ["server"], "?"],
+  "2354a8fa6832f30f": ["Turn ", ["server"], " back on for agents in T3 Code"],
   "ed16b7112186fcee": "Found in your agents",
   "ac0e43322ffe0fa7": "Show servers from",
   "79a8700babd53540": "Already in T3 Code.",
@@ -20687,6 +20995,7 @@
   "ce3e67b64d87bb9c": "Signing out…",
   "b8754f7527d78d38": "Agents stop getting it from T3 Code, and T3 Code signs out of it.",
   "e1c877654d08f0ac": "Agents stop getting it from T3 Code.",
+  "6e033e6754f40bdd": "Turn on",
   "871c4d2ef9412bb1": "Servers from your agents' own configs. Adding one copies it to T3 Code without changing their files.",
   "7d15dc75ec276b91": "Reading your agents' configs…",
   "14f96c8b70800339": "Couldn't read your agents' configs",
@@ -20766,8 +21075,8 @@
   "d6680863aecd5aad": "Balanced accuracy and speed for your selected languages on Handy’s reference benchmarks.",
   "99c5bc662e896a52": "Quicker than Recommended on this reference tier, with useful accuracy.",
   "56f4cf580fe3fccc": "Higher accuracy with a longer reference processing budget for your selected languages.",
-  "842f60f1e7756e7f": "Live preview",
-  "a7e74fc6f2e96237": "Shows words in your draft as you speak, before the recording finishes.",
+  "1f78b910c2f0f606": "Streaming",
+  "9650fe80711554d9": "This model can transcribe speech while you record.",
   "0e49a875f4e8853c": "Translate",
   "e8ec4ed1bb30bb41": "Can write English text from speech in another language. Turn on Translate to English to use it.",
   "07eef13e9bd59a25": "Add words, separated by commas",
@@ -20794,7 +21103,7 @@
   "dc6f407ba5e69d41": "Model memory",
   "eeb001ea5e6cefc8": "Could not unload the model",
   "ab732b0fa2fbcd09": "Streaming transcription",
-  "ee06631d954671d1": "Transcribe while recording. Turn off to transcribe after stopping, which may help when live transcription falls behind.",
+  "79223fd2dc2e037f": "Transcribe while recording. Either way, the draft updates after you stop. Turn off to transcribe after stopping, which may help when transcription falls behind.",
   "8fa4062d32019264": "This model doesn’t support native streaming.",
   "4bf3d831ca39ec14": "Hardware",
   "35ed9ff75aeec07f": "Auto uses the environment’s GPU when it has one.",
@@ -20805,9 +21114,14 @@
   "41672160686ac197": "Unload model",
   "df473787d3255703": "Release the model’s memory on the environment after it sits idle.",
   "8b1eae2b2d097c84": "Could not change when the model unloads",
+  "466fedece1f482ae": "مدل",
+  "49948e775d2c43a0": ["This environment can’t transcribe audio: ", ["reason"], "."],
+  "a00f790f49e96b07": "Not downloaded",
+  "5d91deb6e6c5cb88": "آماده است",
+  "75aebd806f505fd2": "Could not download the model",
+  "2a1064967909956d": "Could not select the model",
   "7093490e3e3d7f13": "Most accurate",
   "b0666712d61dddd1": "Fastest",
-  "49948e775d2c43a0": ["This environment can’t transcribe audio: ", ["reason"], "."],
   "5dfc522fe7e3f728": [
     "Grades and seconds per 30 s use Handy’s reference ",
     ["tier"],
@@ -20815,8 +21129,6 @@
   ],
   "23604cafef636979": ["Most accurate in ", ["language"]],
   "fe315230bfb476ef": "Transcription models",
-  "75aebd806f505fd2": "Could not download the model",
-  "2a1064967909956d": "Could not select the model",
   "d3d4ee48c1a1c271": "Could not cancel the download",
   "61dcc4eb4e4ea337": "Could not delete the model",
   "fcd0d677469f083a": "Could not use a model from that path",
@@ -20826,15 +21138,15 @@
   "170505c0489f4421": "Close model test",
   "a836a4f621b15434": "Apple Speech (unavailable)",
   "f08f50f15e5fb4d4": "Manage key",
-  "84f46bbfb6d142e3": "ورودی",
-  "c24ee4d1a8a1787a": "Voice input uses the first connected microphone in this list.",
-  "6b881c141776e1a9": "Dictation shortcut",
-  "e8cf331376ab432d": "Dictation shortcut mode",
   "f48607f0cd00eb41": "Transcription",
   "4bd49aa9ad3673e4": "Transcribe with",
   "d8f0cf01b570f653": [["label"], " can’t transcribe audio locally. Choose another destination."],
+  "d659486fcc3a2f0b": [
+    "Your first dictation uses ",
+    ["label"],
+    ", so audio stays on this computer."
+  ],
   "74f386d545336418": "Where your speech is turned into text.",
-  "466fedece1f482ae": "مدل",
   "b04d07a7e53f477b": "The OpenRouter model that transcribes your dictation.",
   "5e9c9a38a3605adb": "Checking which languages the model supports…",
   "93fbea9e08d34925": "Automatic uses your Mac’s language. The first use of a language downloads it.",
@@ -20842,6 +21154,14 @@
   "b85ba380508d8652": [["model"], " detects the language automatically."],
   "d05b9862a47ea56a": [["model"], " uses one fixed language."],
   "4f9d7ec0c5b02f83": "This model uses one fixed language.",
+  "855880dd1df18bb9": "Your dictionary",
+  "4aff6a945816a99f": "Names and terms to spell your way, saved on this device.",
+  "745975a3581da25c": "Clean up transcripts",
+  "5d9225bd1bc83965": "Off by default. Sends the transcript and nearby draft text, never audio, to the cleanup model.",
+  "c24ee4d1a8a1787a": "Voice input uses the first connected microphone in this list.",
+  "6b881c141776e1a9": "Dictation shortcut",
+  "e8cf331376ab432d": "Dictation shortcut mode",
+  "d72471303c3d1414": "Recognition",
   "8acdb96ca18744ad": "Translate to English",
   "aa89f6777d9766de": "Speak any language and get English text.",
   "a80be162a9d3b484": "Silence filtering",
@@ -20852,10 +21172,6 @@
   "0d6a19b554e8592c": "Not available with Apple Speech.",
   "a72926e04273ad08": "Drop “um” and “uh” from transcripts.",
   "d1ea42d0cb13accf": "Dictionary",
-  "855880dd1df18bb9": "Your dictionary",
-  "4aff6a945816a99f": "Names and terms to spell your way, saved on this device.",
-  "745975a3581da25c": "Clean up transcripts",
-  "5d9225bd1bc83965": "Off by default. Sends the transcript and nearby draft text, never audio, to the cleanup model.",
   "0e41d5b23fff4d46": "Instructions",
   "ce53e96e7b145637": "Your own instructions for cleanup.",
   "0c21176a74dca79a": "Fix punctuation, numbers, lists, and spoken corrections.",
@@ -20870,9 +21186,9 @@
   "a4f43ec3d6dbdef6": "خودکار",
   "790951b4fc82052f": "Test model",
   "a3eda37e8d337ebb": "Say a sentence. Cleanup is skipped, so you see exactly what the model heard.",
-  "c613b9c5d54f3c91": "Refresh microphones",
   "1119a2b45988a069": "On this Mac",
   "625f25278bc683ba": "Chosen environment (unavailable)",
+  "c613b9c5d54f3c91": "Refresh microphones",
   "e69e34d4f44d4136": "داخلی",
   "cddc988a3dec56bf": "Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.",
   "16c4d5f3c37666d0": "Reset new worktrees start from remote to default",
@@ -20911,6 +21227,7 @@
   "34a4998e4c2bc901": ["Option ", ["position"], " has a choice without a value."],
   "57566b470456f551": ["Option ", ["position"], ": choice \"", ["choiceId"], "\" is used twice."],
   "5f56e603cfa1d39e": "چندین میزبان با این مقصد SSH مطابقت دارد. محیطی را برای ویرایش هاست آن انتخاب کنید.",
+  "ab997b43212e2afa": "This device host no longer exists.",
   "95718a00df63ac3d": "Expo Simulators",
   "7d2a93d7aab29b08": [
     "Up to ",
@@ -20993,10 +21310,6 @@
   "0a8e9faa011e7f80": [["title"], " را به حالت پیش فرض بازنشانی کنید"],
   "c0b6755ebd063022": "Reset override to default",
   "e84e6c201ab89df1": "به مقدار ارثی بازنشانی کنید",
-  "ee3a7b625ec7399d": "This connection lacks permission to change settings on the primary environment.",
-  "68449937bfdab97c": "برای تغییر این تنظیم، محیط انتخاب شده را دوباره وصل کنید.",
-  "2e31de228d8d4aa6": "تنظیمات محیطی. محیطی را برای تغییر آن انتخاب کنید.",
-  "ef28651b439c7ef2": "Saved on this device. Select All projects to change it.",
   "4bec371d2bc40155": "در محیط های انتخاب شده مخلوط شده است",
   "3e5dfaef8d5cc08a": "برای این پروژه لغو شد",
   "d8e7674da43f3186": "به ارث رسیده از t3.json مخزن",
@@ -21004,6 +21317,10 @@
   "84fa83b8efce4497": ["از ", ["environment"], " به ارث رسیده است"],
   "c57cf74f4032f4ac": "مجموعه  بر روی محیط",
   "ddc3377ea8cd893d": "پیش فرض داخلی",
+  "ee3a7b625ec7399d": "This connection lacks permission to change settings on the primary environment.",
+  "68449937bfdab97c": "برای تغییر این تنظیم، محیط انتخاب شده را دوباره وصل کنید.",
+  "2e31de228d8d4aa6": "تنظیمات محیطی. محیطی را برای تغییر آن انتخاب کنید.",
+  "ef28651b439c7ef2": "Saved on this device. Select All projects to change it.",
   "1ae0f59f32d82ff4": "به حالت پیش فرض بازنشانی شود",
   "2275c11955885196": "پروژه ای را برای انتخاب یکی از صندوق های آن انتخاب کنید.",
   "ccc2752d7196d198": "این محیط دیگر در دسترس نیست.",
@@ -21079,14 +21396,14 @@
   "743dda5e37bdd614": "beta folders project tree classic sidebar",
   "cb6e8342b756a092": "beta group related threads sidebar machines",
   "43eeee8c6cc810b8": "beta boring sidebar folder rows multiline branch pull request details",
+  "0419a86dcbff1088": "beta popout pop out detach floating standalone thread window",
   "87826b0c9c56666e": "hide tool calls commands edits searches work log activity quiet chat zen final answers only",
   "c5fe746ec731243f": "accessibility a11y screen reader nvda jaws voiceover orca narrator speech announce read aloud messages activity steps",
   "6a6e92b79568d715": "accessibility a11y screen reader nvda jaws voiceover orca narrator window title tab title alt tab taskbar thread status order working approval",
   "88a0f175a2ee5030": "beta share guest invite link teammate watch t3 connect tunnel",
-  "5100b41c18d510a4": "beta link another machine vps peer agents work there delegate",
   "250a9fc4b7e8bbda": "beta workflow durable runs automation steps schedule webhook folder",
   "ad9c3407cab83d7a": "workflow history retention delete old skipped runs webhook",
-  "7e4e0b984dd8e00d": "beta tab autocomplete predict next message claude codex ghost text",
+  "ab8f35e31aabf233": "beta compact compaction context window summarize pause codex claude pi opencode",
   "68cb5aca87d53d1d": "beta mcp server gateway sign in oauth token claude codex connector proxy",
   "6c09c8eca7fa5da8": "Simlock device hosts (alpha)",
   "f64cfb78d6194173": "beta alpha simlock callstack simulator emulator ios android pool lease gateway",
@@ -21118,15 +21435,17 @@
   "06fc34ffaa476b64": "notification sound alert completion input approval desktop",
   "e53926e46882fb86": "notification toast popup completion input approval failure",
   "5ac8ffe5a0115823": "locale translation english deutsch german español spanish français french português portuguese brasil brazilian chinese 中文 japanese 日本語 korean 한국어 russian русский swedish svenska sprache idioma langue 语言 言語 언어 язык",
+  "c63e9a5eafa16acb": "usage limits bars direction used remaining quota percent",
   "c07429ef849c64c3": "timestamp clock locale system browser os 12 hour 24 hour",
   "91e5a5c66217e7d0": "output token paragraph buffered wait turn legacy",
   "70b8c36ffa9244b8": "diff ignore spaces edits default",
   "3d6868c98d7d9bc1": "collapsed expanded collapse expand files pull request pr code tab",
   "569646fa8c570d95": "stacked split side by side unified inline view",
-  "3e887183b5762f70": "proactive automatically open diff pull request pr right panel agent completion",
+  "03f05e395eb0ecad": "proactive automatically open subagents agents diff pull request pr right panel agent completion",
   "4a474a930795b92a": "command menu dollar $ slash /",
   "6f260bda07e34519": "composer rich text tiptap bold italic markdown styled wysiwyg",
   "6aa85bf2d9d5f5e1": "enter return command ctrl multiline prompt new line composer",
+  "299583213d216715": "downscale scale 2000px original full resolution photo screenshot upload composer",
   "f4746c09bca05263": "queue steer running turn send default behavior composer",
   "638e14382e89a758": "subagent side chat linked thread click right panel side panel main view command ctrl middle click",
   "dc537c6650e2c7b3": "installed cli versions newer available codex claude cursor grok fx kiro opencode",
@@ -21146,6 +21465,7 @@
   "897996e9c77ad677": "ask before thread chat history",
   "d5a157cc8a5c372f": "confirmation desktop app exit direct hold double click press twice",
   "2446344cc0192553": "generated thread titles source control content default provider",
+  "d2f2aa0fd4e21fc9": "tab complete autocomplete completion predict next prompt message claude codex ghost text",
   "d503b7b5c884e329": "generated thread titles prompt custom style naming rename regenerate",
   "4a586e2689f2d497": "about check for updates download install upgrade release",
   "44d8a71d6a8af6ff": "release channel stable latest nightly prerelease",
@@ -21228,6 +21548,7 @@
   "918229b38ab2c831": "Preview tunnel",
   "f3ad6fb1c4a347e5": "localhost loopback port forwarding open on this device browser tabs stream security",
   "c9830652a255727f": "connections server backend local remote access administrative permissions scope pairing links qr code authorized clients sessions revoke endpoint",
+  "1c1929d5704758d3": "Linked environments",
   "7a08bf5ecf7df3eb": "link peer another machine vps agents work there handoff pairing code",
   "e20f0878193be8ee": "add pair backend host code ssh config agent tunnel saved t3 connect",
   "4bfcc5874edbfbc4": "تعادل بار",
@@ -21356,10 +21677,24 @@
   "47b0ec14afc8d78e": ", failed",
   "d65c42826207b5ea": ", done",
   "ed6d7d499e49f776": ", working",
+  "2a75a0477e58f02c": ["Projects: ", ["projects"]],
+  "a39800db88f2d5c6": ["تنظیمات پروژه  برای ", ["project"]],
   "e2d530b6975f1016": "اطلاعیه به‌روزرسانی ارائه‌دهنده را رد کنید",
   "3cef7762c22f5fb1": "تا زمانی که وضعیت ارائه دهنده تغییر نکند رد کنید",
+  "079c938b15263152": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " thread with a pull request"],
+        "other": [["shown"], " threads with a pull request"]
+      }
+    ]
+  ],
   "0d3c18666db35887": ["Group actions for ", ["name"]],
   "fff4e0dabbb7668d": "New thread in group",
+  "e63f39d2dec63ede": "Unpin group",
+  "9f574222c0dc9b59": "Pin group",
   "d13b02f1d40e3334": "Reopen group",
   "dd34a9899eea60c4": "Settle group",
   "1a6b9a352e22522d": "Wake group",
@@ -21406,17 +21741,6 @@
   "615d2fdc0a93bb24": "بیدار شد",
   "3289313a9cc92802": "انجام شد",
   "915c92ecde05b381": "در انتظار",
-  "231c9f85d96ddef0": ["Issue ", ["key"], ": ", ["title"], ", ", ["state"]],
-  "aa39617918698ec0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " linked issue"],
-        "other": [["count"], " linked issues"]
-      }
-    ]
-  ],
   "5d951bbad16901a1": "پین شد",
   "c44f94c59e5d5430": [
     [
@@ -21850,6 +22174,26 @@
     ],
     " به‌روز شد"
   ],
+  "44f4b38d4af447bd": [
+    "Update ",
+    [
+      "providers",
+      "plural",
+      {
+        "one": [["providers"], " provider"],
+        "other": [["providers"], " providers"]
+      }
+    ],
+    " on ",
+    [
+      "machines",
+      "plural",
+      {
+        "one": [["machines"], " machine"],
+        "other": [["machines"], " machines"]
+      }
+    ]
+  ],
   "e1d8d85e5aa14824": [
     "به روز رسانی ",
     [
@@ -21926,6 +22270,17 @@
   "4a026afae5f2ff86": "در حال حاضر چیزی برای بازنشانی وجود ندارد.",
   "31f9b9adac633168": "اعتبار بازنشانی باقی نمانده است.",
   "24b652dda26e8062": "آن اعتبار قبلاً بازخرید شده بود.",
+  "e0baa87d79ec7ed5": [["label"], ": ", ["used"], "% used, ", ["resetsIn"]],
+  "cdf3d054142d3cdc": [
+    ["label"],
+    ": ",
+    ["used"],
+    "% used, ",
+    ["timeLeft"],
+    "% of the window left, ",
+    ["resetsIn"]
+  ],
+  "10751469b037b920": [["label"], ": ", ["used"], "% used, ", ["timeLeft"], "% of the window left"],
   "db30cb90467b0d08": [["label"], ": ", ["remaining"], "% left, ", ["resetsIn"]],
   "2e9a6585b67178ab": [["label"], ": ", ["remaining"], "% left"],
   "c87fc6747c147890": [
@@ -21945,6 +22300,7 @@
     ["timeLeft"],
     "% of the window left"
   ],
+  "1ce8ed8a85af072d": [["used"], "% used · ", ["timeLeft"], "% of the window left"],
   "6977df3fb154ad9c": [["remaining"], "% left · ", ["timeLeft"], "% of the window left"],
   "b7d2b3e87fd73e81": [["remaining"], "% باقی مانده است"],
   "8916271b7399914a": ["Resets ", ["resetsAt"], " · ", ["resetsIn"]],
@@ -21956,17 +22312,21 @@
   "41f3328940bf1211": ["حساب  ", ["initials"]],
   "21fbd82ecb2862c7": "برنامه",
   "542b6cc324265cb6": "از طریق",
+  "1d28859f957f9a4b": "Used",
   "b542cf2e60ab1a0a": "سمت چپ",
   "d842db45f35ec58e": "بازنشانی می شود",
   "e686e0ac1986b577": "Even pace",
+  "4817dcff4ca87b3a": [["elapsed"], "% used by now"],
   "9915572f1f5d2fac": [["timeLeft"], "% left by now"],
   "1c882890d60a10ff": "بازیابی می کند",
   "978ddc74c8ebe025": ["+", ["percent"], "% of pool"],
   "1d276746d73a51bd": "Using reset credit…",
+  "aaece382549a115a": [["name"], ": ", ["used"], "% used"],
   "06ec0d8964fa64d8": [["name"], ": ", ["remaining"], "% left"],
   "a8a79aa2f38c0d46": "بخش",
   "6bbf019322d4310a": "$0 cap",
   "809a44f7d19a7a67": "مدیریت استفاده",
+  "8df7cab528d61531": "used",
   "a00e74aaa421c524": "سمت چپ",
   "79dc57b3b1a40f91": [
     {
@@ -21988,8 +22348,8 @@
       "v": "v"
     }
   ],
+  "2bebb2c9c65ced7b": "T3 Code cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.",
   "8bd6f07136317c8f": "هیچ ارائه دهنده ای در محیط های انتخابی محدودیت های اشتراک را گزارش نمی کند.",
-  "87f5d0c61b335f38": "استفاده در ChatGPT را با حساب متصل خود مشاهده کنید.",
   "d57eef71f53204b9": "هزینه",
   "794c799ae95f95cd": "بی قیمت",
   "f22f04439026c7a9": "توکن های",
@@ -22799,7 +23159,6 @@
       "v": "v"
     }
   ],
-  "dc51df37e4ab575c": "بررسی را تمام کنید",
   "ecf7a70f99c95a3a": [
     "The diff could not be loaded, so excerpts are missing: ",
     {

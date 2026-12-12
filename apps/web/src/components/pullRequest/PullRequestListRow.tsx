@@ -5,8 +5,9 @@ import type {
 } from "@t3tools/contracts";
 import type { ReactNode } from "react";
 
-import { RelativeTime } from "~/components/RelativeTime";
 import { cn } from "~/lib/utils";
+import { textDirection } from "~/textDirection";
+import { RelativeTime } from "~/components/RelativeTime";
 
 import { MiddleTruncate } from "../ui/middle-truncate";
 import {
@@ -70,7 +71,7 @@ export function PullRequestRowLines({
   updatedAt,
 }: {
   number: ReactNode;
-  title: ReactNode;
+  title: string;
   status?: ReactNode;
   signals?: ReactNode;
   meta?: ReactNode;
@@ -81,7 +82,7 @@ export function PullRequestRowLines({
     <span className="min-w-0 flex-1 [unicode-bidi:plaintext]">
       <span className="flex min-w-0 items-center gap-1.5">
         {number}
-        <span dir="auto" className="min-w-0 truncate text-sm">
+        <span className="min-w-0 truncate text-sm" dir={textDirection(title)}>
           {title}
         </span>
         {signals ? (

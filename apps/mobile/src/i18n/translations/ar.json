@@ -74,6 +74,7 @@
   "d203713c8ff65b1e": "طلبات الدمج",
   "307416b42698c471": "Issues",
   "9549028c19657d3b": "Workflow",
+  "875130258f1dc96e": ["Could not upload '", ["name"], "'. Check the connection and retry."],
   "f080d6e3b4b5fd44": ["قم بإزالة المرفقات حتى يكون هناك ", ["max"], " على الأكثر."],
   "35325225704f953e": "أعد محاولة أو قم بإزالة المرفق الفاشل",
   "3b7e9f240a52a34f": "This server does not support image uploads.",
@@ -100,6 +101,7 @@
   "a2a632e48a4cb54c": "This project is not loaded yet.",
   "8ad88d03b55218b9": "No model is available on this environment.",
   "adfbaeb670de7c00": "يتم الاحتفاظ بمسودات  في هذه الجلسة، ولكن لا يمكن حفظها على هذا الجهاز.",
+  "170a65c89426fe11": "Could not start thread",
   "fc1c573f44c6329b": "The thread could not be started.",
   "09c44e6aaef78c23": "The pull request could not be checked out.",
   "370aa14a5261f671": "يحتوي PR worktree على تغييرات محلية ولا يمكن تحديثه إلى رأس PR. قم بحلها قبل المحاولة مرة أخرى.",
@@ -381,6 +383,11 @@
   "f4482215b2e1d77f": "Request no longer waiting",
   "e6ba1e177afbaf94": "It expired or was answered elsewhere.",
   "52820fec157bb739": "The request is still waiting. Try again.",
+  "92d06a062c5b5236": "إضافة بيئة",
+  "c7cdc09400dfe9c4": ["Welcome to ", ["product"]],
+  "c6dc5a0c83a29571": "Sign in once to connect to all your computers.",
+  "52e33943213027a8": ["Sign in to ", ["product"]],
+  "7359ca37864018a9": "Connect locally instead",
   "97ed055d2ecca1c8": [["browser"], " على ", ["os"]],
   "a9e030bdffdd83ec": "A new device",
   "c67b083a9ea9c9d8": "Approve this device?",
@@ -461,8 +468,24 @@
   "774325636ca6ed11": "لا يحتوي هذا المحادثة على مساحة عمل نشطة path.",
   "2bf8727fc8b84460": "جارٍ فتح الملف...",
   "3ca50086601d8df1": "انسخ path",
+  "477da4673de3dc5d": "عدد كبير جدًا من عناصر السياق",
+  "b8e9427dcf37abec": "قم بإزالة بعض السياق من المسودة وحاول مرة أخرى.",
   "d3fb0919525e849b": "يحتوي هذا الملف على بيانات ثنائية ولا يمكن إظهاره كنص.",
   "aba618e6a2fb5f83": "تقتصر معاينة  على أول 1 ميجابايت من الملف المقطوع.",
+  "2f88c222a37f8bb1": "Tap another line to select a range",
+  "96d0a9d0e6ec43e4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " line"],
+        "other": [["count"], " lines"]
+      }
+    ]
+  ],
+  "1d693f240f41851d": "Quote",
+  "742ebcf8df19d4d8": "تعليق",
+  "33e4f8947262aec9": "Quoted in draft",
   "403fdca2e97382a8": "ملفات  غير متاحة",
   "647d0f1fcd176e83": "جارٍ تحميل الملفات...",
   "51b91978b22fe2c8": "جارٍ البحث في الملفات...",
@@ -645,7 +668,6 @@
   "4aaff4a18bbcecf1": "حذف",
   "05c448e34ad034e3": "تعذر حذف المهمة المعلقة",
   "83a3930d77ed6c30": "The task is being sent.",
-  "170a65c89426fe11": "Could not start thread",
   "ee0820e62d23424b": "Sends when its environment reconnects.",
   "0664e8245ff87941": ["Sends when ", ["environment"], " reconnects."],
   "70989c70aca57392": "لم يتم إرسال",
@@ -715,20 +737,20 @@
   "a7795d3f8e482c38": ["قم بإلغاء تسوية ", ["title"]],
   "768276567a03861e": "وضع علامة مكتمل",
   "aad5a5d9845ece1b": ["Settle ", ["title"]],
-  "ab1555e69ea98628": "محادثة جديد على الفرع",
-  "646a8bc95b317f8c": "Copy thread",
-  "90b4f7b247511d54": "انسخ معرف المحادثة",
-  "37217296b2d03faf": "Move to project…",
+  "675a7f43fe2f3eea": "إعادة تسمية",
   "08a29ac62ed7b44d": "إزالة تثبيت",
   "a0e3354bdf2fe7d5": "دبوس",
   "662e3aee2fab6995": "سلوك التسوية التلقائية",
   "b342eb56e62beedd": "Follow settings",
   "14d96e3d6fdce978": "أبدًا",
-  "675a7f43fe2f3eea": "إعادة تسمية",
+  "9d28d58651b90271": "ضع علامة كغير مقروءة",
   "3c857a9759c68dc6": "جارٍ إعادة الإنشاء…",
   "a63790d180d14271": "إعادة إنشاء العنوان",
-  "9d28d58651b90271": "ضع علامة كغير مقروءة",
+  "37217296b2d03faf": "Move to project…",
   "be9c6f9e4e9bd781": "Turn into project",
+  "ab1555e69ea98628": "محادثة جديد على الفرع",
+  "646a8bc95b317f8c": "Copy thread",
+  "90b4f7b247511d54": "انسخ معرف المحادثة",
   "b4ed06cfd051c3f4": "ويك المحادثة",
   "4155b76a259950e4": ["تسوية  (", ["count"], ")"],
   "6b3182e820b112bf": ["Un-settle (", ["count"], ")"],
@@ -1076,10 +1098,12 @@
   "ee07a37a7d4fa36f": "The next page failed.",
   "72676bb6ee0259c2": "ولاية",
   "b41dac24853bef0c": "مشاركة",
+  "5ca269bd41ae5dd4": "مشروع",
   "bc35c6ff2b81f3f4": "فرز",
   "5e187b57c02408b8": "Issues Assigned to Me",
   "4414a8cc89aee2a4": "تصفية حسب الولاية",
   "f2fd6e03515d9abc": "التصفية حسب المشاركة",
+  "675ace56292fd9f2": "Filter by project",
   "7a821793d52b4864": ["تسميات  ", ["count"]],
   "4ca6604763ab9ec4": "Assignee",
   "259ecde6f0782070": "Sort issues",
@@ -1421,7 +1445,6 @@
   "a64c7bd52cb72534": "مسودات",
   "b5d62a74089a2228": "تقييمات",
   "14a6a3829120a098": "الشيكات",
-  "5ca269bd41ae5dd4": "مشروع",
   "34d3e322be10a349": "إعادة تعيين المرشحات",
   "e81ec06986c421be": "Search labels…",
   "b6d5f10b268ac6b6": "جميع التسميات",
@@ -1544,6 +1567,23 @@
   "a47b852425d1385a": "تم دمج",
   "bcdbd67c1aa33eca": "مغلق",
   "5fff69737b24d87d": "مسودة",
+  "1957ad8996a70911": [
+    "Queued (#",
+    ["position"],
+    ", ",
+    [
+      "state",
+      "select",
+      {
+        "locked": "locked",
+        "mergeable": "ready to merge",
+        "other": "awaiting checks",
+        "queued": "waiting",
+        "unmergeable": "cannot merge"
+      }
+    ],
+    ")"
+  ],
   "bcd1d2e96d012db8": "Resolve conflicts to merge",
   "3a7df0ca9bdb9d71": [
     "Auto-merge pending (",
@@ -1562,6 +1602,8 @@
   ],
   "4ab721c333742f36": "Auto-merge pending",
   "67fec35412208cff": "Checking stack…",
+  "c868b348e6b2f4b0": "إزالة من قائمة الانتظار",
+  "817b8840be530998": "تعطيل الدمج التلقائي",
   "1979bbf40d54e473": [
     "The ",
     [
@@ -1600,6 +1642,7 @@
     "?"
   ],
   "bea462493b01cdc4": "هل تريد تمكين الدمج التلقائي؟",
+  "a8edc9a3b31cf829": "Remove from queue?",
   "9fa1f2b28f48c18f": "هل تريد تعطيل الدمج التلقائي؟",
   "1f0bc13704e0a537": [
     "Merge ",
@@ -1691,7 +1734,6 @@
     "."
   ],
   "407cf5c07f44ac11": "تمكين الدمج التلقائي",
-  "817b8840be530998": "تعطيل الدمج التلقائي",
   "1dd41005f49e42f4": "أعد الاتصال للدمج",
   "1aa5cbd1d8ce8285": "خيارات الدمج",
   "17f5121169a348db": "أعد محاولة البحث عن المكدس",
@@ -2257,8 +2299,6 @@
       }
     ]
   ],
-  "477da4673de3dc5d": "عدد كبير جدًا من عناصر السياق",
-  "b8e9427dcf37abec": "قم بإزالة بعض السياق من المسودة وحاول مرة أخرى.",
   "ab5d0a2a8d3ae7e1": [
     [
       "count",
@@ -2391,16 +2431,16 @@
   "82d9625338708d43": "افتح الإعدادات",
   "01b45ad6a6f25940": "رمز QR غير صالح",
   "67fd501fd7aa6a46": "لم يتم التعرف على رمز الاستجابة السريعة الممسوح ضوئيًا.",
+  "f98291ef4a631feb": ["On desktop, open Sharing & access or run ", ["command"], "."],
+  "51152091b17b1cf2": "Connect to all your computers automatically.",
+  "7faad0b047fe4aa9": "مسح رمز الاستجابة السريعة",
   "43f4881f5172b3f8": "اضغط للمسح الضوئي",
-  "fe7ed9a799b19956": ["Scan the code from ", ["command"], " or desktop Connections settings"],
-  "aa07e5e83f9b1045": "أو enter ذلك",
+  "be83fe1c42b81898": "Or enter the address and code",
   "85a52700c61c0ced": "عنوان",
   "0c883e0c85fa0dc2": "كود",
   "1beaf4a85c14844b": "رمز الاقتران",
   "db241d2806290873": "للأجهزة الموجودة على شبكتك المحلية أو الشبكة الخلفية. يحتفظ الجهاز ببيانات اعتماد المزود الخاص به.",
   "28bf693bf7f84961": "أو استخدم المرحل المُدار",
-  "52e33943213027a8": ["Sign in to ", ["product"]],
-  "215302adde97fdc9": "يمكنك الوصول إلى أجهزتك من أي مكان، دون الحاجة إلى إعداد الشبكة.",
   "80015361e96c9fa9": "حسب النظام",
   "16f6b88e3730bacf": "فاتح",
   "72fcf8a60ce58eb4": "داكن",
@@ -2435,6 +2475,8 @@
   "ba5546045af86fc2": "حجم الخط",
   "65ff4c2423e824b4": "فاصل كلمات",
   "47918b4364fd4f57": "الطرفية",
+  "c3a48b9bbe9004ae": "Show usage consumed",
+  "9fb5b0ab2b41bf4d": "Fill usage limit bars from 0% to 100% used instead of draining the remaining allowance.",
   "7ce1b1a6af4ca98c": "The thread could not be unarchived.",
   "042e6c3043feea7e": "تعذر على  إلغاء أرشفة المحادثة",
   "10cef7320fb0d0e9": "إخراج من الأرشيف",
@@ -2593,10 +2635,9 @@
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "2f50aa20dc2b1bf0": "Thread groups",
   "af6b4f3907152a1f": "Keep a machine's related threads together in the thread list, with threads from other projects and machines. Its agents can read and change groups. Turn it on for each machine. Create and edit groups on web or desktop.",
-  "1c1929d5704758d3": "Linked environments",
-  "c7bf5f50c9f01bd4": "Let agents on a machine work on your other machines, and theirs on it. Turn it on for each machine. While off, nothing new starts over a link; running tasks finish.",
   "eaa192350a5a77de": "Fast worktree checkout",
   "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+  "bfe8496c33b2169d": "Background compaction",
   "6bcab932555ed08c": "Reports go to the T3 team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "e16a9dad2a2b646f": "Connect an environment to try its betas.",
   "115808deb6cce3ae": "Beta: Agent feedback",
@@ -2630,6 +2671,12 @@
   ],
   "af303641e397a79c": "تعطيل الإشعارات",
   "e51066bbde412e6d": ["Open system Settings to disable notifications for ", ["product"], "."],
+  "733b1f24386eec96": "Couldn't update notifications",
+  "4c4d9a8e710982ea": [
+    "Your choice is saved, but this device could not reach ",
+    ["product"],
+    ". It will apply the next time you open the app."
+  ],
   "c37bed0bc91263e4": "النشاط المستمر غير متاح",
   "6262bd719c6b7cbc": "تعذر على  تمكين إعلامات الوكيل.",
   "454f7656edd90f01": "مطلوب إذن إعلام",
@@ -2662,6 +2709,8 @@
   "1d8d992f311ad550": "نشاط الوكيل",
   "4bc673fc6e560b1e": "إشعارات الجهاز",
   "cf478ef4da4e52df": "Approvals, questions and finished work, from every environment on your account",
+  "652e3e4292197762": "Only when a thread needs you",
+  "c484a6192b725afd": "Approvals, questions and failures. Finished turns stay quiet.",
   "e23d70029f516309": "قم بإيقاف تشغيل تفضيلات النشاط المباشر",
   "3282ec1a1be28f04": "إعدادات التحديث المباشر لـ",
   "e9d767f444ae7a87": "Couldn't open Settings",
@@ -2708,6 +2757,9 @@
   "4f45df35356752d3": "تصل رسالتك إلى الوكيل على الفور، مما يؤدي إلى تغيير ما يعمل عليه.",
   "c6b68b5251170cac": "أثناء تشغيل الوكيل",
   "d0d51de28c6c1199": "Long-press on send, which uses the other option once, is not available yet.",
+  "509a461bc24d0107": "المرفقات",
+  "291741e84bb0c0fd": "Resize image attachments",
+  "602d54948e55dfc7": "Scale attached images to at most 2000px on the longest edge. Turn off to keep original dimensions up to 10 MB; some providers reject oversized images in long threads.",
   "5963543c7c6a2c47": "Feedback",
   "b5db608b982cf547": "Streaming haptics",
   "83b0225b2d79b155": "Vibrate while replies stream in.",
@@ -2872,6 +2924,8 @@
   "098016eeb5240d42": "Coalesce key template",
   "5984e018661f9cab": "Coalesce window (seconds, 10–3600)",
   "b98c377bedb0388e": "Coalescing runs the latest payload when the window from the first delivery closes. Empty keys run normally.",
+  "c582e63ceef6b938": "Gate script (optional)",
+  "88ce790ab2ad728f": "Runs before each scheduled run. The agent starts only if it exits 0.",
   "c1f15438a2629bc7": "مفعّل",
   "732147fca729ea83": "إنشاء مهمة",
   "bfea440b9c1f4c9d": "حفظ التغييرات",
@@ -3046,6 +3100,14 @@
   "fd51645cde0e6cce": "قسم العمل",
   "92d59673ade785d3": "use last project",
   "f5de81fe9637381f": "new threads",
+  "1eeeba74738311e6": "show usage consumed",
+  "c574c9ec59fa6145": "usage limits",
+  "772245fdd12318ab": "usage bars",
+  "71c594e13438765f": "bar direction",
+  "24c14f913d529100": "used",
+  "5850f79d2878dffd": "remaining",
+  "60c30249e2f08911": "quota",
+  "d3763974939986f2": "percent",
   "188778c40233720d": "سمة",
   "43d902dbe42420e5": "dark mode",
   "5f26aef235acd5f7": "light mode",
@@ -3088,6 +3150,13 @@
   "b20b211e83d282ce": "queue",
   "70e10e8240b25752": "توجيه",
   "29af836a9813fd87": "while the agent is running",
+  "4daec1de835dc173": "attachments",
+  "5af6e43fb2e80520": "resize image attachments",
+  "5875fe560386f2e8": "image resizing",
+  "dc0b6c3b3e9d9c2c": "downscale",
+  "b871ee0fa3883270": "2000px",
+  "ff76abc4460e9be7": "full resolution",
+  "d54b1c23533a3a4c": "original size",
   "d10ff70f121a7296": "haptics",
   "b81bb062c27f461b": "streaming haptics",
   "a1c25237e923958d": "vibration",
@@ -3142,6 +3211,7 @@
   "d9de4536f5f3e2f0": "project folders",
   "90e1ef609e516583": "linked environments",
   "ff10e831e3611536": "fast worktree checkout",
+  "356b52cd742988fa": "background compaction",
   "fcac476519a8afec": "agent feedback",
   "b9048fe222bb7936": "حول",
   "45f8a509e1694a73": "version",
@@ -3161,7 +3231,7 @@
   "851798a4c85015c2": "فحص",
   "776b57ff6b80a04d": "البحث في الإعدادات",
   "a2e7c3bdcb180f43": ["No settings match “", ["query"], "”."],
-  "92d06a062c5b5236": "إضافة بيئة",
+  "caba0d2991f8a230": "متقدم",
   "fe315230bfb476ef": "Transcription models",
   "5dcbe777fa8e5518": "Cloud providers",
   "0fbd3d602ac34d33": "المزوّد",
@@ -3352,9 +3422,16 @@
   "a30f97d7f85ecb99": "Selected",
   "de8c535b20542f32": "Forget",
   "c067130b3f0daf9d": ["انسى ", ["title"]],
-  "4c038f36c3acf7ca": ["Method on ", ["environment"]],
+  "44efb3045fac788d": "Cancel download",
+  "9915f362476c5c3d": ["Ready on ", ["environment"]],
+  "44393bcb4395f090": ["Recommended for ", ["language"], " · ", ["size"]],
+  "fe5ad1d5661bd858": "تحميل",
+  "fafccd7fbcb05edd": ["Download ", ["size"], " and use it for transcription?"],
+  "f48e45a740513248": ["Audio is sent through ", ["environment"], " using its API key."],
+  "245c4473a9c5c88f": "النماذج",
   "7fd64dbb5d3ef423": "Cloud provider",
   "bd9f90b23eb90dc2": "Use your own API key",
+  "3d73d849ff490318": "Enable dictation",
   "f524249a7d244eac": "Transcribe on",
   "d794ec1b0592d85a": "هذا الجهاز",
   "b9ae8ebd3b9b0fa2": "Audio stays on this device and is transcribed here.",
@@ -3362,6 +3439,9 @@
   "cf7b299d62d7e728": "No longer paired",
   "98bc1a76b6820fb6": "On-device transcription is not available on this device. Choose a connected environment above to transcribe with a local server model or a cloud provider.",
   "c02995cbae1365a0": "Dictation on this device needs iOS 26 or later, a supported device, and a supported language. Choose a connected environment above to transcribe on a server or cloud provider.",
+  "bc80ec6e30170e5f": "On-device transcription",
+  "5d91deb6e6c5cb88": "جاهز",
+  "b4239818d2052662": "Not available on this device",
   "52b49895273b823e": "الوصول إلى الميكروفون",
   "73e8f5b4ef64f915": "Allow microphone access to record and to see your microphones.",
   "1af77ca9175754fc": [
@@ -3370,7 +3450,9 @@
     " in Settings to use voice input."
   ],
   "71ed2e273170fb9a": "السماح بالوصول إلى الميكروفون",
-  "8826d571202a4a94": "الطلب المفضل",
+  "e88db7d860006478": "Models, cloud providers, and microphones",
+  "514df1d43762b1f4": "Choose an environment under Transcribe on to manage its models and cloud provider.",
+  "5e35e364facce359": "ميكروفونات",
   "62f9788402a6a6eb": "Voice input uses the first connected microphone in this list. Tap a row to reorder it. A wired or Bluetooth microphone is added by name when detected or used; swipe left on a named microphone to forget it.",
   "4e85a11ace639888": "Detect connected microphones",
   "9eb02ae37e08e478": [
@@ -3398,7 +3480,6 @@
   "6584426816280685": "Environment not connected",
   "70db8b135e278033": "Could not load keys · Retry",
   "6c91097864a2f81e": "Checking API keys…",
-  "f48e45a740513248": ["Audio is sent through ", ["environment"], " using its API key."],
   "e4b437458f47d6e7": "Update the environment to use this provider",
   "48f6766374016e4a": [["model"], " · Tap to change model or key"],
   "1923e86125bf5ba8": [["model"], " · Tap to change model"],
@@ -3454,9 +3535,6 @@
   "3c6e3d936701c4ca": [["model"], " (in use)"],
   "703685bb1916cc7e": "Verifying…",
   "ec53e7669c2028c5": ["Downloading ", ["percent"], "%"],
-  "fe5ad1d5661bd858": "تحميل",
-  "fafccd7fbcb05edd": ["Download ", ["size"], " and use it for transcription?"],
-  "44efb3045fac788d": "Cancel download",
   "ebaeeffa8f5c215f": "Use this model",
   "1fb72ef67210fc7b": "Enter a name for this account.",
   "a51bc05af73b61af": [
@@ -3664,6 +3742,7 @@
   "13f7bdd4cffdd47c": "الموديل  غير متوفر. افتح إعدادات النموذج.",
   "d718fdf33b5ef28a": "Your next message starts a fresh session. The agent won't see earlier messages in this thread.",
   "4fd2650e76e97386": "النسخ",
+  "771962ef67527f6f": "Space to use",
   "59d08d0655f9c685": "لا يمكن لهذا الاتصال التحكم في هذه المهمة. لا يزال بإمكانك تعديل مسودتك.",
   "0fd616f271df36e3": "open",
   "d373676784a91203": "closed",
@@ -3683,6 +3762,7 @@
   "6cd96f5df77bdddd": "الاستهلاك أبطأ من المتوقع",
   "0d005f86cce397b6": "لا يقوم هذا المزود حاليًا بالإبلاغ عن الحدود.",
   "809a44f7d19a7a67": "إدارة الاستخدام",
+  "0f31682a17c49180": ["تم استخدام ", ["used"], "%"],
   "6742616f8bdf1698": [["title"], " fork"],
   "df92dd799e6892c1": "Could not confirm fork",
   "56ecc44609d48e5f": "Reconnect and check the thread list before trying again.",
@@ -3741,6 +3821,7 @@
     ". The agent can use that link as it is; change its access in Settings → Environments."
   ],
   "d2a1bf41151c3ed6": "Paste the code",
+  "ed38905fcb789a13": ["Your session on ", ["targetName"], " cannot create pairing codes."],
   "3fe4e2693d596ef8": "Create a link on a machine: Settings → Sharing & access → Authorized clients → Create link, then paste its code here.",
   "5ae70b7170d030dc": [
     "Create a link on ",
@@ -3751,6 +3832,8 @@
   "39b198b273068df8": "Linking…",
   "27c5912abdd81aef": "Use this link",
   "b99a1372e730f8ce": "رابط",
+  "3736b4f57bef5d72": "Turn on",
+  "1ea17acfdb86b419": "Use a pairing code instead",
   "f5416717675d12c3": "مرتبط",
   "5d012fd36123ffc3": "Showing what was read before.",
   "91dd9851247de1ac": "this environment",
@@ -3787,6 +3870,8 @@
   "46537f0d9f731ba8": "تعذر فتح صفحة تسجيل الدخول.",
   "26b95e1b582381ed": "Approve access in your browser. It then opens a page that may not load: copy that page's address and paste it here.",
   "08ace06c89b1257e": "Finish sign-in",
+  "688280f8a1e75025": "Turn off",
+  "702686f194689cec": "Don't ask again",
   "da64789fe051c23a": "ملف",
   "59663bc2895bd020": "Thread not found",
   "c7e754bdace59255": ["It may be deleted or not on ", ["environment"], "."],
@@ -3804,14 +3889,13 @@
   "c2c58c0234355f79": "Subagent",
   "19706e06b349f9c3": "Earlier steps are not shown.",
   "31534e5a9b2104e4": "No transcript yet.",
-  "13ab80ef96f9c2ad": [["statusLabel"], " · Runs on its own"],
+  "80495e728ff94d05": [["statusLabel"], ". It runs on its own and cannot take messages."],
   "5de8bd442d1af980": "Work",
   "43d4ed1d0f0b2b36": "مفتوح الأصل",
   "79439ef13d052933": "Queue paused",
   "9df6e76c54408bf3": "استئناف قائمة الانتظار",
   "5ac735f4140f3a07": ["Could not send queued message. ", ["reason"]],
   "6d49600afc9dede2": "لا توجد رسائل تنتظر في قائمة الانتظار هذه.",
-  "509a461bc24d0107": "المرفقات",
   "7ac271fd763812bc": "رسالة في قائمة الانتظار",
   "202218c66cf95127": "تم الإرسال بواسطة T3 Code",
   "79dc8f0e03d92a29": "تحرير",
@@ -3846,7 +3930,7 @@
     " The text ends with:"
   ],
   "1da0581ed9634ac7": "لا يمكن لهذا الاتصال الاستجابة للموافقات.",
-  "c7fbdfe4a3bb4ac9": "يلزم إدخال المستخدم",
+  "2ac326714c36ea39": "توقف",
   "a42873ec14e92426": [
     [
       "count",
@@ -3857,25 +3941,39 @@
       }
     ]
   ],
-  "dbee4a379a014b98": "املأ الإجابات المعلقة",
+  "6f4adb92c63e4dd7": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["توسيع إدخال المستخدم، سؤال ", ["count"]],
+        "other": ["توسيع مدخلات المستخدم، أسئلة ", ["count"]]
+      }
+    ]
+  ],
+  "65ad422d24f5314e": "Select all that apply",
   "ae12c2b2be63ee1b": "أو اكتب إجابة مخصصة",
+  "14e81fc5c0d311d9": "طي إدخال المستخدم",
   "3e6dabf84db3ba18": "إرسال الإجابات",
   "fab1b6c87b210073": "تجاهل بدون إجابة",
   "c6fddc4b4b84daae": "لا يمكن لهذا الاتصال إرسال الإجابات.",
-  "2cbc00fbd0a5f4eb": "Stop workflow?",
-  "db2eeccf47a34fa3": "Stop agent?",
-  "70bba14fec24ad1c": ["Every running agent in ", ["label"], " stops."],
-  "fac83bd7643624dd": ["Stop ", ["label"], "?"],
-  "dbdf2bf688ab29ef": "توقف",
-  "82da957e7e4f0b27": "تعذر على  إيقاف سير العمل",
-  "00dc6c25d399e444": "Could not stop agent",
-  "db457aeeb32629cc": "لا يوجد وكلاء في هذا الدور.",
+  "d842d00ea0b81447": "فرع",
+  "7a101aceb8045610": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " running"],
+        "other": [["count"], " running"]
+      }
+    ]
+  ],
+  "20102b1884591f73": "لا يوجد وكلاء بعد",
   "c0ba1ec68e4e3faf": "أمر",
   "56a4f42d7088ad75": "Monitor",
   "51501c6c2d5a471e": "Background task",
   "d5fc26bc0e251a53": "Nothing running in the background.",
   "52dc93a40982a2a0": "Could not update thread",
-  "2ac326714c36ea39": "توقف",
   "c5385a5c132bc69a": "Stop sharing?",
   "cbd275d81dc7eb35": "The guest loses access and the link stops working.",
   "cf022fee5e77cd2f": "Stop sharing",
@@ -4023,6 +4121,9 @@
     ]
   ],
   "62f99ca5873199c0": [["open"], " open · ", ["linked"], " linked"],
+  "db2eeccf47a34fa3": "Stop agent?",
+  "fac83bd7643624dd": ["Stop ", ["label"], "?"],
+  "dbdf2bf688ab29ef": "توقف",
   "e24e37b097fc521a": ["مفتوح في ", ["editor"]],
   "6e1ce29c65b7790b": [
     [
@@ -4067,6 +4168,16 @@
   "c2998382ff71411f": "The conversation stays with the thread. Files stay in their current folder.",
   "e9500a8df9584e76": "Current folder",
   "6984eaf8ef935d1e": "Move thread",
+  "8d8b53f61fcb4f53": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " agent"],
+        "other": [["count"], " agents"]
+      }
+    ]
+  ],
   "bb39394924cd6ba0": "Couldn't load work. Tap to retry.",
   "db44555e00604086": ["يعمل من أجل ", ["duration"]],
   "946012c2d263ccd3": "يفكّر",
@@ -4084,16 +4195,6 @@
   "0a9329ecdd07ae0d": "جاري الحفظ ...",
   "fb2c2749f06161e4": "حفظ في مساحة العمل",
   "a9f9bb45dcc92624": "حفظ الخطة في مساحة العمل",
-  "31dc3f2217048e35": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " وكيل فرعي"],
-        "other": [["count"], " وكلاء فرعيين"]
-      }
-    ]
-  ],
   "9993eae2878cea04": "سياق الضغط",
   "c00fece8b9e39d92": "جارٍ تحميل النشاط السابق...",
   "98445e1881643eb7": "قم بتحميل النشاط السابق",
@@ -4171,6 +4272,10 @@
   "9e54267112d61252": "أخرى",
   "47405be6479f2642": "محادثة",
   "4c363d865e9f082e": "اختر مشروعًا",
+  "2cbc00fbd0a5f4eb": "Stop workflow?",
+  "70bba14fec24ad1c": ["Every running agent in ", ["label"], " stops."],
+  "82da957e7e4f0b27": "تعذر على  إيقاف سير العمل",
+  "00dc6c25d399e444": "Could not stop agent",
   "5d3ec9d6b326fe06": "Could not start triage",
   "38f9abb166d8185b": [
     ["message"],
@@ -4191,6 +4296,7 @@
   "b7a969be583e9bde": "لا يمكن لهذا الاتصال إدارة حسابات الموفر.",
   "f4371ee0a9c00c07": "لم يعد هذا الحساب يقوم بالإبلاغ عن حدود البيئات المحددة.",
   "48ccf4190b671dc7": ["Resets ", ["time"]],
+  "c7f781342da64658": ["Even pace: ", ["elapsed"], "% used by now"],
   "5b31351313f09d8a": ["Even pace: ", ["evenPace"], "% left by now"],
   "2de85d59e0eebe92": ["Restores ", ["percent"], "% of the pool"],
   "fb2fe827fc0ce688": "تم تسجيل الدخول",
@@ -4204,8 +4310,8 @@
   "51aa0219340d940c": "لا يوجد موفر في البيئات المحددة يبلغ عن حدود الاشتراك.",
   "0feee62454e0bc13": [["labels"], " could not refresh limits. Showing the last known values."],
   "0ffc40a6b1b0d648": ["Manage usage at ", ["host"]],
-  "b8e877bba55ea3a9": "تكلفة",
   "dab15818ceaf3daa": "رموز",
+  "b8e877bba55ea3a9": "تكلفة",
   "61d53d6d3bf8a11b": "حدود",
   "b5d9ada59fb5a6a6": "24h",
   "38a1344129f36659": "7d",
@@ -4218,25 +4324,36 @@
   "4b827ffba959c157": "جارٍ فحص نصوص موفر الخدمة...",
   "7c77c69eb7aa0d05": "قم بتوصيل البيئة لرؤية الاستخدام.",
   "9f69134e21a5865e": "حدد بيئة لرؤية الاستخدام.",
+  "6c9aa89730dc32f3": "حسب الموديل",
   "85cec19205032d9a": "استخدام",
   "2a9c310dfe03acff": "ChatGPT الاستخدام المشترك",
   "3ef8f53ea80006dd": [["accounts"], ". Open ChatGPT with the account you connected."],
-  "7b93ae1a94cbf801": "تكلفة الرمز المميز الخام",
-  "1970dd579f8318a4": "الرموز المميزة التي تمت معالجتها",
-  "5adf08393a398d50": "* إذا تم إصدار الفاتورة بسعر API الكامل",
-  "f76787a89714a83e": [
+  "fb8d1b27c581abb5": [
     [
       "count",
       "plural",
       {
-        "one": ["Across ", ["sessions"], " session"],
-        "other": ["Across ", ["sessions"], " sessions"]
+        "one": [["formatted"], " session"],
+        "other": [["formatted"], "  sessions"]
       }
     ]
   ],
+  "d818fe0e2e529c56": "API estimate",
+  "1970dd579f8318a4": "الرموز المميزة التي تمت معالجتها",
   "4564e9e5b4079c9a": "لا يوجد نشاط في هذه النافذة.",
-  "fc558c93bfb05661": [["share"], " من التكلفة · رموز ", ["tokens"]],
-  "537e46319d96bb6d": [["share"], " من الرموز · ", ["cost"]],
+  "2f3938b87c64406c": "غير مسعرة",
+  "b8edb943bfbbf168": [["share"], " of cost"],
+  "c7450e8d6a3fcc4a": [["share"], " of tokens"],
+  "caba8b8c1ca63a47": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["tokens"], " token"],
+        "other": [["tokens"], " tokens"]
+      }
+    ]
+  ],
   "09babaefe414c995": [["tokens"], " per active hour"],
   "e21525aaf4d46f6c": [["tokens"], " per active day"],
   "3871b65032981a52": "توفير ذاكرة التخزين المؤقت",
@@ -4262,10 +4379,6 @@
   "1a0a8c057c09d43b": "عادي",
   "ad023fae4ab1cca4": "سريع",
   "7bb15878b4ca3ccb": "سريع جدًا",
-  "6c9aa89730dc32f3": "حسب الموديل",
-  "fa9f7f538b97854d": [["share"], " of tokens · no known rates"],
-  "c6cd87704b0dea55": ["لا توجد أسعار معروفة · رموز ", ["tokens"]],
-  "2f3938b87c64406c": "غير مسعرة",
   "960c41b8acd78b7a": "تُعاد الضبط الآن",
   "f7824e97228dad3e": "تتم إعادة تعيين  للحظات",
   "cae675e4fe1f0bae": ["إعادة الضبط خلال ", ["duration"]],
@@ -4275,7 +4388,7 @@
   "acceb71163899fef": "مسودة",
   "3c3a60f7ed588826": "This recording couldn’t be read. Try recording again.",
   "392ddd7038b5cc2b": "تحضير",
-  "357e12a1c75e47a0": ["Recording ", ["time"]],
+  "b40f317a248dc666": "Recording",
   "ab3942bf93ba68fc": "النسخ",
   "14818869352bed1b": "تعذر على النسخ الصوتي إعداد هذه اللغة.",
   "cc49f30722bb861a": "Voice transcription does not support any of your languages.",
@@ -4658,6 +4771,11 @@
     ["organization"],
     "'s policy does not allow project worktree layout commands."
   ],
+  "7f077a6f7a5a8548": [
+    "Prepare context while the agent works with ",
+    ["providers"],
+    ". In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
+  ],
   "5d32a2f2dc3fa825": "Use default",
   "9166fb07e13f1ba7": "When you return",
   "6df173423afc9e8e": "Before the cache expires (beta)",
@@ -4858,6 +4976,14 @@
   "8e4409d2062d8f3d": "Could not get a pairing code there",
   "123b603bb41f3798": "Could not link",
   "778771cda9fabf61": "a machine",
+  "0f383e3376d7de0b": ["Checking access on ", ["target"], "…"],
+  "375a5129f8602c27": [["target"], " is turned off in this app."],
+  "99cddd640ca89e9f": "Turn it on to link without a pairing code.",
+  "36f90da0385c22bf": ["Connecting to ", ["target"], "…"],
+  "a225a064cdcfc41a": [["target"], " has not approved this device yet."],
+  "9a0dec0467a9d35e": ["Could not connect to ", ["target"], "."],
+  "308d0f4d21435be5": [["target"], " is not online in T3 Code."],
+  "8b02d3cdb4d6ac64": "Start T3 Code there, then reconnect to link without a pairing code.",
   "3286abe604774ebb": "في انتظار الإجابة في المحادثة الأصلي",
   "c2214771bde36125": "Linked a machine",
   "2cf067643b7be5e5": ["Linked ", ["target"]],
@@ -7280,6 +7406,11 @@
   "bc1e9f13486ec3a5": [["host"], " is waiting for someone to approve this device"],
   "48914c27b7c236c1": [["host"], " runs an older T3 Code"],
   "1264a8595d7f54c0": "This device's clock is off",
+  "4b3c32488aeb6888": ["This device's session on ", ["host"], " expired"],
+  "4f999b756625e3c9": ["This device's access to ", ["host"], " was revoked"],
+  "2c0262f6931c8c4d": ["T3 Code on ", ["host"], " did not receive this device's sign-in"],
+  "96b19540d3b0d48b": "T3 Connect rejected this device's sign-in proof",
+  "133b5b6c6db541b9": ["T3 Code on ", ["host"], " rejected this device's sign-in proof"],
   "7f1fbbeca06af652": [["host"], " is not linked to your T3 Connect account"],
   "a74cb03733de05dd": "T3 Connect returned an error",
   "9cb566bb725d2984": [["host"], "'s tunnel is still being set up"],
@@ -7296,6 +7427,7 @@
   "c987a6d0235cc6c4": "This device can't reach T3 Connect",
   "8f820ec6dbabefd2": ["This device can't reach ", ["host"], "'s tunnel"],
   "5ec39810fe974f5c": ["T3 Connect could not reach ", ["host"], "'s tunnel"],
+  "99764ff16fb386f2": ["This device does not have permission to access ", ["host"]],
   "51ae508ed80acee6": ["T3 Code on ", ["host"], " did not accept this device"],
   "0bdc021cb93821d7": ["T3 Code on ", ["host"], " did not answer"],
   "bb54c41bcdcd711b": [
@@ -7325,6 +7457,45 @@
     ["host"],
     ", then retry."
   ],
+  "f121312ffb55e385": [
+    "This device's session on ",
+    ["host"],
+    " expired. Retry, or sign out of T3 Connect and sign in again."
+  ],
+  "296de0abdaad2844": [
+    "This device's session on ",
+    ["host"],
+    " expired. Pair it again with a new pairing link from ",
+    ["host"],
+    "."
+  ],
+  "055014fc8f5555d6": [
+    "This device's access to ",
+    ["host"],
+    " was revoked. Retry, or approve this device again on ",
+    ["host"],
+    "."
+  ],
+  "f74bda2f439dc17e": [
+    "This device's access to ",
+    ["host"],
+    " was revoked. Pair it again with a new pairing link from ",
+    ["host"],
+    "."
+  ],
+  "2e7dc4607c528a79": "Retry. If it keeps failing, sign out of T3 Connect and sign in again.",
+  "16c7db717f07a9cc": [
+    "Check whether a reverse proxy in front of ",
+    ["host"],
+    " is stripping the Authorization header, or pair this device again with a new pairing link from ",
+    ["host"],
+    "."
+  ],
+  "f6b8265f592c9ff9": [
+    "Retry. If it keeps failing, check any proxy between this device and ",
+    ["host"],
+    ", or pair this device again."
+  ],
   "959db46811a67482": "Check that this device is signed in to the same T3 Connect account as the host.",
   "08623649139481e8": [
     "On ",
@@ -7353,6 +7524,23 @@
   "886730f4461ac81a": "A VPN, firewall, or ad blocker on this device can block T3 Connect.",
   "78e71c35396e1200": "A VPN, firewall, or DNS filter on this device can block the tunnel.",
   "1a91e028fcc66d25": "Try another network, or add a direct route such as a Tailscale address.",
+  "cfce15ec99663778": [
+    "This device's sign-in to ",
+    ["host"],
+    " does not grant the required access. Retry, or sign out of T3 Connect and sign in again."
+  ],
+  "be9c037310085460": [
+    "This device's sign-in to ",
+    ["host"],
+    " does not grant the required access. Pair it again with a pairing link from ",
+    ["host"],
+    " that grants the needed permissions."
+  ],
+  "a424fe10a4cfed9d": [
+    "T3 Code on ",
+    ["host"],
+    " did not accept this device's sign-in. Retry, or sign out of T3 Connect and sign in again."
+  ],
   "a13e24621d73dee1": [
     "This device's sign-in to ",
     ["host"],
@@ -7384,6 +7572,9 @@
     ["expected"],
     "). Remove this connection and add it again."
   ],
+  "57b997ea239b01eb": "The environment did not receive credentials for this request.",
+  "4e35f20768655e8d": "The environment session has expired.",
+  "3db2fe8775c0c11c": "The environment session was revoked.",
   "6a7eefcdebd51956": "بيانات اعتماد البيئة غير صالحة.",
   "0a923bdf389555ac": "لا تمنح بيانات اعتماد البيئة الوصول المطلوب.",
   "b554ce38015db36b": "البيئة رفضت طلب المصادقة.",
@@ -7460,6 +7651,7 @@
   "52b4d993806cfd39": ["لا يمكن لهذا المتصفح فك تشفير ", ["codec"], "."],
   "76db937530aeb1a3": ["وحدة فك ترميز الفيديو: ", ["message"]],
   "9689a1f05388dacc": "This browser cannot play this device's WebRTC stream.",
+  "fb333d76045b519b": "This device is no longer available. Open it again to continue.",
   "a39d28427152ff07": "لا يوفر مركز الأجهزة هذا خلاصات عرض Duo ثابتة.",
   "f87190afbed03e8a": "توقف دفق الجهاز عن استقبال الفيديو. جارٍ إعادة الاتصال…",
   "734a300760368b8c": ["This browser cannot decode this device's ", ["codec"], " stream."],
@@ -7932,6 +8124,8 @@
   "bebcd316dae945d9": "يؤدي هذا إلى إزالة إدخالات المشروع فقط، وليس الملفات الموجودة على القرص.",
   "35dbd4fa0d95b57e": "الإدخالات الأخرى في هذا المشروع المجمع لن تتأثر.",
   "0e54bead1984a4c7": "لا يمكن التراجع عن هذا الإجراء.",
+  "dfed99393c514126": "This environment session has expired. Refresh the page or pair this device again.",
+  "e86e515f1ecc08b7": "This environment session was revoked. Pair this device again to restore access.",
   "fc2ffe5f298d89fa": "لم تعد جلسة البيئة هذه صالحة (invalid_credential). قم بتحديث الصفحة أو قم بإنهاء T3 Code وأعد فتحه.",
   "f35ed412353e4761": "لم تستجب البيئة لطلب طلبات الدمج.",
   "fbd8f6c6e68baa18": "تمت إزالة البيئة.",
@@ -8017,7 +8211,6 @@
   "6b5f4968cdc321b8": [["count"], " stopped"],
   "b0ae5317e8dcfc58": [["count"], " idle"],
   "c9e7bc311a041f09": "مشروع",
-  "d842d00ea0b81447": "فرع",
   "b92ed6e2a1ff7185": "worktree",
   "4e224d52b9ff3685": "مساحة العمل",
   "63288c286cbe98fd": [
@@ -8031,16 +8224,6 @@
     ]
   ],
   "37c2334897cd002b": ["Phase ", ["number"]],
-  "8d8b53f61fcb4f53": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " agent"],
-        "other": [["count"], " agents"]
-      }
-    ]
-  ],
   "f5655e9e3559a718": "العمل",
   "8f87dd57633cf866": "Needs approval",
   "775c4a4f12684201": "Needs your input",
@@ -8063,6 +8246,16 @@
   "4124c529476df32b": [["label"], " ", ["elapsed"]],
   "afb937fdab286709": [["label"], " in ", ["elapsed"]],
   "2e3539a242bc0579": "وكيل فرعي",
+  "31dc3f2217048e35": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " وكيل فرعي"],
+        "other": [["count"], " وكلاء فرعيين"]
+      }
+    ]
+  ],
   "9f2be60c5c4088af": "أمر",
   "3edf35ec15da6fc2": [
     [
@@ -8136,8 +8329,9 @@
   "b194c0c461e28712": ["تم إرسال تعليقات  إلى OpenAI.\n\nمعرف المحادثة: `", ["feedbackId"], "`"],
   "a1dbcb6bfbe48af8": ["تعذر على  إرسال تعليقات إلى OpenAI.\n\n", ["errorMessage"]],
   "7c3356f5c9b20257": "<1m",
+  "41c31c6ea26aba37": "Organize",
+  "cdba86ce40c29852": "ارفع يدك",
   "99176868269d7231": "المزيد",
-  "d45dc451f6f567a2": "Arrange",
   "9d8419ae066f8832": "Reorder",
   "912fa18b4e5bb780": "غير مستقر",
   "1fd83569bffef27c": "إلغاء الغفوة",
@@ -8358,6 +8552,7 @@
   "66b784f787acf8c1": "تسجيل صوتي آخر نشط بالفعل.",
   "8863b8ff85b21afd": "النسخ الصوتي غير متوفر.",
   "2f7255bb3a8f19cc": "يلزم الوصول إلى الميكروفون لإدخال الصوت.",
+  "a5f87c8cf33a6fcb": "No microphone found.",
   "9f7fb2408b2b8d4c": "تعذر بدء التسجيل الصوتي.",
   "1772cf06f647b1bf": "تمت مقاطعة التسجيل الصوتي.",
   "5b8c82da953a2290": "توقف الإدخال الصوتي عندما انتقل التطبيق إلى الخلفية.",
@@ -8371,7 +8566,6 @@
   "8596c2ed86e11334": "Invalid speech stream response.",
   "f821e2d5a7b9f13b": "The voice connection closed. Please record again.",
   "08a665e9d68c0120": "Could not connect to live transcription.",
-  "83d4b58f3b272668": "Voice recordings are limited to five minutes.",
   "e5dd1bc7e06d05c5": "Could not send microphone audio.",
   "2aa7bc5b038bc9b2": "Could not finish live transcription.",
   "35bce3e0c031e2f9": "فشل ضغط السياق",
@@ -10110,6 +10304,7 @@
   "fa8fc2599c4baea4": ["Declined ", ["program"]],
   "9381c8db61c7b0d4": ["Stopped ", ["program"]],
   "2916e741be39d31d": ["Ran ", ["program"]],
+  "eaf3beb8101eccd9": "None selected",
   "49b406b255637447": "Preview limited to files under 50 MB.",
   "ad271893f311ae30": "This archive contains more than 2,048 entries.",
   "81cddad25a0e45f4": "An archive path is too long to preview.",
@@ -10172,6 +10367,7 @@
   "69643c4709fff61e": [["hours"], "h ", ["minutes"], "m ", ["seconds"], "s"],
   "49be54dbb30869ff": [["hours"], "h ", ["seconds"], "s"],
   "a0617ef433010e57": "PR",
+  "c58b93a7d1fc5b54": "Issue",
   "bbb46141e6b2842e": "ID or link",
   "b6696b946a92478c": [["name"], " (setup, on settle)"],
   "28876a1af0f91aaf": [["name"], " (setup)"],
@@ -11156,8 +11352,6 @@
     ["environment"],
     ", in its Settings → Sharing & access or with `t3 auth pairing create`, and enter it here."
   ],
-  "7faad0b047fe4aa9": "مسح رمز الاستجابة السريعة",
-  "b39cfcc77695cca9": "أو enter ذلك",
   "5aecefdf7630f733": "اضغط للمسح الضوئي",
   "230a7de3117292db": "أو استخدم المرحل المُدار",
   "5883004554464d02": "Close environments",
@@ -11236,6 +11430,7 @@
   "db1e3734340dd332": "Could not save pull request routing permission",
   "f7b7925a1f069786": "حاول مرة أخرى قبل مغادرة هذه الشاشة.",
   "126e9cbfa92cec84": "Choose environments you trust to share PR data and use each other's source control access. Enable both environments. This applies only to this client.",
+  "099277a4acd415fa": "Pair with a QR code or address",
   "98ea6718b81be04d": ["لقد تغيرت أذونات  لـ ", ["environment"]],
   "84e3d9146dd3e79f": "لا يزال هذا الاتصال يستخدم الأذونات القديمة، لذا قد لا تكون بعض الإجراءات متاحة بعد الآن. قم بالإقران مرة أخرى باستخدام رابط جديد بالأذونات التي تحتاجها.",
   "c3aeaa45820bf6e8": "فهمت",
@@ -11294,7 +11489,8 @@
   "b8006d44bea13e81": "المزيد من نتائج البحث متاحة. قم بتحسين البحث لرؤيتهم.",
   "d7cc941298fa5884": "ملفات  غير متاحة",
   "4d8592f80d61f581": "لم يتم العثور على ملفات",
-  "bbb646ab4aec078f": "Select text",
+  "a8241e5e113bd569": "Select line",
+  "3febc68d653d9a80": "Select line range",
   "0894d32c42fe7e31": "نص عادي",
   "f6709876b351298a": "إغلاق البحث عن الملفات",
   "8b04579c5177e4c7": "مسح البحث عن الملفات",
@@ -11304,6 +11500,7 @@
   "73d50a16866a58a6": "عرض متصفح الملفات",
   "9888330e39630ded": "جارٍ فتح الملفات...",
   "db0ba6dfd35ed1db": "Done selecting",
+  "bbb646ab4aec078f": "Select text",
   "1215afca9f8fa0a9": "افتح ملف PDF",
   "19a9b9806761347e": "تحديث",
   "3def8ad09982590d": "هذا الملف path غير صالح.",
@@ -11368,8 +11565,6 @@
   "52df2c66071357de": "تصفية المحادثات حسب المشروع",
   "e0b74d6b4e32d3af": "إعادة تعيين مرشحات المحادثة",
   "f046283284b14165": "يفتح إعدادات البيئة",
-  "c690eb4cecfe1ee0": "عرض المحادثات من كل بيئة",
-  "95777969dc4e701b": "عرض المحادثات من كل مشروع",
   "c9490daa2b447b64": "هل تريد تجاهل المسودة؟",
   "002002033d8524aa": ["“", ["title"], "” will be removed."],
   "1abf6226cbbaa6cb": "تجاهل",
@@ -11935,6 +12130,9 @@
   "7a5d1c9379d91c1d": "آخر منعطف",
   "7e1351b99dc87a64": "بدوره",
   "5278f972c1aa05e9": "مستودع",
+  "fc09b2c29743bc12": "Clear line selection",
+  "dcb66ca96253d444": "Quote selection in composer",
+  "d1e9fedec3944e77": "Comment on selection",
   "2d6b4e67d9dec4b0": "لا توجد اختلافات في المراجعة",
   "7d35634b7d263808": "لا يحتوي هذا المحادثة على فروق دوران جاهزة وفرق worktree فارغ.",
   "3431477a42a1792e": "هذا الفرق فارغ.",
@@ -11951,6 +12149,8 @@
   ],
   "f9e124abc0696b12": "عرض الفرق الأصلي غير متوفر. عرض التصحيح الخام.",
   "872ff6a35b52bd14": [["start"], " to ", ["end"]],
+  "d5fee41d56b41893": "File excerpt",
+  "ceaff808ba0d18b9": ["PR #", ["number"], " review"],
   "b0de4bd3441de464": "مراجعة",
   "1dfec1c0298657df": "line",
   "c48d0a86cc82958b": "تتجاوز معاينة الملف  الحد الأقصى للحجم. تشمل الأعداد كافة التغييرات.",
@@ -12275,6 +12475,7 @@
   "a5bbe09b0c89d86c": "Coalescing runs the latest payload when the window from the first delivery closes. Empty keys run normally.",
   "0e2233fb297f7c07": "يجب أن تكون الفواصل الزمنية  دقيقة واحدة على الأقل. قم بتحديث هذا الفاصل الزمني قبل الحفظ.",
   "5910fee0e62286fd": "تم تشغيل هذه المهمة مسبقًا أكثر من مرة في الدقيقة. يتطلب الحفظ فاصل زمني لا يقل عن دقيقة واحدة.",
+  "b751a2090c6d9411": "Runs before each scheduled run. The agent starts only if it exits 0.",
   "831c6136a8c83755": "يستخدم  Time المنطقة الزمنية الخاصة بالبيئة، والتي قد تختلف عن المنطقة الزمنية الخاصة بهاتفك.",
   "377aa4ea24aa0c3b": "احفظ المهمة للحصول على عنوان URL الخاص بخطاف الويب الخاص بها.",
   "b10990191d5d5b76": "تم تكوين فحص التوقيع  على سطح المكتب/الويب.",
@@ -12327,6 +12528,7 @@
   ],
   "8555dc2bbbcff497": "Dictation on this device needs Android 12 or later and Google speech services that support your language. Your keyboard’s voice typing is separate.",
   "f643b88554b29310": "Dictation on this device needs iOS 26 or later, a supported device, and a supported language. Your keyboard’s dictation is separate.",
+  "19263db00cd9f2e1": "Models, cloud providers, microphones, and read aloud",
   "e24e7413a7f190ff": "Voice input uses the first connected microphone in this list. A wired or Bluetooth microphone is added by name the first time you dictate with it connected; until then it falls under Other. Swipe left on a named microphone to forget it. Android may still use a different microphone if the preferred one can’t be routed.",
   "a8d3f1c412a28aa6": "Voice input uses the first connected microphone in this list. A wired or Bluetooth microphone is added by name the first time you dictate with it connected; until then it falls under Other. Swipe left on a named microphone to forget it.",
   "149b7764c5cbf7b3": [["title"], "، ", ["kind"], "، ", ["position"], " من ", ["count"]],
@@ -12355,6 +12557,7 @@
   "43585b71a2f6edd2": "Verifying download…",
   "97e8846a95676d83": [["percent"], "% downloaded · Tap to cancel"],
   "ad4b2266be8e33a7": [["model"], " download progress"],
+  "488fc9e2bd5323f0": ["Download ", ["model"]],
   "9a31254219130c6a": [
     {
       "i": 1,
@@ -12381,6 +12584,7 @@
   "fd5639b545281ae6": "تعذر التحقق من وجود تحديثات.",
   "caa740edef55246a": "Checking for updates timed out. Try again.",
   "82210c8dbe43da35": "لغة الواجهة",
+  "a9030c9eba6d00fd": "link machine",
   "843add799b088347": "font size",
   "96cc94129a2d07b1": "code",
   "6478d64cbee44450": "diffs",
@@ -12412,12 +12616,10 @@
   "42fe2a15ae1a545c": "preview browser",
   "04999b7c7a17727c": "settle",
   "fdd539ba2fe4dd04": "snooze",
-  "c574c9ec59fa6145": "usage limits",
   "0fd8b9a4441ca901": "auto-resume",
   "4fa5f8de74277060": "thread behavior",
   "71f9ecae9e2b676f": "co-authors",
   "b97458947ebf9019": "clone into host folders",
-  "a9030c9eba6d00fd": "link machine",
   "1760c55a7a195c2c": "clone cache",
   "b469170f4168631e": "تحديث إعدادات البيئة",
   "e35396ecf826c594": "تعذر على  استيراد المحتوى المشترك",
@@ -12663,6 +12865,7 @@
     " app"
   ],
   "22061afc7cad5f74": "Address of the page your browser opened",
+  "6a8ce5846e51d3bd": ["Turn off ", ["server"], " for agents in T3 Code"],
   "8aecbd38f1facf71": "Approve access in your browser. It then opens a page that may not load: copy that page's address and paste it here.",
   "4740c38b2edd194d": "Read only. These subagents cannot take messages.",
   "5a0125dd9241cdec": "تحميل ...",
@@ -12754,46 +12957,7 @@
   "a5060e6a344b5097": "لم تعد عملية الموفر لهذا الطلب متوفرة. قم بمقاطعة التشغيل أو إعادة تشغيله للمتابعة.",
   "72eea7fa7943b0d7": "لا يمكن لهذا الاتصال الاستجابة للموافقات.",
   "87b0fa38f9b4a6f9": "توقف",
-  "6f4adb92c63e4dd7": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["توسيع إدخال المستخدم، سؤال ", ["count"]],
-        "other": ["توسيع مدخلات المستخدم، أسئلة ", ["count"]]
-      }
-    ]
-  ],
-  "14e81fc5c0d311d9": "طي إدخال المستخدم",
-  "4a498d0b15b91d52": "يلزم إدخال المستخدم",
-  "c13b0dcd28ab3056": {
-    "t": "Plural",
-    "i": 1,
-    "d": {
-      "b": {
-        "one": {
-          "t": "C2",
-          "i": 2,
-          "c": [
-            {
-              "i": 3,
-              "v": "v"
-            },
-            " question"
-          ]
-        },
-        "other": [
-          {
-            "i": 2,
-            "v": "v"
-          },
-          " questions"
-        ]
-      },
-      "t": "p"
-    }
-  },
-  "a5ab121035166e53": "املأ الإجابات المعلقة",
+  "d6b5637818cf8693": "Select all that apply",
   "545e67cafc32dc6b": "لا يمكن لهذا الاتصال إرسال الإجابات.",
   "24072b0c95f5549b": [
     "استنساخ ",
@@ -12810,24 +12974,13 @@
     ["statusLabel"],
     ". إنه يعمل من تلقاء نفسه ولا يمكنه تلقي الرسائل."
   ],
-  "438a7cae358e3219": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " · يعمل من تلقاء نفسه"
-  ],
   "3c7d6219554ab7dc": "عدد كبير جدًا من المرفقات.",
   "9810f97e5a46e428": "الإجابة على الطلب السري",
   "7a107d22578ec4fd": [["label"], " reference in ", ["source"]],
-  "6de8e51516a62beb": ["Stopping workflow ", ["label"]],
-  "008cfd4cecc13fd4": ["إيقاف سير العمل ", ["label"]],
-  "c601a451642efad7": ["Stopping agent ", ["label"]],
-  "30fce0881e60f363": ["Stop agent ", ["label"]],
   "721cb639ea5ceb9c": "الوكيل المُدار بواسطة الموفر. يظهر عملها في النص.",
   "80c7d5ba3fa1bc47": "يفتح محادثة هذا الوكيل",
   "1d6d80b2f96bbc4e": ["Opens a read-only view of this agent's thread on ", ["label"]],
-  "4c0433f2ec281a32": "لا يوجد وكلاء في هذا الدور.",
+  "2a61b633ec5035a5": "لا يوجد وكلاء بعد",
   "9f8dd2a1ed8088ef": ["إعادة ترتيب ", ["title"]],
   "dc00611d101531f3": "تحريك لأعلى وتحريك لأسفل لإعادة الترتيب داخل هذا القسم. تنتقل الإجراءات الأخرى بين الأقسام.",
   "667bf02685203ecc": "Close arrange threads",
@@ -12844,10 +12997,10 @@
   "7ad36fe589384935": "Keeps the full history",
   "7761fa9716fb211b": "النص الذي تم لصقه كبير جدًا بالنسبة لهذه الرسالة",
   "9b670a4e1fb62e4a": "قم بإزالة بعض النص أو المرفق، ثم قم بلصقه مرة أخرى.",
-  "3731005840e1f431": "وكيل الإيقاف",
-  "80391d61ed9e0839": "استئناف المحادثة",
   "00fe1cf61087a15e": "تصغير مربع الكتابة",
   "df28b2e63a42115b": "توسيع مربع الكتابة",
+  "3731005840e1f431": "وكيل الإيقاف",
+  "80391d61ed9e0839": "استئناف المحادثة",
   "c19358bac32e58e8": "لا يمكن لهذا الاتصال التحكم في هذه المهمة. لا يزال بإمكانك تعديل مسودتك.",
   "9c285087ff3b7120": "مهمة تحرير",
   "2269639b96d04225": "تعذر على  بدء المهمة",
@@ -12893,6 +13046,8 @@
   "1e4799a24780496c": "انسخ الرابط الفوري",
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " tokens"],
   "a2195e7a986c1341": "معلق",
+  "fb9c21fffbf9a7a4": ["الوكلاء المفتوحون، ", ["agents"]],
+  "da53e8b2e6b0f117": "يفتح الوكلاء الفرعيين لهذا الدور",
   "c2cd1abeed1da46d": "Context compaction",
   "c37f986818531665": "تحرير الرسالة المعلقة",
   "de5331276861cb54": "انسخ الرسالة",
@@ -12960,7 +13115,6 @@
   "93588122692ad0be": "جارٍ فتح المحادثة...",
   "8f8642c009bcb299": [["environment"], " is switched off"],
   "25d88defe97b83fd": "Turn it on to open this thread.",
-  "3736b4f57bef5d72": "Turn on",
   "867fcf71df86d4e0": ["Connecting to ", ["environment"]],
   "004a7c346792b455": ["Can't reach ", ["environment"]],
   "b0ef7fe4b1bf4c1d": "The thread opens once it connects.",
@@ -13051,7 +13205,6 @@
     ]
   ],
   "ad759f5617a56aad": "Its thread is not available yet",
-  "2a61b633ec5035a5": "لا يوجد وكلاء بعد",
   "0ee67c40e79362f8": "Workspace folder missing",
   "2df76011417604dd": "This thread will continue in an empty folder. Its conversation stays here.",
   "9ed416604a3e6a5f": "The conversation stays with the thread. Files stay in their current folder.",
@@ -13062,8 +13215,6 @@
   "d34728de093178e2": "The server did not report whether this project is at the repository root, so this worktree cannot be reused safely. Update the server or choose another branch.",
   "19884bc2089327b0": "This project is a repository subdirectory. Choose another branch or add the repository root as a project to reuse this worktree.",
   "3d99040e64e890ed": "Shows the full Pi status",
-  "fb9c21fffbf9a7a4": ["الوكلاء المفتوحون، ", ["agents"]],
-  "da53e8b2e6b0f117": "يفتح الوكلاء الفرعيين لهذا الدور",
   "f7868e6f4f77c279": [
     [
       "count",
@@ -13184,13 +13335,13 @@
   "a94f4f487f873c7c": "مسودة",
   "79e1c2414afe8ab5": "يرسل عند إعادة الاتصال",
   "b0ee53f27b5d15c8": ["محادثة جديد على ", ["branch"]],
-  "e42976095384db57": [["label"], ", ", ["summary"]],
   "ae34c537dfc5679e": "الوكيل المُدار بواسطة الموفر",
   "dcdf040dcbb09692": "أعد محاولة تحضير مساحة العمل",
   "63023e9894d35df8": [["summary"], ": ", ["message"]],
   "7d74a624fd65f8a2": "اضغط لفترة طويلة للنسخ.",
   "5bc8a1e94c73fec7": [["preview"], "، فشل استدعاء الأداة"],
   "8c619cae0c6c6a08": [["preview"], ", signed in"],
+  "a10f79215faceff5": [["preview"], ", turned off"],
   "366f45c9a43941f7": "يفتح محادثة هذا الوكيل. اضغط لفترة طويلة للنسخ.",
   "ab6c733017464571": "Opens the sign-in. Long press to copy.",
   "27846e85774afe71": "Double tap to hide full details. Long press to copy.",
@@ -13217,6 +13368,7 @@
   ],
   "e7588632064e0364": "تم نسخ",
   "83be7aade7ff6360": "تم تسجيل الدخول",
+  "2f534072153fe558": "Turned off",
   "ec21b232e0eacd4a": "تسجيل الدخول",
   "fb0dd04bced1d557": "عرض أقل",
   "44ac2acedecb3119": "Show full script",
@@ -13262,6 +13414,10 @@
       }
     ]
   ],
+  "6de8e51516a62beb": ["Stopping workflow ", ["label"]],
+  "008cfd4cecc13fd4": ["إيقاف سير العمل ", ["label"]],
+  "c601a451642efad7": ["Stopping agent ", ["label"]],
+  "30fce0881e60f363": ["Stop agent ", ["label"]],
   "5661986afecc9e5e": "Steer · waiting to be read",
   "270bc6ec122a3a2f": "Steer waiting for the agent to read it after the running command finishes",
   "f79d0bbc0cdc88f6": "توجيه",
@@ -13304,6 +13460,20 @@
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "السماح",
   "25c7d7571a5d3ccf": "Don't allow",
+  "95937b8d260b6a03": [["timeLeft"], "% of the window left"],
+  "94cdb67e3a37baf6": "إظهار تفاصيل الحساب",
+  "38d68ba0b865e92e": ["Segment ", ["index"], ", ", ["account"], ", ", ["used"], "% used"],
+  "97ae0f5d60afd341": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    "% used, ",
+    ["timeLeft"],
+    "% of the window left"
+  ],
   "ab1e5c251a7e98be": ["القطعة ", ["index"], "، ", ["account"], "، ", ["remaining"], "% اليسار"],
   "10dd7f02db88e9bd": [
     "Segment ",
@@ -13316,7 +13486,52 @@
     ["timeLeft"],
     "% of the window left"
   ],
-  "94cdb67e3a37baf6": "إظهار تفاصيل الحساب",
+  "9bf9b364249a5911": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    "% used, ",
+    ["resetsIn"],
+    ", ",
+    [
+      "credits",
+      "plural",
+      {
+        "one": [["credits"], " reset credit banked"],
+        "other": [["credits"], " reset credits banked"]
+      }
+    ]
+  ],
+  "de9f2cc636afcbcc": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    "% used, ",
+    ["resetsIn"]
+  ],
+  "e5335fa1b7001d1d": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    "% used, ",
+    [
+      "credits",
+      "plural",
+      {
+        "one": [["credits"], " reset credit banked"],
+        "other": [["credits"], " reset credits banked"]
+      }
+    ]
+  ],
   "4dc2eff55b627972": [
     "Segment ",
     ["index"],
@@ -13365,21 +13580,6 @@
   ],
   "d0fa717d49d42313": "إخفاء البريد الإلكتروني للحساب",
   "9028c87074e02483": "كشف البريد الإلكتروني للحساب",
-  "15e5138588b1ae1d": [
-    {
-      "t": "Text",
-      "i": 1,
-      "c": [
-        {
-          "i": 2,
-          "v": "v"
-        },
-        "%"
-      ]
-    },
-    " ",
-    "left"
-  ],
   "ef6f24ec951d5f6b": [
     {
       "i": 1,
@@ -13388,6 +13588,13 @@
     " could not refresh limits. Showing the last known values."
   ],
   "726ece0c7139ce8a": "لم يعد هذا الحساب يقوم بالإبلاغ عن حدود البيئات المحددة.",
+  "e888395725d21116": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% used"
+  ],
   "3ef5c308620f2dd2": [
     {
       "i": 1,
@@ -13402,6 +13609,14 @@
       "i": 1,
       "v": "v"
     }
+  ],
+  "e38451cf750023a4": [
+    "Even pace: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% used by now"
   ],
   "d0c561575b60fb4c": [
     "Even pace: ",
@@ -13438,20 +13653,6 @@
   "68fe54fc4a6d82fb": "Hourly processed tokens",
   "49d64133cd934a93": "Daily cost",
   "0c581a229e4b9f18": "Daily processed tokens",
-  "a9f93d88f46da966": [
-    ["share"],
-    " of cost · ",
-    ["tokens"],
-    " ",
-    [
-      "n",
-      "plural",
-      {
-        "one": "token",
-        "other": "tokens"
-      }
-    ]
-  ],
   "0bc681fd24f62161": [
     [
       "n",
@@ -13459,19 +13660,6 @@
       {
         "one": [["tokens"], " token written to cache"],
         "other": [["tokens"], " tokens written to cache"]
-      }
-    ]
-  ],
-  "cf2ff8847f78cd79": [
-    "no known rates · ",
-    ["tokens"],
-    " ",
-    [
-      "n",
-      "plural",
-      {
-        "one": "token",
-        "other": "tokens"
       }
     ]
   ],
@@ -13485,15 +13673,12 @@
   ],
   "d1c32e217a2344a5": "جارٍ فحص نصوص موفر الخدمة...",
   "49c4cd88ca4d260a": "لا يوجد نشاط في هذه النافذة.",
-  "a3edb5a4f8bb2dce": "تجاهل خطأ إدخال الصوت",
   "e530f384a0d19632": "إلغاء الإملاء",
-  "f03e8cc5b9869a42": "إنهاء الإملاء",
+  "a3edb5a4f8bb2dce": "تجاهل خطأ إدخال الصوت",
   "27462e1470f4846e": "تحضير الإدخال الصوتي",
+  "af3f008d527296eb": "Stop voice input",
   "90a904efa41ed1d8": "افتح إعدادات الميكروفون",
   "7b24d6356be51736": "بدء الإملاء",
-  "28e0e9951a3121ab": [["status"], "، تملي على ", ["destination"]],
-  "26fd3bee79115f93": "يعرض عناصر التحكم في الإملاء",
-  "c43ff42b3f7fabea": "يخفي ضوابط الإملاء",
   "6cd19936ba9f9f89": "أعد محاولة الإملاء",
   "136e886dfbe5951a": "The voice recorder isn’t ready. Try again.",
   "8aa3e3ac3bbc5255": "Update T3 Code to transcribe on an environment.",

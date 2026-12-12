@@ -2,12 +2,17 @@ import { resolveSnoozePresets } from "@t3tools/client-runtime/state/thread-settl
 import { createUiMessageResolver } from "@t3tools/client-runtime/i18n";
 import { describe, expect, it } from "vite-plus/test";
 
-import { buildThreadActionMenuItems, type ThreadActionMenuState } from "./threadActionMenu.logic";
+import type { ContextMenuItem } from "@t3tools/contracts";
+
+import {
+  buildSidebarThreadMenuItems,
+  buildThreadActionMenuItems,
+  type ThreadActionMenuState,
+} from "./threadActionMenu.logic";
 
 const baseState: ThreadActionMenuState = {
   canOperate: true,
   branch: null,
-  projectFilter: null,
   isPinned: false,
   isSettled: false,
   autoSettleEnabled: true,
@@ -29,13 +34,12 @@ const baseState: ThreadActionMenuState = {
 };
 
 describe("buildThreadActionMenuItems", () => {
-  it("localizes nested labels while preserving branch and project names", () => {
+  it("localizes nested labels while preserving the branch name", () => {
     const t = createUiMessageResolver("he");
     const items = buildThreadActionMenuItems(
       {
         ...baseState,
         branch: "feature/עברית-English-123",
-        projectFilter: { label: "Settings", isActive: false },
         snoozePresets: resolveSnoozePresets(
           new Date(2026, 7, 7, 14),
           {
@@ -50,7 +54,6 @@ describe("buildThreadActionMenuItems", () => {
     expect(items.find((item) => item.id === "new-thread-on-branch")?.label).toBe(
       "שיחה חדשה על feature/עברית-English-123",
     );
-    expect(items.find((item) => item.id === "filter-by-project")?.label).toBe("סינון לפי Settings");
     expect(items.find((item) => item.id === "snooze")?.children?.[0]?.label).toBe("בעוד 1 שעה");
     expect(items.find((item) => item.id === "snooze")?.children?.[0]?.detail).toBe("3:00 PM");
     expect(items.find((item) => item.id === "copy")?.children?.[0]?.label).toBe(t("Path"));
@@ -58,7 +61,6 @@ describe("buildThreadActionMenuItems", () => {
       buildThreadActionMenuItems({
         ...baseState,
         branch: "feature/עברית-English-123",
-        projectFilter: { label: "Settings", isActive: false },
       }).map((item) => item.id),
     );
   });
@@ -112,5 +114,37 @@ describe("buildThreadActionMenuItems", () => {
     expect(items.find((item) => item.id === "archive")?.disabled).toBe(true);
     expect(items.find((item) => item.id === "turn-into-project")?.disabled).toBe(true);
     expect(items.find((item) => item.id === "continue-elsewhere")?.disabled).toBe(true);
+  });
+});
+
+describe("buildSidebarThreadMenuItems", () => {
+  it("keeps guest sharing, copying and triage open to read-only clients", () => {
+    const items = buildSidebarThreadMenuItems({
+      ...baseState,
+      canOperate: false,
+      canTriage: true,
+      grouped: false,
+      branch: "main",
+      canShareWithGuest: true,
+      canContinueElsewhere: true,
+      canMoveWorkspace: true,
+      confirmsDelete: true,
+    });
+    const disabled = (list: ReadonlyArray<ContextMenuItem>): string[] =>
+      list.flatMap((item) => [
+        ...(item.disabled ? [item.id] : []),
+        ...disabled(item.children ?? []),
+      ]);
+    expect(disabled(items)).toEqual([
+      "pin",
+      "rename",
+      "regenerate-title",
+      "organize",
+      "group",
+      "move-workspace",
+      "continue-elsewhere",
+      "archive",
+      "delete",
+    ]);
   });
 });

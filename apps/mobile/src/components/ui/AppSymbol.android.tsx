@@ -48,6 +48,7 @@ import IconClock from "@tabler/icons-react-native/IconClock";
 import IconCloud from "@tabler/icons-react-native/IconCloud";
 import IconCode from "@tabler/icons-react-native/IconCode";
 import IconCopy from "@tabler/icons-react-native/IconCopy";
+import IconCursorText from "@tabler/icons-react-native/IconCursorText";
 import IconDatabase from "@tabler/icons-react-native/IconDatabase";
 import IconDeviceDesktop from "@tabler/icons-react-native/IconDeviceDesktop";
 import IconDeviceLaptop from "@tabler/icons-react-native/IconDeviceLaptop";
@@ -112,6 +113,7 @@ import IconVolume from "@tabler/icons-react-native/IconVolume";
 import IconPlus from "@tabler/icons-react-native/IconPlus";
 import IconPlusMinus from "@tabler/icons-react-native/IconPlusMinus";
 import IconQrcode from "@tabler/icons-react-native/IconQrcode";
+import IconQuote from "@tabler/icons-react-native/IconQuote";
 import IconRefresh from "@tabler/icons-react-native/IconRefresh";
 import IconRobot from "@tabler/icons-react-native/IconRobot";
 import IconSearch from "@tabler/icons-react-native/IconSearch";
@@ -208,6 +210,7 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   cloud: IconCloud,
   cube: IconBox,
   "chevron.down": IconChevronDown,
+  "character.cursor.ibeam": IconCursorText,
   "chevron.left": IconChevronLeft,
   "chevron.left.forwardslash.chevron.right": IconCode,
   "chevron.right": IconChevronRight,
@@ -292,6 +295,7 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   terminal: IconTerminal2,
   "text.alignleft": IconAlignLeft,
   "text.bubble": IconMessage,
+  "quote.bubble": IconQuote,
   "questionmark.bubble": IconMessageCircleQuestion,
   "exclamationmark.shield": IconShieldQuestion,
   "bubble.left.and.bubble.right": IconMessage,

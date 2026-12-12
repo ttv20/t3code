@@ -58,6 +58,13 @@ describe("textDirection", () => {
     ["sentences split by fullwidth exclamation marks", "שלום! This is English！ مرحبا", "rtl"],
     ["sentences split by fullwidth full stops", "שלום! This is English． مرحبا", "rtl"],
     ["an abbreviation with fullwidth dots", "שלום! Try an Arabic greeting, i．e． مرحبا", "ltr"],
+    ["slash-joined Hebrew words", "English. שלום/עולם", "rtl"],
+    ["Arabic around a path with an Arabic file name", "راجع src/components/ui/forms/زر.tsx", "rtl"],
+    [
+      "Arabic around a file mention",
+      "راجع @apps/web/src/components/ChatView.tsx وأصلح الخطأ",
+      "rtl",
+    ],
   ])("reads %s", (_, text, direction) => {
     expect(textDirection(text)).toBe(direction);
   });

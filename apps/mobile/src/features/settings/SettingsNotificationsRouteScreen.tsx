@@ -54,6 +54,7 @@ import {
   getAgentAwarenessRegistrationStatus,
   refreshAgentAwarenessRegistration,
   subscribeAgentAwarenessRegistrationStatus,
+  updateAgentAwarenessRegistrationPreferences,
 } from "../agent-awareness/remoteRegistration";
 import { connectionAtomRuntime } from "../../connection/runtime";
 import {
@@ -65,6 +66,7 @@ import { refreshManagedRelayEnvironments } from "../cloud/managedRelayState";
 import { hasCloudPublicConfig, resolveRelayClerkTokenOptions } from "../cloud/publicConfig";
 
 import { saveMobilePreferences } from "../../state/preferences";
+import { useAtomCommand } from "../../state/use-atom-command";
 
 import { SettingsRow } from "./components/SettingsRow";
 import { SettingsScreen } from "./components/SettingsScreen";
@@ -236,6 +238,12 @@ function ConfiguredSettingsNotificationsRouteScreen() {
   const liveActivitiesPreferenceEnabled = AsyncResult.isSuccess(preferencesResult)
     ? preferencesResult.value.liveActivitiesEnabled !== false
     : true;
+  const savePreferences = useAtomCommand(saveMobilePreferences);
+  const [savingOnlyWhenNeeded, setSavingOnlyWhenNeeded] = useState(false);
+  const preferencesReady = AsyncResult.isSuccess(preferencesResult) && !preferencesResult.waiting;
+  const notificationsOnlyWhenNeeded =
+    AsyncResult.isSuccess(preferencesResult) &&
+    preferencesResult.value.notificationsOnlyWhenNeeded === true;
   const canClearLiveActivitiesPreference =
     AsyncResult.isSuccess(preferencesResult) &&
     preferencesResult.value.liveActivitiesEnabled !== false;
@@ -296,6 +304,23 @@ function ConfiguredSettingsNotificationsRouteScreen() {
         { text: gt`Open Settings`, onPress: () => void Linking.openSettings() },
       ],
     );
+  };
+
+  const handleOnlyWhenNeededChange = async (value: boolean) => {
+    setSavingOnlyWhenNeeded(true);
+    const saved = await savePreferences({ notificationsOnlyWhenNeeded: value });
+    if (saved._tag === "Success") {
+      const registered = await runtime.runPromiseExit(
+        updateAgentAwarenessRegistrationPreferences({ notificationsOnlyWhenNeeded: value }),
+      );
+      if (Exit.isFailure(registered) && !Cause.hasInterruptsOnly(registered.cause)) {
+        Dialog.alert(
+          gt`Couldn't update notifications`,
+          gt`Your choice is saved, but this device could not reach ${{ product: "T3 Connect" }}. It will apply the next time you open the app.`,
+        );
+      }
+    }
+    setSavingOnlyWhenNeeded(false);
   };
 
   const promptSignIn = () => {
@@ -559,6 +584,19 @@ function ConfiguredSettingsNotificationsRouteScreen() {
               agentAwarenessPushAvailable && notificationStatus === "enabled" && notificationsReady
             }
             onValueChange={handleDeviceNotificationsChange}
+          />
+          <SettingsSwitchRow
+            icon="person.badge.clock"
+            label={gt`Only when a thread needs you`}
+            subtitle={gt`Approvals, questions and failures. Finished turns stay quiet.`}
+            disabled={
+              !agentAwarenessPlatform.supported ||
+              !agentAwarenessPushAvailable ||
+              !preferencesReady ||
+              savingOnlyWhenNeeded
+            }
+            value={notificationsOnlyWhenNeeded}
+            onValueChange={(value) => void handleOnlyWhenNeededChange(value)}
           />
           <SettingsSwitchRow
             disabled={

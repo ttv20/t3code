@@ -40,7 +40,7 @@ interface SharedTooltipContent {
   readonly render: () => ReactNode;
   /** Comparable key that changes whenever `render()` output changes while open. */
   readonly contentKey?: unknown;
-  readonly side?: "top" | "bottom" | "left" | "right";
+  readonly side?: "top" | "bottom" | "left" | "right" | "inline-start" | "inline-end";
   readonly align?: "start" | "center" | "end";
   readonly sideOffset?: number;
   readonly holdPositionOnExit?: boolean;
@@ -81,12 +81,18 @@ interface SharedTooltipApi {
   stopSafePolygon(): void;
 }
 
-function resolvePopupSide(popup: HTMLElement, fallback: SafePolygonSide): SafePolygonSide {
-  const side = popup.dataset.side;
+function resolvePopupSide(
+  popup: HTMLElement,
+  fallback: NonNullable<SharedTooltipContent["side"]>,
+): SafePolygonSide {
+  const side = popup.dataset.side ?? fallback;
   if (side === "top" || side === "bottom" || side === "left" || side === "right") {
     return side;
   }
-  return fallback;
+  const rtl = getComputedStyle(popup).direction === "rtl";
+  if (side === "inline-start") return rtl ? "right" : "left";
+  if (side === "inline-end") return rtl ? "left" : "right";
+  return "top";
 }
 
 function setAriaDescribedBy(element: HTMLElement, id: string, present: boolean) {
@@ -117,6 +123,9 @@ function createPositionAnchor(anchor: HTMLElement) {
     },
     freeze() {
       frozen = true;
+    },
+    resume() {
+      frozen = false;
     },
   };
 }
@@ -207,6 +216,7 @@ export function SharedTooltipProvider({ children }: { children: ReactNode }) {
         if (guard.anchor === anchor) {
           stopSafePolygon();
           clearTimer();
+          current.current?.positionAnchor?.resume();
           onHover();
           return;
         }
@@ -247,6 +257,8 @@ export function SharedTooltipProvider({ children }: { children: ReactNode }) {
         const isOwnActive = active?.anchor === anchor && active.open;
         const isOwnPending = pending.current?.anchor === anchor;
         if (isOwnActive && popupRef.current) {
+          // A sidebar badge can move when the pointer enters its popup and the row loses hover.
+          active.positionAnchor?.freeze();
           const floating = popupRef.current;
           const ancestor = findHoveredAncestor(event.relatedTarget);
           const guard: SafePolygonGuard = {
@@ -257,6 +269,7 @@ export function SharedTooltipProvider({ children }: { children: ReactNode }) {
           safePolygon.current = guard;
           const tracker = trackSafePolygon({
             reference: anchor,
+            referenceRect: active.positionAnchor?.getBoundingClientRect(),
             floating,
             side: resolvePopupSide(floating, active.side ?? "top"),
             origin: { x: event.clientX, y: event.clientY },
@@ -495,8 +508,9 @@ export function withSharedTooltip<Props>(
     : cloneElement(element, merged as Partial<Props>, children);
 }
 
-// A disabled control gets no pointer events, so its tooltip is unreachable anyway; treating it as a
-// disabled trigger also closes a tooltip that was open when the control became disabled.
+// A disabled control usually gets no pointer events, so treating it as an inactive trigger also
+// closes a tooltip that was open when it became disabled. Callers whose disabled item keeps
+// pointer events (e.g. a disabled-reason tooltip) can opt in with `disabled={false}`.
 function renderedDisabled(element: ReactElement): boolean {
   const props = element.props as { disabled?: unknown; render?: unknown };
   if (props.disabled === true) return true;
@@ -514,7 +528,7 @@ export function SharedTooltipTrigger({
   holdPositionOnExit = false,
   variant,
   className,
-  disabled = false,
+  disabled,
 }: {
   render: ReactElement;
   children?: ReactNode;
@@ -527,7 +541,7 @@ export function SharedTooltipTrigger({
   className?: SharedTooltipContent["className"];
   disabled?: boolean | undefined;
 }) {
-  const inactive = disabled === true || renderedDisabled(render);
+  const inactive = disabled ?? renderedDisabled(render);
   const tooltip = useSharedTooltip(
     {
       render: () => label,

@@ -47,7 +47,7 @@ const EXPANDED_EDITOR_BOTTOM = 52;
 
 export function useCompactComposerEditor(
   text: ScaledTextRole,
-  value: string,
+  hasContent: boolean,
   animate: boolean,
   options: { expanded?: boolean; maxLines?: number } = {},
 ) {
@@ -73,7 +73,7 @@ export function useCompactComposerEditor(
   // Compare its measured width too so widening cannot trigger a collapse loop.
   const isExpanded =
     options.expanded ??
-    (value.length > 0 &&
+    (hasContent &&
       (contentHeight > text.lineHeight * 1.5 ||
         (compactWidth > 0 && contentSize.width > compactWidth)));
   const compactRowHeight = Math.max(44, minimum);

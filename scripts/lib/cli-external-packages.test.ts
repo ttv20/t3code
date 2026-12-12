@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- Exercises the installed package and bundled module in a child Node process.
+// oxlint-disable effecttsgo/node-builtin-import -- Exercises the installed package and bundled module in a child Node process.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeModule from "node:module";
 import { build } from "vite-plus/pack";
@@ -45,6 +45,7 @@ describe("shouldBundleCliDependency", () => {
       "transcribe-cpp",
       "@transcribe-cpp/win32-x64-cpu-vulkan",
       "koffi",
+      "onnxruntime-node",
       "@clerk/electron-passkeys",
       "node-addon-api",
     ]) {
@@ -93,6 +94,11 @@ it.layer(NodeServices.layer)("external package dependency closure", (it) => {
   }).pipe(Effect.cached, Effect.runSync);
 
   const isRuntimeExternal = isRuntimeExternalCliDependency;
+  // Only onnxruntime-node's postinstall requires these; its runtime needs onnxruntime-common.
+  const installScriptOnly = new Set([
+    "onnxruntime-node -> adm-zip",
+    "onnxruntime-node -> global-agent",
+  ]);
 
   it.effect("keeps every runtime dependency of an external package external too", () =>
     Effect.gen(function* () {
@@ -114,6 +120,7 @@ it.layer(NodeServices.layer)("external package dependency closure", (it) => {
           ...manifest.peerDependencies,
         };
         for (const dependency of Object.keys(declared)) {
+          if (installScriptOnly.has(`${name} -> ${dependency}`)) continue;
           if (!isRuntimeExternal(dependency)) {
             violations.push(`${name} -> ${dependency}`);
           }
@@ -161,8 +168,10 @@ it.layer(NodeServices.layer)("external package dependency closure", (it) => {
           }),
         ),
         (handle) =>
-          Effect.promise(() =>
-            Promise.all(handle.bundles.map((bundle) => bundle[Symbol.asyncDispose]())),
+          Effect.forEach(
+            handle.bundles,
+            (bundle) => Effect.promise(() => bundle[Symbol.asyncDispose]()),
+            { discard: true },
           ),
       );
       const chunk = built.bundles

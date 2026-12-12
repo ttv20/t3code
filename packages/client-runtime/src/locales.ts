@@ -62,3 +62,7 @@ export function resolveLocaleSelection(
   }
   return { catalogLocale: fallback, formattingLocale: fallback };
 }
+
+export function localeDirection(locale: string): "rtl" | "ltr" {
+  return ["he", "ar", "fa"].includes(locale) ? "rtl" : "ltr";
+}

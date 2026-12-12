@@ -2,18 +2,10 @@ import * as messages from "~/i18n/messages";
 import { createUiMessageResolver } from "@t3tools/client-runtime/i18n";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-const { confirmMock, readLocalApiMock, settingsMock, hydrateMock } = vi.hoisted(() => {
+const { confirmMock, settingsMock, hydrateMock } = vi.hoisted(() => {
   const confirmMock = vi.fn<(message: string, options?: unknown) => Promise<boolean>>();
-  const readLocalApiMock = vi.fn<
-    () =>
-      | {
-          dialogs: { confirm: (message: string, options?: unknown) => Promise<boolean> };
-        }
-      | undefined
-  >();
   return {
     confirmMock,
-    readLocalApiMock,
     settingsMock: { confirmTerminalClose: true },
     hydrateMock: vi.fn<() => Promise<void>>(),
   };
@@ -24,8 +16,8 @@ vi.mock("~/hooks/useSettings", () => ({
   ensureClientSettingsHydrated: () => hydrateMock(),
 }));
 
-vi.mock("~/localApi", () => ({
-  readLocalApi: () => readLocalApiMock(),
+vi.mock("~/confirmDialog", () => ({
+  requestConfirmDialog: confirmMock,
 }));
 
 import { confirmTerminalClose, isTerminalCloseConfirmPending } from "./terminalCloseConfirm";
@@ -34,7 +26,7 @@ describe("terminal close confirmation", () => {
   it("translates the question without translating the terminal name", async () => {
     using _locale = vi.spyOn(messages, "m").mockImplementation(createUiMessageResolver("he"));
     confirmMock.mockResolvedValue(false);
-    await confirmTerminalClose(["Settings עברית 123"]);
+    await confirmTerminalClose(["Settings עברית 123"], {} as Window);
     expect(confirmMock.mock.calls[0]?.[0].split("\n")[0]).toBe(
       'לסגור את המסוף "Settings עברית 123"?',
     );
@@ -45,21 +37,20 @@ describe("terminal close confirmation", () => {
     hydrateMock.mockReset();
     hydrateMock.mockResolvedValue(undefined);
     confirmMock.mockReset();
-    readLocalApiMock.mockReset();
-    readLocalApiMock.mockReturnValue({ dialogs: { confirm: confirmMock } });
   });
 
   it("closes single and multiple terminals immediately when confirmation is disabled", async () => {
+    const view = {} as Window;
     settingsMock.confirmTerminalClose = false;
 
-    await expect(confirmTerminalClose(["Terminal 1"])).resolves.toBe(true);
-    await expect(confirmTerminalClose(["Terminal 1", "Terminal 2"])).resolves.toBe(true);
+    await expect(confirmTerminalClose(["Terminal 1"], view)).resolves.toBe(true);
+    await expect(confirmTerminalClose(["Terminal 1", "Terminal 2"], view)).resolves.toBe(true);
     expect(confirmMock).not.toHaveBeenCalled();
-    expect(isTerminalCloseConfirmPending()).toBe(false);
+    expect(isTerminalCloseConfirmPending(view)).toBe(false);
 
     settingsMock.confirmTerminalClose = true;
     confirmMock.mockResolvedValue(false);
-    await expect(confirmTerminalClose(["Terminal 1"])).resolves.toBe(false);
+    await expect(confirmTerminalClose(["Terminal 1"], view)).resolves.toBe(false);
     expect(confirmMock).toHaveBeenCalledOnce();
   });
 });
