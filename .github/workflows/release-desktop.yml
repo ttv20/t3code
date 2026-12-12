@@ -426,9 +426,12 @@ jobs:
           dest="${XDG_CACHE_HOME:-$HOME/.cache}/tsdown/node/v$VERSION/win-${{ inputs.arch }}"
           mkdir -p "$dest"
           (cd "$dir" && grep " $name.zip\$" SHASUMS256.txt | sha256sum -c -)
-          unzip -p "$dir/$name.zip" "$name/node.exe" > "$dest/node.exe"
           if [[ "$RUNNER_OS" == 'Windows' ]]; then
+            # Windows ships bsdtar with ZIP support. Git Bash may have neither unzip nor a ZIP-capable tar.
+            (cd "$dir" && "$SYSTEMROOT/System32/tar.exe" -xOf "$name.zip" "$name/node.exe") > "$dest/node.exe"
             echo "executable=$(cygpath -w "$dest/node.exe")" >> "$GITHUB_OUTPUT"
+          else
+            unzip -p "$dir/$name.zip" "$name/node.exe" > "$dest/node.exe"
           fi
 
       # Setup Vite+ selects the exact engines.node version from package.json.
