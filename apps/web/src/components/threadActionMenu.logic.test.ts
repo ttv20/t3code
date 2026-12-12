@@ -56,7 +56,10 @@ describe("buildThreadActionMenuItems", () => {
     );
     expect(items.find((item) => item.id === "snooze")?.children?.[0]?.label).toBe("בעוד 1 שעה");
     expect(items.find((item) => item.id === "snooze")?.children?.[0]?.detail).toBe("3:00 PM");
-    expect(items.find((item) => item.id === "copy")?.children?.[0]?.label).toBe(t("Path"));
+    expect(
+      items.find((item) => item.id === "copy")?.children?.find((child) => child.id === "copy-path")
+        ?.label,
+    ).toBe(t("Path"));
     expect(items.map((item) => item.id)).toEqual(
       buildThreadActionMenuItems({
         ...baseState,

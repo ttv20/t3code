@@ -1,3 +1,4 @@
+import { formatUiUsageWindowLabel } from "@t3tools/client-runtime/usage-localization";
 import { usageLimitsShowUsedAtom } from "../../state/preferences";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
@@ -207,6 +208,7 @@ function PoolWindowRow({
   readonly description?: string;
   readonly wide: boolean;
 }) {
+  const { locale } = useUiLanguage();
   const showUsed = useAtomValue(usageLimitsShowUsedAtom) === true;
   const navigation = useNavigation();
   const gt = useGT();
@@ -240,7 +242,7 @@ function PoolWindowRow({
         {heading ??
           (label !== null ? (
             <Text className="min-w-0 flex-1 text-base font-t3-medium text-foreground">
-              {label ?? pool.label}
+              {label ?? formatUiUsageWindowLabel(pool.label, locale)}
             </Text>
           ) : null)}
         <Text className="text-base font-t3-medium tabular-nums text-foreground">{quotaLabel}</Text>
@@ -287,7 +289,7 @@ function PoolWindowRow({
         accessibilityRole="button"
         accessibilityLabel={[
           accountLabel,
-          label === null ? null : (label ?? pool.label),
+          label === null ? null : (label ?? formatUiUsageWindowLabel(pool.label, locale)),
           description,
           quotaLabel,
           timeLeft === null ? null : gt`${{ timeLeft }}% of the window left`,
@@ -551,6 +553,7 @@ export function UsageLimitsSection({
   readonly selectedEnvironmentIds: ReadonlySet<EnvironmentId> | null;
   readonly wide?: boolean;
 }) {
+  const { locale } = useUiLanguage();
   const showUsed = useAtomValue(usageLimitsShowUsedAtom) === true;
   const presentations = useAtomValueWhileVisible(
     environmentPresentations.presentationsWithProvidersAtom,
@@ -591,7 +594,9 @@ export function UsageLimitsSection({
                 const reset = resetLabels(window, now, m);
                 return (
                   <View key={window.id} className="flex-row justify-between gap-3">
-                    <Text className="shrink text-sm text-foreground-muted">{window.label}</Text>
+                    <Text className="shrink text-sm text-foreground-muted">
+                      {formatUiUsageWindowLabel(window.label, locale)}
+                    </Text>
                     <Text className="text-sm text-foreground-muted">
                       {showUsed
                         ? gt`${{ used: usageLimitDisplayPercent(remaining, true) }}% used`
@@ -731,6 +736,7 @@ type AccountScreenProps = StaticScreenProps<{
 
 export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
   const insets = useSafeAreaInsets();
+  const { locale } = useUiLanguage();
   const showUsed = useAtomValue(usageLimitsShowUsedAtom) === true;
   const presentations = useAtomValue(environmentPresentations.presentationsWithProvidersAtom);
   const { accountKey, windowId, windowKind, environmentIds } = route.params;
@@ -792,7 +798,9 @@ export function UsageLimitAccountScreen({ route }: AccountScreenProps) {
               ) : null}
             </View>
             <View className="gap-3 rounded-[24px] border-continuous bg-grouped-card p-4">
-              <Text className="text-sm font-t3-medium text-foreground">{window.label}</Text>
+              <Text className="text-sm font-t3-medium text-foreground">
+                {formatUiUsageWindowLabel(window.label, locale)}
+              </Text>
               <Text className="text-3xl font-t3-bold tabular-nums text-foreground">
                 {showUsed ? (
                   <T>

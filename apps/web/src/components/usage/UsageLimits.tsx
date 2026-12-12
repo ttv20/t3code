@@ -1,3 +1,4 @@
+import { formatUiUsageWindowLabel } from "@t3tools/client-runtime/usage-localization";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
@@ -137,6 +138,7 @@ function WindowBar({
   const timestampFormat = usePrimarySettings((settings) => settings.timestampFormat);
   const gt = useGT();
   const m = useMessages();
+  const { locale } = useUiLanguage();
   const showUsed = useClientSettings((settings) => settings.usageLimitsShowUsed);
   const remaining = remainingPercent(window);
   const displayed = usageLimitDisplayPercent(remaining, showUsed);
@@ -148,7 +150,7 @@ function WindowBar({
   const resetsAt = window.resetsAt
     ? formatUpcomingTimestamp(window.resetsAt, timestampFormat, now, undefined, m)
     : null;
-  const label = window.label;
+  const label = formatUiUsageWindowLabel(window.label, locale);
   const summary = showUsed
     ? timeLeft === null
       ? resetsIn
@@ -238,6 +240,7 @@ export function LimitWindows({
   readonly now: number;
   readonly compact?: boolean;
 }) {
+  const { locale } = useUiLanguage();
   const showUsed = useClientSettings((settings) => settings.usageLimitsShowUsed);
   const color = normalizeProviderAccentColor(accentColor) ?? barColor(driver);
   const gt = useGT();
@@ -256,7 +259,9 @@ export function LimitWindows({
         return (
           <Fragment key={window.id}>
             <span className="flex min-w-0 items-center gap-2 text-xs">
-              <span className="truncate text-muted-foreground">{window.label}</span>
+              <span className="truncate text-muted-foreground">
+                {formatUiUsageWindowLabel(window.label, locale)}
+              </span>
               <span className="ms-auto shrink-0 font-medium text-foreground tabular-nums">
                 {showUsed
                   ? gt`${{ used: usageLimitDisplayPercent(remainingPercent(window), true) }}% used`

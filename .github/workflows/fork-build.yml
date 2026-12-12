@@ -62,33 +62,51 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import { execFileSync } from 'node:child_process';
-          import { writeFileSync } from 'node:fs';
+          import { readFileSync, writeFileSync } from 'node:fs';
           import { join } from 'node:path';
           const { GITHUB_REPOSITORY: repo, GITHUB_SHA: sha, RELEASE_VERSION: version, RUNNER_TEMP: temp } = process.env;
-          const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8' }).trim();
+          const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }).trim();
           const previous = JSON.parse(gh('release', 'view', '--repo', repo, '--json', 'tagName')).tagName;
-          const commits = gh('api', '--paginate', `repos/${repo}/compare/${previous}...${sha}?per_page=100`, '--jq', '.commits[] | {sha, message: .commit.message} | @json').split('\n').filter(Boolean).map(line => JSON.parse(line));
+          const commits = gh('api', '--paginate', `repos/${repo}/compare/${previous}...${sha}?per_page=100`, '--jq', '.commits[] | {sha, message: .commit.message, author: (.author.login // .commit.author.name)} | @json').split('\n').filter(Boolean).map(line => JSON.parse(line));
+          const [base, ...lines] = readFileSync('.github/fork-release-notes.md', 'utf8').split(/\r?\n/);
+          // Only use editorial highlights for the range they describe, including on build retries.
+          const highlights = base === `<!-- since ${previous} -->`
+            ? lines.filter(line => line.startsWith('- **')).slice(0, 7)
+            : [];
+          const titles = commits.map(commit => commit.message.split('\n')[0].trim());
           const changes = [];
-          let changesLength = 0;
-          for (const commit of commits) {
-            const title = commit.message.trim().split('\n')[0].slice(0, 200);
+          let length = 0;
+          for (const [index, commit] of commits.entries()) {
+            const title = titles[index].slice(0, 200).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
             const entry = `- ${title} ([${commit.sha.slice(0, 7)}](https://github.com/${repo}/commit/${commit.sha}))`;
-            // GitHub release bodies are limited to 125,000 characters.
-            if (changesLength + entry.length + 2 > 100_000) break;
+            // Leave space for the summary and comparison within GitHub's release body limit.
+            if (length + entry.length > 100_000) break;
             changes.push(entry);
-            changesLength += entry.length + 2;
+            length += entry.length + 1;
           }
-          if (changes.length < commits.length) {
-            changes.push(`See the full comparison below for ${commits.length - changes.length} more commits.`);
+          const contributors = new Set(commits.map(commit => commit.author)).size;
+          if (!highlights.length) {
+            const categories = [
+              ['תכונות חדשות', /^feat[(!:]/i],
+              ['שיפורי ביצועים', /^perf[(!:]/i],
+              ['תיקונים', /^fix[(!:]/i],
+            ];
+            for (const [label, pattern] of categories) {
+              const entries = titles.filter(title => pattern.test(title));
+              if (entries.length) highlights.push(`- **${label} (${entries.length}).** ${entries.at(-1).replace(/^[^:]+:\s*/, '').replace(/[<&]/g, '').slice(0, 150)}`);
+            }
+            if (!highlights.length) highlights.push('- **עדכון גרסה.** פירוט השינויים זמין ב־GitHub.');
           }
           const notes = [
-            `# T3 Code RTL ${version}`,
-            '## Changes',
-            changes.join('\n\n') || `Rebuilt commit ${sha}; no source changes since ${previous}.`,
-            `[Full comparison](https://github.com/${repo}/compare/${previous}...${sha})`,
-            '## Downloads',
-            'Choose the installer or archive for your platform. npm packages are GitHub release assets: use npm install --global <matching-tarball-url>. Linux also supports Bun. Desktop and Android assets are attached as their builds finish; only attached files are available.',
-            'Windows EXEs are unsigned unless Azure signing credentials are configured. macOS builds are unsigned and not notarized. Android APKs use the fork signing key. Set T3CODE_TELEMETRY_ENABLED=false at runtime to disable configured analytics.',
+            `**v${version}** · ${commits.length} שינויים מאת ${contributors} תורמים`,
+            highlights.join('\n'),
+            '<details>\n<summary>Full changelog</summary>',
+            changes.join('\n'),
+            `[כל השינויים מאז ${previous}](https://github.com/${repo}/compare/${previous}...${sha})`,
+            '</details>',
+            '### הורדות',
+            'קובצי ההתקנה ל־Windows ול־Linux וקובץ ה־APK לאנדרואיד מצורפים עם סיום הבנייה. חבילות npm זמינות כקובצי tgz.',
+            'קובץ ה־APK חתום במפתח הפרויקט. קובצי Windows אינם חתומים אלא אם הוגדרה חתימה בבנייה.',
           ].join('\n\n') + '\n';
           writeFileSync(join(temp, 'fork-release-notes.md'), notes);
           NODE

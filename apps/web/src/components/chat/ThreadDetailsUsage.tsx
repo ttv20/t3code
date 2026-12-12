@@ -1,3 +1,5 @@
+import { formatUiUsageWindowLabel } from "@t3tools/client-runtime/usage-localization";
+import { useUiLanguage } from "../../i18n";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
@@ -264,6 +266,8 @@ function LimitRow({
   readonly now: number;
   readonly accountLabel?: string;
 }) {
+  const { locale } = useUiLanguage();
+  const label = formatUiUsageWindowLabel(window.label, locale);
   const showUsed = useClientSettings((settings) => settings.usageLimitsShowUsed);
   const gt = useGT();
   const m = useMessages();
@@ -284,7 +288,7 @@ function LimitRow({
   ].filter((detail) => detail !== null);
   return (
     <UsageRow
-      label={window.label}
+      label={label}
       fill={displayed}
       tone={limitTone(left)}
       tick={timeLeft === null ? null : usageLimitDisplayPercent(timeLeft, showUsed)}
@@ -296,8 +300,8 @@ function LimitRow({
         <>
           <span className="text-foreground">
             {showUsed
-              ? gt`${{ label: window.label }}: ${{ used: displayed }}% used`
-              : gt`${{ label: window.label }}: ${{ left }}% left`}
+              ? gt`${{ label }}: ${{ used: displayed }}% used`
+              : gt`${{ label }}: ${{ left }}% left`}
           </span>
           {details.map((detail) => (
             <span key={detail} className="text-muted-foreground">
@@ -311,6 +315,8 @@ function LimitRow({
 }
 
 function PoolRow({ window, now }: { readonly window: LimitPoolWindow; readonly now: number }) {
+  const { locale } = useUiLanguage();
+  const label = formatUiUsageWindowLabel(window.label, locale);
   const showUsed = useClientSettings((settings) => settings.usageLimitsShowUsed);
   const gt = useGT();
   const m = useMessages();
@@ -340,7 +346,7 @@ function PoolRow({ window, now }: { readonly window: LimitPoolWindow; readonly n
   ].filter((detail) => detail !== null);
   return (
     <UsageRow
-      label={window.label}
+      label={label}
       fill={displayed}
       tone={limitTone(left)}
       tick={
@@ -357,11 +363,11 @@ function PoolRow({ window, now }: { readonly window: LimitPoolWindow; readonly n
           <span className="text-foreground">
             {showUsed
               ? accounts > 1
-                ? gt`${{ label: window.label }}: ${{ used: displayed }}% used across ${{ accounts }} accounts`
-                : gt`${{ label: window.label }}: ${{ used: displayed }}% used`
+                ? gt`${{ label }}: ${{ used: displayed }}% used across ${{ accounts }} accounts`
+                : gt`${{ label }}: ${{ used: displayed }}% used`
               : accounts > 1
-                ? gt`${{ label: window.label }}: ${{ left }}% left across ${{ accounts }} accounts`
-                : gt`${{ label: window.label }}: ${{ left }}% left`}
+                ? gt`${{ label }}: ${{ left }}% left across ${{ accounts }} accounts`
+                : gt`${{ label }}: ${{ left }}% left`}
           </span>
           {details.map((detail) => (
             <span key={detail} className="text-muted-foreground">
@@ -428,7 +434,7 @@ export function UsageRow({
             {fill > 0 ? (
               <span
                 className={cn(
-                  "absolute inset-y-0 left-0 rounded-full",
+                  "absolute inset-y-0 start-0 rounded-full",
                   "forced-colors:bg-[Highlight]",
                   tone === "error"
                     ? "bg-error"
@@ -444,8 +450,8 @@ export function UsageRow({
             {tick !== null ? (
               <span
                 aria-hidden
-                className="absolute -top-[3px] h-[9px] w-px -translate-x-1/2 bg-foreground/75"
-                style={{ left: `clamp(0.5px, ${tick}%, calc(100% - 0.5px))` }}
+                className="absolute -top-[3px] h-[9px] w-px -translate-x-1/2 bg-foreground/75 rtl:translate-x-1/2"
+                style={{ insetInlineStart: `clamp(0.5px, ${tick}%, calc(100% - 0.5px))` }}
               />
             ) : null}
           </span>

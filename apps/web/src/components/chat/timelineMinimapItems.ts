@@ -193,7 +193,9 @@ function markdownMinimapPreview(
 ) {
   if (markdown === null) return null;
   const tree = markdownTree(
-    markdown.slice(0, splitsSurrogatePair(markdown, 1_500) ? 1_499 : 1_500),
+    renderCodexDirectivesForCopy(
+      markdown.slice(0, splitsSurrogatePair(markdown, 1_500) ? 1_499 : 1_500),
+    ),
     options,
   );
   rehypeRtlSentenceBoundaries(tree);
