@@ -1,4 +1,3 @@
-import { vi } from "vite-plus/test";
 import {
   ORCHESTRATION_THREAD_CACHE_SCHEMA_VERSION,
   COMPACT_THREAD_CACHE_SCHEMA_VERSION,
@@ -594,9 +593,4 @@ describe("mobile SQLite environment cache store", () => {
       }
     }),
   );
-});
-
-vi.mock("../state/ui-language", async () => {
-  const { createUiTranslator } = await import("@t3tools/client-runtime/i18n");
-  return { readUiTranslator: () => createUiTranslator("en") };
 });

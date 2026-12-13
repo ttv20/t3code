@@ -11740,6 +11740,7 @@
     "Nie udało się przeprowadzić migracji lokalnego katalogu połączeń: ",
     ["cause"]
   ],
+  "23d1dcc3e1a50560": ["Nie udało się wykonać operacji „", ["operation"], "”: ", ["cause"]],
   "fae7a198c6fa085d": ["Nie udało się wczytać tożsamości urządzenia mobilnego: ", ["cause"]],
   "4a7775ae5fe46d1b": ["Środowiska ", ["feature"], " są dostępne tylko w aplikacji desktopowej."],
   "8d312dd412580772": "Połącz się ponownie z tym środowiskiem i spróbuj ponownie.",

@@ -10913,6 +10913,7 @@
   "7cbaaa60f257a398": "Tente novamente. Se continuar acontecendo, copie os detalhes para um relatório de bug.",
   "aa068f21963581f9": ["Não foi possível excluir o catálogo local de conexões: ", ["cause"]],
   "8bac05ba4a2e72e0": ["Não foi possível migrar o catálogo local de conexões: ", ["cause"]],
+  "23d1dcc3e1a50560": ["Não foi possível realizar a operação “", ["operation"], "”: ", ["cause"]],
   "fae7a198c6fa085d": ["Não foi possível carregar a identidade do dispositivo móvel: ", ["cause"]],
   "4a7775ae5fe46d1b": ["Ambientes ", ["feature"], " só estão disponíveis no app desktop."],
   "8d312dd412580772": "Reconecte-se a este ambiente e tente novamente.",

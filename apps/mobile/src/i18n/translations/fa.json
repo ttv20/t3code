@@ -10737,6 +10737,7 @@
   "7cbaaa60f257a398": "دوباره امتحان کنید. اگر همچنان اتفاق می افتد، جزئیات را برای گزارش اشکال کپی کنید.",
   "aa068f21963581f9": ["Could not delete the local connection catalog: ", ["cause"]],
   "8bac05ba4a2e72e0": ["Could not migrate the local connection catalog: ", ["cause"]],
+  "23d1dcc3e1a50560": ["اجرای عملیات «", ["operation"], "» ناموفق بود: ", ["cause"]],
   "fae7a198c6fa085d": ["هویت دستگاه همراه بارگیری نشد: ", ["cause"]],
   "4a7775ae5fe46d1b": [["feature"], " environments are only available in the desktop app."],
   "8d312dd412580772": "دوباره به این محیط متصل شوید و دوباره امتحان کنید.",

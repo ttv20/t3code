@@ -10725,6 +10725,7 @@
   "7cbaaa60f257a398": "حاول مرة أخرى. إذا استمر حدوث ذلك، فانسخ تفاصيل تقرير الخطأ.",
   "aa068f21963581f9": ["Could not delete the local connection catalog: ", ["cause"]],
   "8bac05ba4a2e72e0": ["Could not migrate the local connection catalog: ", ["cause"]],
+  "23d1dcc3e1a50560": ["تعذّر تنفيذ العملية «", ["operation"], "»: ", ["cause"]],
   "fae7a198c6fa085d": ["تعذر تحميل هوية الجهاز المحمول: ", ["cause"]],
   "4a7775ae5fe46d1b": [["feature"], " environments are only available in the desktop app."],
   "8d312dd412580772": "أعد الاتصال بهذه البيئة وحاول مرة أخرى.",

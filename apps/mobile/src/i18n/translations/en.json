@@ -10743,6 +10743,7 @@
   "7cbaaa60f257a398": "Try again. If it keeps happening, copy the details for a bug report.",
   "aa068f21963581f9": ["Could not delete the local connection catalog: ", ["cause"]],
   "8bac05ba4a2e72e0": ["Could not migrate the local connection catalog: ", ["cause"]],
+  "23d1dcc3e1a50560": ["Could not ", ["operation"], ": ", ["cause"]],
   "fae7a198c6fa085d": ["Could not load the mobile device identity: ", ["cause"]],
   "4a7775ae5fe46d1b": [["feature"], " environments are only available in the desktop app."],
   "8d312dd412580772": "Reconnect to this environment and try again.",

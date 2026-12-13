@@ -61,8 +61,7 @@ export function useLaunchSplashHomeRowsPending(): boolean {
 }
 
 /**
- * Whether the native splash can hide: after the cached shells are read and Home's list has
- * laid out their rows. One limit ends both waits.
+ * Wait for preferences, cached shells and Home's first layout, bounded by the same deadline.
  */
 export function splashCanHide(input: {
   readonly preferencesReady: boolean;
@@ -70,6 +69,7 @@ export function splashCanHide(input: {
   readonly homeRowsPending: boolean;
   readonly waitEnded: boolean;
 }): boolean {
-  if (!input.preferencesReady) return false;
-  return input.waitEnded || (input.shellCachesRead && !input.homeRowsPending);
+  return (
+    input.waitEnded || (input.preferencesReady && input.shellCachesRead && !input.homeRowsPending)
+  );
 }

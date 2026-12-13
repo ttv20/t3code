@@ -1,4 +1,3 @@
-import { readUiTranslator } from "../state/ui-language";
 import {
   COMPACT_THREAD_CACHE_SCHEMA_VERSION,
   decodeStoredThreadSnapshot,
@@ -20,7 +19,9 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+import { msg } from "gt-react-native";
 
+import { m } from "../i18n/messages";
 import * as MobileDatabase from "../persistence/mobile-database";
 import { waitUntilScrollIdle } from "../lib/list-scroll-activity";
 import {
@@ -89,10 +90,12 @@ function makeStoredServerConfigEncoder() {
 type CacheOperation = Persistence.ConnectionPersistenceError["operation"];
 
 function persistenceError(operation: CacheOperation, cause: unknown) {
-  const uiT = readUiTranslator();
+  // This store builds the preferences runtime, so resolving copy must not import preference state.
   return new Persistence.ConnectionPersistenceError({
     operation,
-    message: uiT("Could not {0}: {1}", { "0": operation.replaceAll("-", " "), "1": String(cause) }),
+    message: m(
+      msg`Could not ${{ operation: operation.replaceAll("-", " ") }}: ${{ cause: String(cause) }}`,
+    ),
   });
 }
 

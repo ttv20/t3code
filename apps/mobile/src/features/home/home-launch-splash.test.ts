@@ -16,6 +16,16 @@ it.each([
     hides: true,
   },
   {
+    name: "keeps the splash while preferences load before the limit",
+    input: { ...launched, preferencesReady: false },
+    hides: false,
+  },
+  {
+    name: "shows the default appearance if preferences never become ready",
+    input: { ...launched, preferencesReady: false, waitEnded: true },
+    hides: true,
+  },
+  {
     name: "stops waiting for rows at the limit",
     input: { ...launched, homeRowsPending: true, waitEnded: true },
     hides: true,
