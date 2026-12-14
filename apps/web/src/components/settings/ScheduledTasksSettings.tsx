@@ -23,17 +23,7 @@ import {
   Trash2Icon,
 } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
-import type {
-  EnvironmentId,
-  OrchestrationV2ThreadLaunchWorkspaceStrategy,
-  ProjectId,
-  ScheduledTask,
-  ScheduledTaskId,
-  ScheduledTaskThreadMode,
-  ScheduledTaskUpsertInput,
-  ScheduledTaskWebhookDeliverySummary,
-  ThreadId,
-} from "@t3tools/contracts";
+
 import {
   DEFAULT_WEBHOOK_PROMPT,
   emptyWebhookFilterDraft,
@@ -48,6 +38,15 @@ import {
 } from "@t3tools/client-runtime/scheduled-task-time-zone";
 import { scheduledTaskWorktreeBaseRef } from "@t3tools/client-runtime/scheduled-task-worktree";
 import {
+  type EnvironmentId,
+  type OrchestrationV2ThreadLaunchWorkspaceStrategy,
+  type ProjectId,
+  type ScheduledTask,
+  type ScheduledTaskId,
+  type ScheduledTaskThreadMode,
+  type ScheduledTaskUpsertInput,
+  type ScheduledTaskWebhookDeliverySummary,
+  type ThreadId,
   MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
   MAX_WEBHOOK_FILTERS,
   MIN_SCHEDULED_TASK_INTERVAL_MS,
@@ -55,6 +54,8 @@ import {
   resolveEnvironmentMachineKind,
   scheduledTaskThreadMode,
   trimAsciiWhitespace,
+  AuthOrchestrationOperateScope,
+  clampManagedRuntimeMode,
 } from "@t3tools/contracts";
 import {
   isAtomCommandInterrupted,
@@ -95,7 +96,7 @@ import { WorktreeBaseBranchPicker } from "../WorktreeBaseBranchPicker";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
 import { PageEmptyState, PageEmptyTile, PageEmptyTiles } from "../PageEmptyState";
 import { ConnectionStatusDot, connectionPhaseDotClassName } from "../ConnectionStatusDot";
-import { AuthOrchestrationOperateScope, clampManagedRuntimeMode } from "@t3tools/contracts";
+
 import { resolvePastedPath } from "@t3tools/shared/path";
 import { markdownProseDirection, textDirection } from "~/textDirection";
 import { useManagedPolicy } from "~/state/managedPolicy";
@@ -1553,7 +1554,9 @@ function ScheduledTaskDestination({
             className="w-full justify-between"
           >
             <MessageSquareIcon className="size-3.5 shrink-0 text-muted-foreground" />
-            <span className="min-w-0 flex-1 truncate text-left">{currentLabel}</span>
+            <span className="min-w-0 flex-1 truncate text-left" dir={textDirection(currentLabel)}>
+              {currentLabel}
+            </span>
             <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
           </ComboboxTrigger>
           <ComboboxPopup align="start" side="bottom" className="w-80">
@@ -1882,7 +1885,9 @@ function ScheduledTaskEditorForm({
                       kind={resolveEnvironmentMachineKind(environment?.serverConfig ?? null)}
                       className="size-4"
                     />
-                    {environment?.label ?? gt`Unavailable environment`}
+                    <span dir={environment ? textDirection(environment.label) : undefined}>
+                      {environment?.label ?? gt`Unavailable environment`}
+                    </span>
                   </span>
                 </SelectValue>
               </SelectTrigger>
@@ -1903,8 +1908,10 @@ function ScheduledTaskEditorForm({
                           kind={resolveEnvironmentMachineKind(entry.serverConfig)}
                           className="size-4"
                         />
-                        <span className="min-w-0 [unicode-bidi:plaintext]">
-                          <span className="block truncate">{entry.label}</span>
+                        <span className="min-w-0">
+                          <span className="block truncate" dir={textDirection(entry.label)}>
+                            {entry.label}
+                          </span>
                           {secondary ? (
                             <span className="block max-w-72 truncate text-xs text-muted-foreground">
                               {secondary}
@@ -1931,6 +1938,7 @@ function ScheduledTaskEditorForm({
           <Field label={gt`Name`} htmlFor="scheduled-task-title">
             <Input
               id="scheduled-task-title"
+              dir={textDirection(draft.title)}
               placeholder={gt`e.g. Check for Sentry issues`}
               value={draft.title}
               onChange={(event) =>

@@ -264,8 +264,14 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
     [gt],
   );
   const { markdown, fileHrefs } = useMemo(
-    () => prepareNativeMarkdown(props.markdown, ENRICHED_INLINE_FILE_LINK_REGEX, fileEmbedLabel),
-    [props.markdown, fileEmbedLabel],
+    () =>
+      prepareNativeMarkdown(
+        props.markdown,
+        ENRICHED_INLINE_FILE_LINK_REGEX,
+        fileEmbedLabel,
+        mathEnabled,
+      ),
+    [props.markdown, fileEmbedLabel, mathEnabled],
   );
   const [parsedLinkUrls, setParsedLinkUrls] = useState<ReadonlyArray<string>>([]);
   const onLinksChange = (links: MarkdownLinkOccurrence[]) => {
@@ -445,8 +451,11 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
           flavor="github"
           selectable
           contextMenuItems={
-            props.onCiteText || props.onReadFromSelection
+            props.onCopyThought || props.onCiteText || props.onReadFromSelection
               ? [
+                  ...(props.onCopyThought
+                    ? [{ text: gt`Copy thought`, icon: "doc.on.doc", onPress: props.onCopyThought }]
+                    : []),
                   ...(props.onCiteText
                     ? [
                         {

@@ -1,8 +1,6 @@
-import { AuthTerminalReadScope } from "@t3tools/contracts";
-import * as Dialog from "../../components/ui/Dialog";
-import { useFormattingLocale } from "../../i18n/formattingLocale";
-import { m } from "../../i18n/messages";
+import { getMobileTerminalTheme } from "./terminalTheme";
 import {
+  AuthTerminalReadScope,
   AuthTerminalOperateScope,
   type TerminalWriteInput,
   DEFAULT_TERMINAL_ID,
@@ -10,6 +8,17 @@ import {
   ThreadId,
   sessionGrantsScope,
 } from "@t3tools/contracts";
+import * as Dialog from "../../components/ui/Dialog";
+import { useFormattingLocale } from "../../i18n/formattingLocale";
+import { m } from "../../i18n/messages";
+
+import {
+  createTerminalPasteSession,
+  hostPlatformFromOs,
+  resolveModifiedTerminalInput,
+  type HostPlatform,
+  type PendingModifier,
+} from "@t3tools/client-runtime/mobile-terminal-input";
 import { type KnownTerminalSession } from "@t3tools/client-runtime/state/terminal";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppBar } from "../../components/ui/AppBar";
@@ -70,12 +79,7 @@ import { useThreadSelection } from "../../state/use-thread-selection";
 import { EnvironmentConnectionNotice } from "../connection/EnvironmentConnectionNotice";
 import { useRetryEnvironment } from "../connection/useRetryEnvironment";
 import { TerminalSurface, type TerminalSurfaceHandle } from "./NativeTerminalSurface";
-import {
-  hostPlatformFromOs,
-  resolveModifiedTerminalInput,
-  type HostPlatform,
-  type PendingModifier,
-} from "./terminalInput";
+
 import { getKeyboardShowEpoch, subscribeKeyboardShowing } from "./terminalKeyboardShowing";
 import {
   takePendingTerminalLaunch,
@@ -91,8 +95,6 @@ import {
   resolveTerminalSessionLabel,
   type TerminalMenuSession,
 } from "./terminalMenu";
-import { createTerminalPasteSession } from "./terminalPaste";
-import { getMobileTerminalTheme } from "./terminalTheme";
 import { cacheTerminalGridSize, getCachedTerminalGridSize } from "./terminalUiState";
 import { useTerminalExitNavigation } from "./useTerminalExitNavigation";
 import { ScreenContent } from "../../components/ui/ScreenContent";

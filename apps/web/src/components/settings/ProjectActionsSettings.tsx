@@ -2,8 +2,12 @@ import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { scopedSettingsTargetMember } from "./scopedSettings";
-import { AuthSettingsWriteScope } from "@t3tools/contracts";
-import { EnvironmentId, type T3ProjectFileScript } from "@t3tools/contracts";
+import {
+  AuthSettingsWriteScope,
+  EnvironmentId,
+  type T3ProjectFileScript,
+} from "@t3tools/contracts";
+
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -13,6 +17,7 @@ import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 import { useT3ProjectFileState } from "../../hooks/useT3ProjectFileScripts";
+import { textDirection } from "../../textDirection";
 import { useEnvironments } from "../../state/environments";
 import {
   EMPTY_PROJECT_SCRIPT_INPUT,
@@ -160,8 +165,13 @@ export function ProjectActionsSettings() {
               onClick={() => void importFileScript(fileScript)}
             >
               <ScriptIcon icon={fileScript.icon ?? "play"} className="size-4 shrink-0" />
-              <div className="min-w-0 flex-1 [unicode-bidi:plaintext]">
-                <div className="truncate font-medium">{fileScript.name}</div>
+              <div className="min-w-0 flex-1">
+                <div
+                  dir={textDirection(fileScript.name)}
+                  className="w-fit max-w-full truncate font-medium"
+                >
+                  {fileScript.name}
+                </div>
                 <div className="truncate font-mono text-muted-foreground">{fileScript.command}</div>
               </div>
             </MenuItem>

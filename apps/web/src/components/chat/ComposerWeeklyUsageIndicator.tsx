@@ -248,6 +248,7 @@ function ComposerUsagePanel({
         </PopoverPopup>
       </Popover>
       <ResetCreditDialog
+        accountLabel={provider.auth.email ?? undefined}
         choice={reset.choice}
         open={reset.confirming}
         onOpenChange={reset.setConfirming}

@@ -80,8 +80,18 @@ describe("client settings hydration", () => {
     expect(persistenceMocks.setClientSettings).toHaveBeenLastCalledWith(
       expect.objectContaining({ language, interfaceLanguage: language }),
     );
+    await persistClientSettingsPatch({ interfaceDirection: "ltr" });
+    expect(getClientSettings()).toMatchObject({
+      language,
+      interfaceLanguage: language,
+      interfaceDirection: "ltr",
+    });
     await persistClientSettingsUpdate((current) => ({ ...current, language: "ar" }));
-    expect(getClientSettings()).toMatchObject({ language: "ar", interfaceLanguage: "ar" });
+    expect(getClientSettings()).toMatchObject({
+      language: "ar",
+      interfaceLanguage: "ar",
+      interfaceDirection: "ltr",
+    });
   });
 
   // regression: #16816 a failed read could overwrite synced model favorites with defaults
