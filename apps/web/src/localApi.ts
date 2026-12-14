@@ -11,6 +11,7 @@ import { requestConfirmDialog } from "./confirmDialog";
 import { dismissContextMenu, showContextMenuFallback } from "./contextMenuFallback";
 import { readBrowserClientSettings, writeBrowserClientSettings } from "./clientPersistenceStorage";
 import { m } from "./i18n/messages";
+import { isWindowsPlatform } from "./lib/utils";
 
 let cachedApi: LocalApi | undefined;
 
@@ -63,16 +64,18 @@ export function createLocalApi(): LocalApi {
         position?: { x: number; y: number },
         source?: ContextMenuSource,
       ): Promise<T | null> => {
-        if (window.desktopBridge) {
+        // Windows aligns native menu labels to the OS language, even when the app uses RTL.
+        if (
+          window.desktopBridge &&
+          !(document.dir === "rtl" && isWindowsPlatform(navigator.platform))
+        ) {
           return window.desktopBridge.showContextMenu(items, position, source) as Promise<T | null>;
         }
         return showContextMenuFallback(items, position, source);
       },
       // Unlike native menus, the DOM fallback needs dismissal when underlying state disappears.
       close: async () => {
-        if (!window.desktopBridge) {
-          dismissContextMenu();
-        }
+        dismissContextMenu();
       },
     },
     persistence: {
