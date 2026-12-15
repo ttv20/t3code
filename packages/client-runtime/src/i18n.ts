@@ -1,7 +1,7 @@
 import { formatMessageTree, isMessageTree, type MessagePlainValue } from "@generaltranslation/icu";
 import { icuToMessage, messageTreeToIcu } from "@generaltranslation/icu/convert";
-import { mFallback, msg, type M } from "gt-i18n";
-import { createMessages, hashContent } from "gt-i18n/internal";
+import { mSource, msg, type M } from "gt-i18n";
+import { hashContent } from "gt-i18n/internal";
 import { localeDirection, nativeLanguageName, resolveLocale } from "./locales.ts";
 import { HEBREW_UI_MESSAGES } from "./locales/he.ts";
 import { ARABIC_UI_MESSAGES } from "./locales/ar.ts";
@@ -84,18 +84,6 @@ export function registerUiTranslationCatalog(locale: string, catalog: unknown): 
   if (catalog && typeof catalog === "object" && !Array.isArray(catalog)) {
     translationCatalogs.set(locale, catalog as Readonly<Record<string, unknown>>);
   }
-}
-
-export function createCatalogMessageResolver(
-  locale: string,
-  catalog: Readonly<Record<string, unknown>> | undefined,
-): M {
-  return catalog
-    ? createMessages({
-        getLocale: () => locale,
-        lookupTranslation: (tree, options) => catalog[hashContent(tree, options)],
-      })
-    : mFallback;
 }
 
 function lookupCatalogMessage(locale: UiLocale, source: string): string | undefined {
@@ -249,7 +237,7 @@ export function createUiMessageResolver(locale: UiLocale): M {
     if (typeof message === "string") return translateUiText(locale, message, variables);
     const source = messageTreeToIcu(message.tree);
     const target = lookupStructuredMessage(locale, source) ?? translateUiText(locale, source);
-    if (source === target) return mFallback(message, variables);
+    if (source === target) return mSource(message, variables);
     const values = { ...message.values, ...variables } as Readonly<
       Record<string, MessagePlainValue>
     >;

@@ -94,7 +94,7 @@ import {
   mcpAppFromToolItem,
 } from "@t3tools/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
-import { mFallback, msg, plural, part, type M, type Msg } from "gt-i18n";
+import { mSource, msg, plural, part, type M, type Msg } from "gt-i18n";
 import { runStopReasonLabel } from "../contractLabels.ts";
 import { IDLE_COMPACTION_TITLES, IDLE_COMPACTING_LABELS } from "../userMessage.ts";
 
@@ -150,6 +150,7 @@ export interface ThreadFeedMessage {
   readonly role: "user" | "assistant";
   readonly text: string;
   readonly attachments: ReadonlyArray<ChatAttachment>;
+  readonly mediaSizes?: import("@t3tools/contracts").OrchestrationV2MessageMediaSizes | undefined;
   readonly runId: RunId | null;
   readonly streaming: boolean;
   readonly inputIntent?: OrchestrationV2UserMessageInputIntent;
@@ -320,7 +321,7 @@ function compactWorkEntryText(value: string): string {
 export function workEntryRowLabel(
   entry: WorkLogPresentationEntry,
   expanded = false,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   if (entry.itemType === "fork") return entry.label;
   if (entry.questionAnswer) {
@@ -421,7 +422,7 @@ export function isContextCompactionActivityGroup(entry: ThreadFeedActivityGroup)
 
 export function threadFeedCompactionLabels(
   feed: ReadonlyArray<ThreadFeedEntry>,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ) {
   const labelsByRunId = new Map<RunId, { title: string; compacting: string }>();
   const labelsByEntryId = new Map<string, { title: string; compacting: string }>();
@@ -690,10 +691,11 @@ function itemSummary(
   item: OrchestrationV2TurnItem,
   toolPresentation: T3McpToolPresentation | null,
   resolve: M,
+  locale?: string,
 ): string {
   if (item.type === "notification") return item.summary;
   if (item.type === "system_notice") return item.message;
-  if (item.type === "compaction") return contextCompactionLabel(item, resolve);
+  if (item.type === "compaction") return contextCompactionLabel(item, resolve, locale);
   const title =
     (item.type === "dynamic_tool"
       ? dynamicToolTitle(item.toolName, item.input, item.title, resolve)
@@ -930,7 +932,7 @@ function toWorkLogEntry(
 export function formatItemFullDetail(
   row: OrchestrationV2ProjectedTurnItem,
   item: OrchestrationV2TurnItem,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   if (item.type === "user_input_request" && item.questionAnswer) {
     return getQuestionAnswerHistory(item.questionAnswer, item.questions, resolve)
@@ -955,7 +957,7 @@ export function formatItemFullDetail(
 export function formatItemCopyText(
   row: OrchestrationV2ProjectedTurnItem,
   item: OrchestrationV2TurnItem,
-  resolve: M = mFallback,
+  resolve: M = mSource,
   options?: { readonly isRead?: boolean },
 ): string {
   if (item.type === "proposed_plan") {
@@ -995,7 +997,7 @@ export async function resolveWorkRowCopyText(input: {
   readonly signal?: AbortSignal;
   readonly timeoutMs?: number;
 }): Promise<string | null> {
-  const resolve = input.resolve ?? mFallback;
+  const resolve = input.resolve ?? mSource;
   if (input.fetchedItem !== null) {
     return formatItemCopyText(input.row.projectedItem, input.fetchedItem, resolve, {
       isRead: input.isRead,
@@ -1077,7 +1079,7 @@ export function createWorkRowCopyCoordinator(
     activeController?.abort();
     activeController = null;
 
-    const resolve = input.resolve ?? mFallback;
+    const resolve = input.resolve ?? mSource;
     if (input.fetchedItem !== null) {
       input.onCopy(
         input.row.id,
@@ -1125,10 +1127,11 @@ function toFeedActivity(
   row: OrchestrationV2ProjectedTurnItem,
   attemptId: RunAttemptId | null,
   resolve: M,
+  locale: string | undefined,
 ): ThreadFeedActivity {
   const item = row.item;
   const toolPresentation = itemToolPresentation(item, resolve);
-  const summary = itemSummary(item, toolPresentation, resolve);
+  const summary = itemSummary(item, toolPresentation, resolve, locale);
   const detail = item.type === "notification" ? null : itemPreview(item, resolve);
   const createdAt = DateTime.formatIso(item.startedAt ?? item.updatedAt);
   const workEntry = toWorkLogEntry(item, createdAt, summary, detail, resolve);
@@ -2225,7 +2228,7 @@ export function deriveThreadFeedPresentation(
   runlessWorkActive = false,
   cache?: ThreadFeedCache,
   display: ThreadFeedDisplay = DEFAULT_THREAD_FEED_DISPLAY,
-  resolve: M = mFallback,
+  resolve: M = mSource,
   locale?: string,
 ): ThreadFeedEntry[] {
   const previous =
@@ -3205,7 +3208,7 @@ export function buildThreadFeed(
   },
 ): ReadonlyArray<ThreadFeedEntry> {
   const anchoredMessages = options?.anchoredMessages ?? [];
-  const resolve = options?.resolve ?? mFallback;
+  const resolve = options?.resolve ?? mSource;
   const locale = options?.locale;
   const attemptByRootNodeId = new Map(
     (options?.attempts ?? []).map((attempt) => [attempt.rootNodeId, attempt] as const),
@@ -3364,6 +3367,9 @@ export function buildThreadFeed(
           text: item.text,
           ...(item.type === "user_message" && item.context ? { context: item.context } : {}),
           attachments: item.attachments ?? [],
+          ...(item.type === "assistant_message" && item.mediaSizes
+            ? { mediaSizes: item.mediaSizes }
+            : {}),
           runId: item.runId,
           streaming: item.type === "assistant_message" && item.streaming,
           ...(item.type === "user_message"
@@ -3389,7 +3395,7 @@ export function buildThreadFeed(
       entryRows.push(index);
       continue;
     }
-    const activity = toFeedActivity(row, attemptId, resolve);
+    const activity = toFeedActivity(row, attemptId, resolve, locale);
     const rowEntries: RawThreadFeedEntry[] = [
       { type: "activity", id: activity.id, createdAt, runId: item.runId, activity },
     ];
@@ -3414,10 +3420,6 @@ export function buildThreadFeed(
       entryRows.push(index);
     }
   }
-  const retainedMessageIds = new Set([
-    ...foldedAnswerRunIdByMessageId.keys(),
-    ...entries.flatMap((entry) => (entry.type === "message" ? [entry.id] : [])),
-  ]);
   const appendLocalMessage = (message: LocalThreadMessage): RawThreadFeedEntry => {
     const cached = localMessageEntriesCache.get(message);
     if (cached) return cached;
@@ -3442,15 +3444,21 @@ export function buildThreadFeed(
     localMessageEntriesCache.set(message, entry);
     return entry;
   };
-  for (const message of anchoredMessages) {
-    if (retainedMessageIds.has(message.id)) continue;
-    retainedMessageIds.add(message.id);
-    const entry = appendLocalMessage(message);
-    const insertionIndex = entries.findIndex(
-      (candidate) => candidate.createdAt > message.createdAt,
-    );
-    if (insertionIndex === -1) entries.push(entry);
-    else entries.splice(insertionIndex, 0, entry);
+  if (anchoredMessages.length > 0) {
+    const retainedMessageIds = new Set(foldedAnswerRunIdByMessageId.keys());
+    for (const entry of entries) {
+      if (entry.type === "message") retainedMessageIds.add(entry.id);
+    }
+    for (const message of anchoredMessages) {
+      if (retainedMessageIds.has(message.id)) continue;
+      retainedMessageIds.add(message.id);
+      const entry = appendLocalMessage(message);
+      const insertionIndex = entries.findIndex(
+        (candidate) => candidate.createdAt > message.createdAt,
+      );
+      if (insertionIndex === -1) entries.push(entry);
+      else entries.splice(insertionIndex, 0, entry);
+    }
   }
   const grouped = groupAdjacentActivities(
     entries,

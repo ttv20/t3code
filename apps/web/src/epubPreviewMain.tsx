@@ -1,3 +1,4 @@
+import "./i18n/initializeI18n";
 import { epubPreviewRequest } from "@t3tools/shared/filePreview";
 import { T } from "gt-react";
 import { createRoot } from "react-dom/client";
@@ -17,8 +18,8 @@ if (root) {
   startI18n();
   void whenLocaleReady().then(() =>
     createRoot(root).render(
-      <UiLanguageProvider>
-        <I18nProvider>
+      <I18nProvider>
+        <UiLanguageProvider>
           <SharedTooltipProvider>
             {request ? (
               <OfficeFilePreview {...request} kind="epub" />
@@ -28,8 +29,8 @@ if (root) {
               </p>
             )}
           </SharedTooltipProvider>
-        </I18nProvider>
-      </UiLanguageProvider>,
+        </UiLanguageProvider>
+      </I18nProvider>,
     ),
   );
 }

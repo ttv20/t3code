@@ -1,4 +1,4 @@
-import { m as uiT } from "../i18n/messages";
+import { useUiLanguage } from "../i18n";
 import Constants from "expo-constants";
 import { Image } from "expo-image";
 import { msg, T, useMessages } from "gt-react-native";
@@ -16,6 +16,7 @@ const DEFAULT_STAGE_LABEL =
       : null;
 
 export function BrandMark(props: { readonly compact?: boolean; readonly stageLabel?: string }) {
+  const { t: uiT } = useUiLanguage();
   const m = useMessages();
   const compact = props.compact ?? false;
   const iconSize = compact ? 32 : 44;

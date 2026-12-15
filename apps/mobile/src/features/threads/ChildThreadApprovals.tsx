@@ -31,6 +31,7 @@ function ChildApproval({ entry }: { entry: ChildThreadApproval }) {
         </T>
       </AppText>
       <PendingApprovalCard
+        environmentId={entry.thread.environmentId}
         canOperateThread={canRespond}
         approval={entry.approval}
         respondingApprovalId={responding ? entry.approval.requestId : null}

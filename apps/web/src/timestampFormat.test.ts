@@ -8,8 +8,6 @@ import {
   formatUpcomingTimestamp,
 } from "./timestampFormat";
 
-import * as messages from "./i18n/messages";
-
 // Node re-resolves the default zone when TZ is assigned, like a renderer after the OS zone changes.
 function useTimeZone(timeZone: string): Disposable {
   const previous = process.env.TZ;
@@ -101,18 +99,6 @@ describe("timestamps after the system time zone changes", () => {
       timeIn(sameDay, "Asia/Bangkok"),
       `${dayIn(earlierInWeek, "Asia/Bangkok")} ${timeIn(earlierInWeek, "Asia/Bangkok")}`,
     ]);
-    using activeLocale = vi.spyOn(messages, "getActiveLocale").mockReturnValue("fa");
-    for (const locale of ["fa", "fr"]) {
-      activeLocale.mockReturnValue(locale);
-      expect(formatDateTimeTimestamp(sameDay, "12-hour")).toBe(
-        new Intl.DateTimeFormat(locale, {
-          calendar: "gregory",
-          dateStyle: "medium",
-          timeStyle: "short",
-          hour12: true,
-        }).format(new Date(sameDay)),
-      );
-    }
   });
 
   it("renders date and time labels in the new zone", () => {

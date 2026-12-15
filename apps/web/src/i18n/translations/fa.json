@@ -42,10 +42,12 @@
     ["organization"],
     "'s policy does not allow project worktree layout commands."
   ],
-  "7f077a6f7a5a8548": [
+  "b13dfb8a465528df": [
     "Prepare context while the agent works with ",
     ["providers"],
-    ". In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
+    ". For ",
+    ["openCode"],
+    ", changes apply the next time T3 Code starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
   ],
   "5d32a2f2dc3fa825": "Use default",
   "9166fb07e13f1ba7": "When you return",
@@ -444,6 +446,10 @@
   "ea21c65daf87e2cb": "Enter a name for this view.",
   "e904762129dd1de6": ["Use ", ["max"], " characters or fewer."],
   "171d2bd28d10fcc1": "A view with this name already exists.",
+  "cb6e80b32c4159b4": "افزودن به صف",
+  "a49146194dd37d55": "Waits for the current turn to finish, then starts a new turn.",
+  "db00c929f2ff47c0": "Steer or start",
+  "8f978068b714399f": "Steers the current turn when it can take new input. Otherwise works like Queue, which starts a new turn when the thread is idle.",
   "e72bf3694ce42fdd": "equals",
   "128f0ff976464016": "does not equal",
   "5b87f053a6eade85": "is one of",
@@ -1342,6 +1348,46 @@
       {
         "one": ["Tried to send ", ["count"], " message"],
         "other": ["Tried to send ", ["count"], " messages"]
+      }
+    ]
+  ],
+  "d181b3bad4079daa": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wrote ", ["count"], " T3 feedback report"],
+        "other": ["Wrote ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "e7c9da1231bedb7a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to write ", ["count"], " T3 feedback report"],
+        "other": ["Tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "7691b8f075264bbf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched T3 tools ", ["count"], " time"],
+        "other": ["Searched T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8da6d26f2524bdc3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search T3 tools ", ["count"], " time"],
+        "other": ["Tried to search T3 tools ", ["count"], " times"]
       }
     ]
   ],
@@ -3499,6 +3545,8 @@
     "."
   ],
   "bea831d808c58a30": "Server update failed:",
+  "806f44c2bf6a1aa6": "T3 Code tools",
+  "4794fd5ae2302a97": [["count"], " always allowed"],
   "7d58eea9b7b3617b": "نمی‌تواند داده‌های محیط را همگام‌سازی کند.",
   "1f18ce565b54190e": [
     [
@@ -3625,6 +3673,7 @@
   "d6e16bc660376879": ["Running · ", ["label"]],
   "82aeb2358dc16045": ["در انتظار ", ["groups"]],
   "1bd9dfcadea4c554": ["در حال اجرای ", ["groups"]],
+  "94d9357656f20c22": ["Waiting on you · ", ["tasks"]],
   "d0a56145cb89b208": "Waiting on a subagent",
   "b20c254fc4f4c948": "Running a subagent",
   "70e182db5b885c48": "Waiting on a command",
@@ -3687,6 +3736,7 @@
     ]
   ],
   "a413c99814db28ad": "Push hooks approval",
+  "c28f422543af48ca": "Always allow in this project",
   "a27e1df3756e7612": "Run this repository's push hooks?",
   "cd0fd292769f4198": "Hook file",
   "86fd5e56fce46f08": "Configured hook",
@@ -5614,6 +5664,34 @@
       }
     ]
   ],
+  "99d5c1ebf7b55fa5": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote T3 feedback",
+        "declined": "Declined to write T3 feedback",
+        "failed": "Failed to write T3 feedback",
+        "inProgress": "Writing T3 feedback",
+        "other": "Writing T3 feedback",
+        "stopped": "Stopped writing T3 feedback"
+      }
+    ]
+  ],
+  "0bbbf11cb77ddc50": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched T3 tools",
+        "declined": "Declined to search T3 tools",
+        "failed": "Failed to search T3 tools",
+        "inProgress": "Searching T3 tools",
+        "other": "Searching T3 tools",
+        "stopped": "Stopped searching T3 tools"
+      }
+    ]
+  ],
   "946012c2d263ccd3": "در حال فکر کردن",
   "e9425ec49c42b470": "اندیشه",
   "547f96861c267f10": "فایل خواندنی",
@@ -5984,38 +6062,10 @@
   "39adbae8d6cc5a6e": ["تا ", ["duration"]],
   "ef8e07afd76da1f0": ["↻ ", ["duration"]],
   "cae675e4fe1f0bae": ["بازنشانی تا ", ["duration"], " دیگر"],
-  "b6ce3d3b43671157": "حساب",
-  "b3f11f03195b5d6b": "Weekly",
   "e55b6868eba798d4": "جلسه",
-  "9cdef6d684681d39": "Monthly",
-  "bc16681dd895f297": [["ready"], " of ", ["total"], " ready now"],
-  "1d3c43da6f19c73b": "Refresh needed",
-  "e3850871b1b234e2": "Incomplete reading",
-  "fc18083961f52b71": "Some models available",
-  "2b6ecc8373491465": [["limit"], " limit reached"],
-  "9977241166f6d901": "Ready now",
-  "8d5e528dbc9f8bd6": [["percent"], "% locked"],
   "0f31682a17c49180": [["used"], "٪ مصرف شده"],
   "b7d2b3e87fd73e81": [["remaining"], "% باقی مانده است"],
-  "6fbe3421e2527dd8": "Reset time unknown",
-  "c869bd16674a6906": [["ready"], " ready · ", ["blocked"], " blocked"],
-  "c56ece1ac6850be6": [["current"], " of ", ["accounts"], " reporting"],
-  "ee67c737bd70c2ea": [["ready"], "/", ["accounts"], " ready"],
-  "c89b3fb569acc63f": [["current"], " of ", ["accounts"], " current"],
-  "d6139ba34dc6f626": [["percent"], "% available"],
-  "ccef55b7b4072319": [["amount"], " of ", ["capacity"], " ", ["plan"], " equivalents"],
-  "de16fd676666f667": [["amount"], "× a full account"],
-  "306dd5e42c1a131d": "Weighted by plan",
-  "3072c40642c7d8b0": [["current"], "/", ["accounts"], " current"],
-  "97c571f70aed6998": "Last reported",
-  "0f0acb687c7477c6": ["Unlocks ", ["time"]],
-  "5fa0a44d11531c75": "Unlock time unknown",
-  "4bf6211e5871f29b": ["Refills ", ["time"]],
   "6bbf019322d4310a": "$0 cap",
-  "bb6aa9672acc773d": "Reset later than usual",
-  "864a3c4e018e6a72": "پایین",
-  "ee52e0a89639448b": "Over pace",
-  "5cbeab7bc06cd98b": "Unlocks",
   "9119efe941b9fc8c": "Locked",
   "57b9b005b24f55c5": "متن ساده",
   "d09775b3946ffc98": "Assembly",
@@ -6101,6 +6151,13 @@
   "9bd3a944bac22f40": "فوشیا",
   "4650289399883fd1": "صورتی",
   "24ad1d8afab5ea75": "رز",
+  "59ca3b2b117d0f54": "Work",
+  "afbbef0baf3004c3": "کد",
+  "24d6ed67b6dcbe09": "فایل‌ها",
+  "a3a314ba1c5a1eb1": "وضعیت",
+  "ef680014dbe0b225": "Objects",
+  "09836b4f20f745f2": "Places",
+  "fa2be7d39b4fcad2": "Work and tech",
   "7a50043b4414337b": "کامپیوتر",
   "196f10d90dcf0729": "ابزار",
   "ae6274867c074936": "موشک",
@@ -6116,8 +6173,10 @@
   "14c2106d90e10d76": "ابر",
   "8660908b4c4be271": "پکیج",
   "3bd49cfd79716c62": "کتاب های",
+  "f98a3eced4876b0c": "Fun and life",
   "c8736e3e59638471": "لوله آزمایش",
   "64aa2aea38f44e73": "قفل",
+  "a20c235845dc6f7e": "Ideas and status",
   "ffcd3b68b4fe0b17": "بازی",
   "2a76ba4c4696a120": "موسیقی",
   "84523e4bc89b6c95": "فیلم",
@@ -7901,6 +7960,7 @@
   "d5c00487eb087c4c": ["بازسازی عناوین (", ["count"], ")"],
   "b94750dcbef2bb4d": ["Unpin (", ["count"], ")"],
   "652b166e9c350086": "در انتظار تأیید",
+  "4b4347a583a51a97": "Needs you",
   "1fa6718f54a57470": "در انتظار ورودی",
   "058666c8064ee0d4": "Guest Request",
   "81637e5d81ca080e": "اتصال",
@@ -8019,13 +8079,14 @@
   "1f5e04895bb5ed00": ["گفتگو ، ", ["title"]],
   "109d9b2e249f0b3b": "Some threads could not be updated",
   "69b4919df47f81df": "Check the connection and try again.",
-  "e383e5fef833243b": "Rename group",
+  "8e13d7c081a05ceb": "Edit group",
   "016a8894ec3445da": "Ungroup threads",
   "3f6d72fd4277b411": "Add to group",
   "1d712cbfb1c36bc6": "Group name",
   "ab72d114d0d156a9": "ذخیره",
   "17a26127d9e6c769": "Create group",
   "b1d47cb8da547ee1": "Threads stay in their current lists.",
+  "4ee6b4e9f9d6e111": "Change the group's name, icon, and color.",
   "91dd9851247de1ac": "this environment",
   "02158996aa76f7f1": "در حال جستجو…",
   "4fb8f22ba6bb3b31": "جستجوی  ناموفق بود",
@@ -8963,7 +9024,6 @@
   "8df2dbefb38f01e9": "تنظیم  ذخیره نشد",
   "98fbae839ccbf26f": ["در ", ["label"], " ذخیره نشد: ", ["error"]],
   "b17960a16cc445b4": "ذخیره انجام نشد. دوباره وصل شوید و دوباره ذخیره کنید.",
-  "917a4fde1c0f4874": "سرورهای قدیمی را برای ذخیره این تنظیم به روز کنید.",
   "80d6f348b2263cd0": "تنظیم  در برخی از محیط ها ذخیره شده است",
   "e75521c17d51ef09": ["در ", ["environments"], " ذخیره شده است."],
   "5ddd22b70b76ed3e": "Open in side panel",
@@ -9710,6 +9770,7 @@
     }
   ],
   "1b1131295f62c44c": "Provider process is gone. Interrupt or restart the child thread to respond.",
+  "9aea90dd2673afd1": "Resize command output",
   "410ca2b79a82f31f": [
     "Couldn't load output: ",
     {
@@ -10279,8 +10340,8 @@
   "06eaa31e4413f4f0": "گفتگو والد را باز کنید",
   "54667f9a590bed16": "پیچ های زودتر را بارگیری کنید",
   "95e434270986b514": "در حال بارگیری نوبت های قبلی…",
-  "d4f75b155683fe16": "Loading skipped turns…",
-  "d97ed11658559960": "Load skipped turns",
+  "f2e105ed82b1ed6f": "Loading skipped items…",
+  "6b499328e2821246": "Load skipped items",
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " tokens"],
   "be8f34b3eb795bd9": "Couldn't load work. Click to retry.",
   "af6bc7ae73374c91": "Loading work history",
@@ -10615,6 +10676,7 @@
   "aae1e87a3919b642": "It may be short on memory. Force stop kills its processes.",
   "e9d48e7c2bae2f68": "Force stopping...",
   "b9a547b1936fb658": "Force stop",
+  "b1ce6149856a7fd3": "Waiting on you",
   "3ec95125ff90f5aa": [
     "Waiting · ",
     {
@@ -11545,7 +11607,7 @@
   "782f53e41d8cb118": "دسترسی کامل",
   "6420d1b544e25bc0": "دستورات و ویرایش‌ها را بدون درخواست مجاز کنید.",
   "f3e628efe079a3fc": [["organization"], " limits threads to ", ["mode"], "."],
-  "cbe29abb29b7b6e7": "Environment and worktree",
+  "d7cb45af5c78b157": "Local checkout or worktree",
   "4a5b2fa42b4f00e5": "Branch and pull request",
   "aa3c0b142e86e0b7": "تغییرات",
   "89b47ad6c14843e3": "Servers",
@@ -15767,6 +15829,9 @@
     ]
   ],
   "095a31bac63ac346": "نمی تواند درخواست ادغام گفتگو را به روز کند",
+  "9ac86d9a92dfda2c": "current",
+  "bbfee7d6375fc94b": [["position"], " of ", ["count"]],
+  "f52752fa2ecef485": "جریان",
   "8ea93270a64cab1d": "جستجوی محتویات پروژه…",
   "3a69e037cacc240b": ["محتویات فایل را در ", ["project"], " جستجو کنید"],
   "add8167a1410648f": "کیس کبریت",
@@ -16688,6 +16753,8 @@
   "6d8afa770f773281": "Add direct route",
   "cc02b788b6488cf4": "Turn on Network access to detect Tailscale.",
   "0c2a66276421595f": "Tailscale را برای تنظیم دسترسی HTTPS از طریق MagicDNS راه اندازی کنید.",
+  "7435b85fbb6eabfe": ["Downloading update ", ["version"]],
+  "ebe3d7c09c1fc470": ["Update ", ["version"], " downloaded"],
   "9cbd84a5ede57a8d": "میزبان  SSH یا نام مستعار مورد نیاز است.",
   "f3e39020b6a86231": "پورت  SSH باید بین 1 تا 65535 باشد.",
   "55db22de95835682": "Enter یک میزبان پشتیبان.",
@@ -17621,6 +17688,8 @@
   "2f33fd4ba878579a": "Queue: Send First Queued Message",
   "f86dc7ceaa1160a9": "ویرایش آخرین پیام در صف",
   "10f133661b6c6ca9": "Copy Link: Right Panel or Thread",
+  "a18ad75272919742": "Recent Threads: Next",
+  "ce5ca2a15e248983": "Recent Threads: Previous",
   "7becdc6f3255bcdb": "نمایش یا پنهان کردن نوار کناری",
   "1f7a97cb2d7aeefd": "رفتن به عقب",
   "c772c85d5f2f8eea": "رفتن به جلو",
@@ -17672,6 +17741,7 @@
   "7e162f5e585f704e": "گفتگو: توقف",
   "fc6b079f314157b8": "گفتگو: قبلی",
   "1c49865d3474a6fc": "گفتگو: بعدی",
+  "30d79ff11cedf981": "Thread: Toggle Read/Unread",
   "f3d8f81de0f3f663": "گفتگو: علامت‌گذاری به‌عنوان تکمیل‌شده",
   "81af34b9e2bb4ed7": "گفتگو: سنجاق کردن",
   "33f48a29f21532b7": "Thread: Pop Out into Window",
@@ -17748,6 +17818,8 @@
   "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
   "163de303cac06994": "In the sidebar, choose Add to group… or Move to group… (under Organize if shown). Forks and agent-started threads join automatically. Subagents stay separate.",
   "2f50aa20dc2b1bf0": "Thread groups",
+  "ce10c93218c1a0df": "Tint a thread group and its threads with the group's icon color.",
+  "76d55f86413808ad": "Group color background",
   "d15c3375b72fa1de": "Show folder threads on two lines: the title, then the items you place on the sidebar thread card in Appearance.",
   "6601877529f4e924": "Two-line folder rows",
   "4d8fc9313e363b2d": "Open a thread in its own window, from its title or right-click menu.",
@@ -18169,6 +18241,8 @@
   "b4325276a4aec612": "جستجوی فایل های تصویری…",
   "9818db0d6372ba41": "نوع آیکون",
   "f81f2c8c3965f135": "رنگ نماد",
+  "99787fcc8906b220": "Emoji",
+  "9f218771174cc38d": "مونوگرام",
   "da3bebd127e59f24": "جستجوی نمادهای Lucide",
   "63863985398eafbb": "همه نمادهای Lucide را جستجو کنید",
   "226f216d4807b637": "ایموجی سفارشی",
@@ -18513,7 +18587,8 @@
   "0cd1d572e8d4d0de": "Additional CLI arguments passed to pi --mode rpc on session start.",
   "5de5b5e2925cbf52": "Scoped to one repository, project, or workspace. Create it in that item's Bitbucket settings.",
   "9e5b039959e38eb3": "With an API token instead of an access token.",
-  "cdeb60d92a16086a": "Reaches every repository your Atlassian account can. Give it read and write access to repositories and pull requests, plus read:user:bitbucket and read:workspace:bitbucket.",
+  "6a1b4100eb1d93cb": "Reaches every repository your Atlassian account can.",
+  "f747f15315fb3022": "Create an API token",
   "733db4a56e82c7a4": "A git.cafe token, used before CAFE_TOKEN and the cafe login, so GitCafe works without the CLI signed in.",
   "cac6fd72a138de86": "e.g. --chrome",
   "517b443f80c8d58e": "e.g. 300000",
@@ -18573,6 +18648,8 @@
   "9445febcf106dd58": "این نمونه ارائه دهنده دیگر در این دستگاه موجود نیست.",
   "414fa5c5df73621c": "هیچ ارائه دهنده ای پیکربندی نشده است.",
   "caba0d2991f8a230": "پیشرفته",
+  "f1dda22dd1fee9bf": "Install newer provider CLIs when no agent is working. Needs provider update checks; pinned or manually installed CLIs are left alone.",
+  "43ce31475247915b": "Automatically update provider CLIs",
   "f3198ade4e95d5ae": "This interval is configured here, then the shared Background activity policy decides whether provider probes may run when the timer fires. Custom intervals appear as Advanced in Maintenance settings.",
   "77332cc497e36943": "وضعیت، نسخه‌ها و مدل‌های ارائه‌دهنده را در پس‌زمینه تازه‌سازی کنید. برای غیرفعال کردن، روی 0 تنظیم کنید.",
   "8bd77566bf8f48bb": "Reset provider health check interval to default",
@@ -19115,6 +19192,7 @@
   "b0526919863fa87e": "کار برنامه ریزی شده به روز رسانی نشد",
   "1c4e8f979f5fe1f0": "گوش دادن",
   "ee29435a561b86a5": "زمان‌بندی نشده",
+  "7434809c62781474": "در صف",
   "9eef6c4b1c023fee": [["title"], " را فعال کنید"],
   "8e922e5211799412": ["اقدامات  برای ", ["title"]],
   "8b56e0605e19e3dc": "Scheduled run",
@@ -19171,6 +19249,7 @@
   "54a91ff60df73f67": "اجرا در محیط",
   "38a217dd7e45602f": "محیط در دسترس نیست",
   "7fb7c49543b38696": "به عنوان مثال مشکلات Sentry را بررسی کنید",
+  "bbf04c5214fca9bb": "Delivery",
   "fcc3128b08de70fe": "یک پروژه را انتخاب کنید",
   "855b8ea5de8616f2": "پرداخت path",
   "86d681e02962bb29": "دستور",
@@ -19499,6 +19578,7 @@
   "606a5e428d8689d7": "رفتار پیگیری",
   "a31a6194d7041928": "Open subagents and side chats in",
   "9ef3a733ac26bb62": "Tool calls in chat",
+  "025dcc42eb22e58a": "Open threads at your last message",
   "a9790e6e86fd66cb": "Screen reader announcements",
   "b885cead8901c361": "Screen reader window title",
   "6e01051c277edcf0": "پاسخ جریان",
@@ -19587,6 +19667,9 @@
   "18b71ad624469523": "Reset where subagents and side chats open to default",
   "8467ff4782eb3d00": "Side panel",
   "2843b5e02c1d158e": "Main view",
+  "3b2d9ef9d4799c03": "Opening threads",
+  "a4b4399b75cd2179": "Show your last message at the top with the reply below it, instead of jumping to the end.",
+  "1b8cfc667adcf52e": "Reset open threads at your last message to default",
   "67ade6d93560c517": "Screen reader",
   "f81a46ae2bdf1781": "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.",
   "d9507e2ba61f5d8a": "Reset tool calls in chat to default",
@@ -19933,6 +20016,7 @@
   "53943fffe1a49f5a": "Drop an item here to hide it.",
   "a6fdb122dbfc803d": "space",
   "fa7abddc6635a0c7": "پیش نمایش",
+  "6e2bc642c17e5d14": "Remove icon",
   "25432b92f63341de": "Randomize",
   "819b8358f449c6c2": "Row height",
   "c29d5f2a4c4e6870": "Add Simlock host",
@@ -21055,6 +21139,7 @@
   "969c6dfdfacd5f51": "نیاز به توجه دارد",
   "7acaee18e3a7470e": [["provider"], " needs a sign-in"],
   "30a9a76e5bc07697": ["Failed to start in ", ["provider"]],
+  "87fb3f6be3f8e816": ["Revoke approval for ", ["tool"]],
   "50c4ca8304c74866": ["Couldn't remove ", ["server"]],
   "e63d54d19bfab6c5": ["Removed ", ["server"]],
   "961326a902d7b9df": ["Remove ", ["server"], " from T3 Code"],
@@ -21502,8 +21587,10 @@
   "cac7d70a0cd22347": "hide fold running monitoring threads inbox sidebar shelf",
   "743dda5e37bdd614": "beta folders project tree classic sidebar",
   "5e44213d3518a6cd": "beta group related threads sidebar machines add to group move to group organize by topic projects forks subagents",
+  "0fe6e693462795bc": "beta thread group tint colour background highlight sidebar",
   "43eeee8c6cc810b8": "beta boring sidebar folder rows multiline branch pull request details",
   "0419a86dcbff1088": "beta popout pop out detach floating standalone thread window",
+  "e49e4b1059a2797c": "scroll position anchor jump bottom end last message reply start reading",
   "87826b0c9c56666e": "hide tool calls commands edits searches work log activity quiet chat zen final answers only",
   "c5fe746ec731243f": "accessibility a11y screen reader nvda jaws voiceover orca narrator speech announce read aloud messages activity steps",
   "6a6e92b79568d715": "accessibility a11y screen reader nvda jaws voiceover orca narrator window title tab title alt tab taskbar thread status order working approval",
@@ -21787,16 +21874,7 @@
   "a39800db88f2d5c6": ["تنظیمات پروژه  برای ", ["project"]],
   "e2d530b6975f1016": "اطلاعیه به‌روزرسانی ارائه‌دهنده را رد کنید",
   "3cef7762c22f5fb1": "تا زمانی که وضعیت ارائه دهنده تغییر نکند رد کنید",
-  "079c938b15263152": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["shown"], " thread with a pull request"],
-        "other": [["shown"], " threads with a pull request"]
-      }
-    ]
-  ],
+  "5ca008b1629ffacb": ["Pull requests: ", ["count"]],
   "0d3c18666db35887": ["Group actions for ", ["name"]],
   "9440a93941cd8f94": "Setting up",
   "9d97a7f9e1151ede": "هدف",
@@ -21804,11 +21882,14 @@
   "9842880493c5d4b3": "در انتظار",
   "4e36ecfa529e06a6": "تایید",
   "853f8ef3cf7eddc8": "ورودی",
+  "2b33fbdee40824e8": "Needs you",
   "6a2627f2d443b9d1": "درخواست",
   "4e2cda7e59c8b279": "محدود",
   "f2c2d92538d121a6": "ناموفق بود",
   "615d2fdc0a93bb24": "بیدار شد",
   "3289313a9cc92802": "انجام شد",
+  "1def7da6605df6de": "Recent threads",
+  "8e36744e6d4d7f62": "Release to open",
   "fff4e0dabbb7668d": "New thread in group",
   "e63f39d2dec63ede": "Unpin group",
   "9f574222c0dc9b59": "Pin group",
@@ -21816,7 +21897,7 @@
   "dd34a9899eea60c4": "Settle group",
   "1a6b9a352e22522d": "Wake group",
   "4f6d4b853f5e7adc": "Snooze group",
-  "9061c9db0c7c9863": "Rename group",
+  "69d1141bccec3edb": "Edit group",
   "67f766e89d72d0c8": "Ungroup threads",
   "689aaab6a2ebc383": ["گفتگو جدید (", ["shortcut"], ")"],
   "ec7b0cdfbad3781b": "Recent searches",
@@ -21858,7 +21939,6 @@
       }
     ]
   ],
-  "4eee0e126aaba815": "رد کردن اعلان Woke",
   "2e39e8c8279662d7": "اکنون گفتگو را بیدار کنید",
   "a8f30f631e2b010e": "Waiting to sync with its environment",
   "374dac09151d4578": "در انتظار",
@@ -21880,7 +21960,6 @@
   "b0b811c800c8af57": "گفتگو را باز کنید",
   "4851fe12e61ec84b": "رد کردن اعلان Woke",
   "4fca00950ff1db87": "در حال بازسازی عنوان",
-  "6bf3499c98fc67f2": "بیدار شد",
   "467c8192b9726ba6": "گفتگو را حل کنید",
   "9e8470dfcf1004d6": "حل کردن گفتگو",
   "a50ebf873ed7e8af": [
@@ -22370,9 +22449,6 @@
   "642b2fc0473884a4": "Reads its conversation history, and its sign-in to ask Google for your limits.",
   "c28218a21b0c1bc4": "Asks Grok Build for your account's usage, using the API key you gave T3 Code.",
   "dd05e52097323d6a": "Reads its session history.",
-  "8f9fffc1bb483d73": [["count"], " machines"],
-  "194095a54a185d97": ["Latest from ", ["machine"]],
-  "70fa821e7d835c51": "بازنشانی اعتبار",
   "7c9ec5cf59c9dbda": "جلوتر از سرعت: خرج کردن سریعتر از سپری شدن پنجره",
   "5c8b7faca2aff2b3": "همگام با پنجره",
   "3ea87db0d6b77043": "کم سرعت: فضای سر برای بقیه پنجره باقی مانده است",
@@ -22418,8 +22494,43 @@
   "59e6cdf357f52c19": "خط جایی است که حتی خرج کردن هم می شود.",
   "82f94ffdb2c10992": "از اعتبار بازنشانی استفاده کنید؟",
   "2ddc8e12899a5f25": "از اعتبار استفاده کنید",
+  "21fbd82ecb2862c7": "برنامه",
+  "542b6cc324265cb6": "از طریق",
+  "d842db45f35ec58e": "بازنشانی می شود",
+  "e686e0ac1986b577": "Even pace",
+  "4817dcff4ca87b3a": [["elapsed"], "% used by now"],
+  "9915572f1f5d2fac": [["timeLeft"], "% left by now"],
+  "1c882890d60a10ff": "بازیابی می کند",
+  "978ddc74c8ebe025": ["+", ["percent"], "% of pool"],
+  "1d276746d73a51bd": "Using reset credit…",
+  "aaece382549a115a": [["name"], ": ", ["used"], "% used"],
+  "06ec0d8964fa64d8": [["name"], ": ", ["remaining"], "% left"],
+  "a8a79aa2f38c0d46": "بخش",
   "809a44f7d19a7a67": "مدیریت استفاده",
+  "8df7cab528d61531": "used",
+  "a00e74aaa421c524": "سمت چپ",
+  "79dc57b3b1a40f91": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": [
+        "↻ +",
+        {
+          "i": 2,
+          "v": "v"
+        },
+        "%"
+      ]
+    },
+    " ",
+    "in ",
+    {
+      "i": 3,
+      "v": "v"
+    }
+  ],
   "2bebb2c9c65ced7b": "T3 Code cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.",
+  "8bd6f07136317c8f": "هیچ ارائه دهنده ای در محیط های انتخابی محدودیت های اشتراک را گزارش نمی کند.",
   "d57eef71f53204b9": "هزینه",
   "794c799ae95f95cd": "بی قیمت",
   "f22f04439026c7a9": "توکن های",
@@ -22461,6 +22572,7 @@
   "956bbf714c7aa12a": "استفاده از تازه کردن",
   "d2da9b34a4ad54f6": "Connect an environment to see limits.",
   "7c77c69eb7aa0d05": "یک محیط را برای مشاهده استفاده وصل کنید.",
+  "748868c96e771b99": "یک محیط را برای دیدن محدودیت ها انتخاب کنید.",
   "9f69134e21a5865e": "یک محیط را برای مشاهده استفاده انتخاب کنید.",
   "451292eabe8e5d5a": [["environment"], ": ", ["error"]],
   "fb8d1b27c581abb5": [

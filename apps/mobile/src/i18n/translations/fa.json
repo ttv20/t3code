@@ -79,7 +79,11 @@
   "35325225704f953e": "پیوست ناموفق را دوباره امتحان کنید یا حذف کنید",
   "3b7e9f240a52a34f": "This server does not support image uploads.",
   "e2255e49d1938b75": "این سرور از پیوست های فایل پشتیبانی نمی کند.",
+  "f18e7c514079a1a3": "Tap for a photo or hold to record video with sound",
   "56ef974c72b05473": "Take Photo",
+  "140118abcfb24271": "Recording video",
+  "551ac50634a4b00e": "Record video",
+  "3191668c53a48a74": "Stop recording video",
   "a8f24103897e078c": ["می‌توانید حداکثر پیوست‌های ", ["max"], " را در هر پیام پیوست کنید."],
   "3c3a60f7ed588826": "This recording couldn’t be read. Try recording again.",
   "b25c8e5689b78802": "Audio",
@@ -142,6 +146,7 @@
   "3b4425712658dc07": "Allow T3 Code to add photos in Settings.",
   "2d73953823ca7484": [["position"], " از ", ["total"]],
   "8250168b4848d840": "دسترسی به دوربین  مورد نیاز است",
+  "48a6fa34da982072": "Allow microphone access in Settings to record video with sound.",
   "9d66c6d090b00f0d": "دسترسی به دوربین  برای این برنامه رد شد. تنظیمات را باز کنید تا فعال شود.",
   "82d9625338708d43": "تنظیمات را باز کنید",
   "b3e9819921187846": "Could not open the camera.",
@@ -721,6 +726,7 @@
   "7ca97056e5a14fad": "آفلاین",
   "eaea9892f463184a": "تایید",
   "6e1d559a3856612e": "ورودی",
+  "3e1325a7c4923f84": "Needs you",
   "9c1bd163f5d267d7": "درخواست",
   "a7c7e020c4e22e3b": "Setting up",
   "a64bf8a49e0b84ca": "کار می کند",
@@ -2797,6 +2803,9 @@
   "4f45df35356752d3": "پیام شما فوراً به نماینده می رسد و آنچه را که روی آن کار می کند تغییر می دهد.",
   "c6b68b5251170cac": "در حالی که عامل در حال اجرا است",
   "d0d51de28c6c1199": "Long-press on send, which uses the other option once, is not available yet.",
+  "3b2d9ef9d4799c03": "Opening threads",
+  "025dcc42eb22e58a": "Open threads at your last message",
+  "a4b4399b75cd2179": "Show your last message at the top with the reply below it, instead of jumping to the end.",
   "509a461bc24d0107": "پیوست های",
   "291741e84bb0c0fd": "Resize image attachments",
   "602d54948e55dfc7": "Scale attached images to at most 2000px on the longest edge. Turn off to keep original dimensions up to 10 MB; some providers reject oversized images in long threads.",
@@ -2904,6 +2913,7 @@
   "fd18f42dccbb6610": "وظیفه حذف شود؟",
   "323911d52a848a99": "کار برنامه ریزی شده جدید",
   "151c342d587d346a": "این وظیفه دیگر وجود ندارد.",
+  "bbf04c5214fca9bb": "Delivery",
   "acd51e3666266cfb": "مدل را انتخاب کنید",
   "a24d19fb446705f6": "هیچ مدلی در دسترس نیست",
   "cc10e21581cfcf1b": "محدودیت سنی نامعتبر است",
@@ -3090,6 +3100,8 @@
   "330452831840724c": "در سراسر محیط ها",
   "3a974b8cdd5bd597": "پیش‌فرض‌های تنظیم خودکار  متفاوت است",
   "5c596848e31e0797": "پیش فرض های تسویه خودکار را اعمال کنید",
+  "c3634a39f8c033a6": "لغو",
+  "fffe0c4762768026": "همه را بازنشانی کنید",
   "e2c145d54ad3df58": "اعتبار عامل را هنگام ادغام حذف کنید",
   "a3fb8ed4e97fd182": "Remove recognized agent credits from merge and squash messages on hosts that support it, keeping human co-authors. Includes auto-merge. Excludes merge queues, stack merges, and existing commits.",
   "35aeafc51ae40ad1": "شاخه پیش فرض",
@@ -3791,6 +3803,7 @@
   "9291d0f6e8eeb956": "کتابخانه عکس",
   "bff221736dc3a885": "فایل ها را انتخاب کنید",
   "cfa7bb72203c70a8": "پیوست را اضافه کنید",
+  "d6515e16e908a762": "Take Photo or Video",
   "a1aa5adb2216d8b8": ["Approval from ", ["title"]],
   "fe3bfcfb45f5b2b3": "نحوه ارسال این پیام را انتخاب کنید",
   "a412efdadf33bfca": "This model accepts audio. You can turn on raw audio in Voice settings.",
@@ -3804,7 +3817,6 @@
   "63fb55da2b0d1aa9": "ویرایش پیام در صف",
   "13f7bdd4cffdd47c": "مدل  در دسترس نیست. تنظیمات مدل را باز کنید.",
   "d718fdf33b5ef28a": "Your next message starts a fresh session. The agent won't see earlier messages in this thread.",
-  "4fd2650e76e97386": "رونویسی",
   "771962ef67527f6f": "Space to use",
   "59d08d0655f9c685": "این اتصال نمی تواند این کار را کنترل کند. همچنان می توانید پیش نویس خود را ویرایش کنید.",
   "0fd616f271df36e3": "open",
@@ -4036,6 +4048,7 @@
   "c0ba1ec68e4e3faf": "فرمان",
   "56a4f42d7088ad75": "Monitor",
   "51501c6c2d5a471e": "Background task",
+  "5caab9cd43475707": ["Waiting on you · ", ["kind"]],
   "d5fc26bc0e251a53": "Nothing running in the background.",
   "52dc93a40982a2a0": "Could not update thread",
   "c5385a5c132bc69a": "Stop sharing?",
@@ -4837,10 +4850,12 @@
     ["organization"],
     "'s policy does not allow project worktree layout commands."
   ],
-  "7f077a6f7a5a8548": [
+  "b13dfb8a465528df": [
     "Prepare context while the agent works with ",
     ["providers"],
-    ". In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
+    ". For ",
+    ["openCode"],
+    ", changes apply the next time T3 Code starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
   ],
   "5d32a2f2dc3fa825": "Use default",
   "9166fb07e13f1ba7": "When you return",
@@ -5225,6 +5240,10 @@
   "ea21c65daf87e2cb": "Enter a name for this view.",
   "e904762129dd1de6": ["Use ", ["max"], " characters or fewer."],
   "171d2bd28d10fcc1": "A view with this name already exists.",
+  "cb6e80b32c4159b4": "افزودن به صف",
+  "a49146194dd37d55": "Waits for the current turn to finish, then starts a new turn.",
+  "db00c929f2ff47c0": "Steer or start",
+  "8f978068b714399f": "Steers the current turn when it can take new input. Otherwise works like Queue, which starts a new turn when the thread is idle.",
   "e72bf3694ce42fdd": "equals",
   "128f0ff976464016": "does not equal",
   "5b87f053a6eade85": "is one of",
@@ -6123,6 +6142,46 @@
       {
         "one": ["Tried to send ", ["count"], " message"],
         "other": ["Tried to send ", ["count"], " messages"]
+      }
+    ]
+  ],
+  "d181b3bad4079daa": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wrote ", ["count"], " T3 feedback report"],
+        "other": ["Wrote ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "e7c9da1231bedb7a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to write ", ["count"], " T3 feedback report"],
+        "other": ["Tried to write ", ["count"], " T3 feedback reports"]
+      }
+    ]
+  ],
+  "7691b8f075264bbf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched T3 tools ", ["count"], " time"],
+        "other": ["Searched T3 tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "8da6d26f2524bdc3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search T3 tools ", ["count"], " time"],
+        "other": ["Tried to search T3 tools ", ["count"], " times"]
       }
     ]
   ],
@@ -8267,6 +8326,8 @@
     "."
   ],
   "bea831d808c58a30": "Server update failed:",
+  "806f44c2bf6a1aa6": "T3 Code tools",
+  "4794fd5ae2302a97": [["count"], " always allowed"],
   "7d58eea9b7b3617b": "نمی‌تواند داده‌های محیط را همگام‌سازی کند.",
   "1f18ce565b54190e": [
     [
@@ -8379,6 +8440,7 @@
   "d6e16bc660376879": ["Running · ", ["label"]],
   "82aeb2358dc16045": ["در انتظار ", ["groups"]],
   "1bd9dfcadea4c554": ["در حال اجرای ", ["groups"]],
+  "94d9357656f20c22": ["Waiting on you · ", ["tasks"]],
   "d0a56145cb89b208": "Waiting on a subagent",
   "b20c254fc4f4c948": "Running a subagent",
   "70e182db5b885c48": "Waiting on a command",
@@ -8433,6 +8495,7 @@
     ]
   ],
   "a413c99814db28ad": "Push hooks approval",
+  "c28f422543af48ca": "Always allow in this project",
   "a27e1df3756e7612": "Run this repository's push hooks?",
   "cd0fd292769f4198": "Hook file",
   "86fd5e56fce46f08": "Configured hook",
@@ -10349,6 +10412,34 @@
       }
     ]
   ],
+  "99d5c1ebf7b55fa5": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote T3 feedback",
+        "declined": "Declined to write T3 feedback",
+        "failed": "Failed to write T3 feedback",
+        "inProgress": "Writing T3 feedback",
+        "other": "Writing T3 feedback",
+        "stopped": "Stopped writing T3 feedback"
+      }
+    ]
+  ],
+  "0bbbf11cb77ddc50": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched T3 tools",
+        "declined": "Declined to search T3 tools",
+        "failed": "Failed to search T3 tools",
+        "inProgress": "Searching T3 tools",
+        "other": "Searching T3 tools",
+        "stopped": "Stopped searching T3 tools"
+      }
+    ]
+  ],
   "e9425ec49c42b470": "اندیشه",
   "547f96861c267f10": "فایل خواندنی",
   "7e2c9d593ebbeb07": [["path"], " +", ["count"], " more"],
@@ -10697,36 +10788,6 @@
   "83f1507db48c66df": "اکنون بازنشانی می‌شود",
   "39adbae8d6cc5a6e": ["تا ", ["duration"]],
   "ef8e07afd76da1f0": ["↻ ", ["duration"]],
-  "b3f11f03195b5d6b": "Weekly",
-  "e55b6868eba798d4": "جلسه",
-  "9cdef6d684681d39": "Monthly",
-  "bc16681dd895f297": [["ready"], " of ", ["total"], " ready now"],
-  "1d3c43da6f19c73b": "Refresh needed",
-  "e3850871b1b234e2": "Incomplete reading",
-  "fc18083961f52b71": "Some models available",
-  "2b6ecc8373491465": [["limit"], " limit reached"],
-  "9977241166f6d901": "Ready now",
-  "8d5e528dbc9f8bd6": [["percent"], "% locked"],
-  "6fbe3421e2527dd8": "Reset time unknown",
-  "c869bd16674a6906": [["ready"], " ready · ", ["blocked"], " blocked"],
-  "c56ece1ac6850be6": [["current"], " of ", ["accounts"], " reporting"],
-  "ee67c737bd70c2ea": [["ready"], "/", ["accounts"], " ready"],
-  "c89b3fb569acc63f": [["current"], " of ", ["accounts"], " current"],
-  "d6139ba34dc6f626": [["percent"], "% available"],
-  "ccef55b7b4072319": [["amount"], " of ", ["capacity"], " ", ["plan"], " equivalents"],
-  "de16fd676666f667": [["amount"], "× a full account"],
-  "306dd5e42c1a131d": "Weighted by plan",
-  "3072c40642c7d8b0": [["current"], "/", ["accounts"], " current"],
-  "97c571f70aed6998": "Last reported",
-  "0f0acb687c7477c6": ["Unlocks ", ["time"]],
-  "5fa0a44d11531c75": "Unlock time unknown",
-  "4bf6211e5871f29b": ["Refills ", ["time"]],
-  "6bbf019322d4310a": "$0 cap",
-  "bb6aa9672acc773d": "Reset later than usual",
-  "864a3c4e018e6a72": "پایین",
-  "ee52e0a89639448b": "Over pace",
-  "5cbeab7bc06cd98b": "Unlocks",
-  "9119efe941b9fc8c": "Locked",
   "816a5b426cba009e": "بایگانی",
   "16da8b4d8924a6a2": "چت",
   "e16a5f04ad34bea6": "کار برنامه ریزی شده را ویرایش کنید",
@@ -12609,6 +12670,7 @@
   ],
   "9a37cdfacc43fef7": [["subtitle"], " ", ["reason"]],
   "3df28e6504fad0c4": "از فیلتر بالا برای انتخاب یک محیط متصل استفاده کنید.",
+  "87fb3f6be3f8e816": ["Revoke approval for ", ["tool"]],
   "5debd2174f396089": "نسخهٔ محلی های پروژه منتخب از مقادیر مختلفی استفاده می کند",
   "2e07ac73a545eb58": "محیط های انتخاب شده از مقادیر متفاوتی استفاده می کنند",
   "3c65f5fcf5915911": "مخلوط",
@@ -13109,8 +13171,17 @@
   "7f26d39b2e4645a9": "در حال بارگذاری",
   "b655b62eded46c1a": "Could not load older threads. Retry",
   "aa485acaeb072b16": "بکشید تا دوباره ترتیب دهید، پین کنید یا تسویه کنید. وقتی رها می کنید تغییرات ذخیره می شود.",
-  "f23bdd9e60895d3b": ["عامل فرعی ", ["label"], " را باز کنید"],
+  "9a471246c0b75e69": "Subagents",
+  "a97a2bca7216d622": "Open approval",
+  "820ab9da43259b4a": "سوال باز",
   "c3ae82e703d6e80b": "Nothing running in the background.",
+  "ece450a743ee54dc": [
+    "Waiting on you · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "67fcf7c0cfe9aba4": "محدودیت های استفاده  در دسترس نیست",
   "a4e5eb542d6e1711": "پیوست کردن متن چسبانده شده",
   "84f52e0e6608a31c": ["Next send keeps all ", ["tokens"], " tokens of history"],
@@ -13364,6 +13435,7 @@
   "432b9348e3be0d06": "The server could not prepare triage.",
   "d709f5b9ca38b7d9": "Sending…",
   "55122b5dbc32e6d1": "کشف ارائه دهنده  ناموفق بود.",
+  "9aea90dd2673afd1": "Resize command output",
   "346e42415ac6d374": "خروجی قبلی نمایش داده نمی‌شود",
   "fcbb0fb807f28ffe": "نمایش حساب ارائه دهنده",
   "ee1504893044fff8": "Maximize thread",
@@ -13420,16 +13492,7 @@
       }
     ]
   ],
-  "079c938b15263152": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["shown"], " thread with a pull request"],
-        "other": [["shown"], " threads with a pull request"]
-      }
-    ]
-  ],
+  "5ca008b1629ffacb": ["Pull requests: ", ["count"]],
   "3e9a8eef15d24479": "Shows the group's threads.",
   "5de57696f3ecc2e5": "Hides the group's threads.",
   "2901319785f41e37": ["Discard ", ["title"]],
@@ -13591,29 +13654,134 @@
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "اجازه دهید",
   "25c7d7571a5d3ccf": "Don't allow",
-  "276acd81f29d4716": "Time elapsed",
-  "167d2f02c9a0f1d7": "Time left",
-  "bf936b6d699babfd": [["provider"], " · Schedule"],
-  "52e452daee895624": "برنامه",
-  "5eb8c8980296dbfb": "بعدی",
-  "1457610d73b621a6": "Assumes no further use",
-  "b1f90e0f1b4b84fc": "Pool average",
-  "380fb413605f5c81": "Find account",
+  "95937b8d260b6a03": [["timeLeft"], "% of the window left"],
   "94cdb67e3a37baf6": "نمایش جزئیات حساب",
-  "8f9fffc1bb483d73": [["count"], " machines"],
-  "194095a54a185d97": ["Latest from ", ["machine"]],
-  "ccb97879b506c43f": "No matching accounts",
-  "e8a75e18a8125e39": ["Show all ", ["count"], " accounts"],
-  "87d200a35fe8a47f": "Hide emails",
-  "1c398ff47bd0c86e": "Show emails",
-  "77b53011404ee47b": "Quota used",
-  "4dfd4d0da31e7372": "Quota left",
-  "b56f8aa608e67c48": "Reset time",
-  "ea9e126a6642207e": "Countdown",
+  "38d68ba0b865e92e": ["Segment ", ["index"], ", ", ["account"], ", ", ["used"], "% used"],
+  "97ae0f5d60afd341": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    "% used, ",
+    ["timeLeft"],
+    "% of the window left"
+  ],
+  "ab1e5c251a7e98be": [
+    "بخش  ",
+    ["index"],
+    "، ",
+    ["account"],
+    "، ",
+    ["remaining"],
+    "٪ باقی مانده است"
+  ],
+  "10dd7f02db88e9bd": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["remaining"],
+    "% left, ",
+    ["timeLeft"],
+    "% of the window left"
+  ],
+  "9bf9b364249a5911": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    "% used, ",
+    ["resetsIn"],
+    ", ",
+    [
+      "credits",
+      "plural",
+      {
+        "one": [["credits"], " reset credit banked"],
+        "other": [["credits"], " reset credits banked"]
+      }
+    ]
+  ],
+  "de9f2cc636afcbcc": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    "% used, ",
+    ["resetsIn"]
+  ],
+  "e5335fa1b7001d1d": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["used"],
+    "% used, ",
+    [
+      "credits",
+      "plural",
+      {
+        "one": [["credits"], " reset credit banked"],
+        "other": [["credits"], " reset credits banked"]
+      }
+    ]
+  ],
+  "4dc2eff55b627972": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["remaining"],
+    "% left, ",
+    ["resetsIn"],
+    ", ",
+    [
+      "credits",
+      "plural",
+      {
+        "one": [["credits"], " reset credit banked"],
+        "other": [["credits"], " reset credits banked"]
+      }
+    ]
+  ],
+  "b25a746a5575150c": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["remaining"],
+    "% left, ",
+    ["resetsIn"]
+  ],
+  "c305b8ae86a6c84e": [
+    "Segment ",
+    ["index"],
+    ", ",
+    ["account"],
+    ", ",
+    ["remaining"],
+    "% left, ",
+    [
+      "credits",
+      "plural",
+      {
+        "one": [["credits"], " reset credit banked"],
+        "other": [["credits"], " reset credits banked"]
+      }
+    ]
+  ],
   "d0fa717d49d42313": "ایمیل حساب کاربری را مخفی کنید",
   "9028c87074e02483": "ایمیل حساب را فاش کنید",
-  "82a7e6d3551f8e04": "Counted",
-  "56391cb324474b10": "Other reading",
   "ef6f24ec951d5f6b": [
     {
       "i": 1,
@@ -13638,6 +13806,38 @@
       "v": "v"
     },
     "% باقی مانده است"
+  ],
+  "1d5449700a1a967e": [
+    "Resets",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "e38451cf750023a4": [
+    "Even pace: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% used by now"
+  ],
+  "d0c561575b60fb4c": [
+    "Even pace: ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% left by now"
+  ],
+  "f0dc6d49a7bbbd01": [
+    "Restores ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% of the pool"
   ],
   "fd121a8a212b5242": "این اتصال نمی تواند حساب های ارائه دهنده را مدیریت کند.",
   "808c9b0a602e6e89": "Past 24 hours",

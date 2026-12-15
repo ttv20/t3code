@@ -36,8 +36,6 @@ import { pullRequestTarget, type PullRequestParams } from "./usePullRequestDiff"
 import { usePullRequestPermissions } from "./usePullRequestPermissions";
 import { pullRequestReviewKey } from "@t3tools/client-runtime/pull-request-review-drafts";
 
-import { m } from "../../i18n/messages";
-
 export function PullRequestDiscussionScreen({
   route,
 }: StaticScreenProps<PullRequestParams & { readonly discussionId: string }>) {
@@ -109,7 +107,7 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
       const cause = squashAtomCommandFailure(result);
       setError(
         cause instanceof Error
-          ? (errorDisplayMessage(cause, m) ?? cause.message)
+          ? (errorDisplayMessage(cause, messages) ?? cause.message)
           : gt`The provider could not complete this action.`,
       );
     }

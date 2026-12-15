@@ -1,4 +1,4 @@
-import * as messages from "~/i18n/messages";
+import { getMessages } from "gt-react";
 import { createUiMessageResolver } from "@t3tools/client-runtime/i18n";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
@@ -9,6 +9,11 @@ const { confirmMock, settingsMock, hydrateMock } = vi.hoisted(() => {
     settingsMock: { confirmTerminalClose: true },
     hydrateMock: vi.fn<() => Promise<void>>(),
   };
+});
+
+vi.mock(import("gt-react"), async (original) => {
+  const gt = await original();
+  return { ...gt, getMessages: vi.fn(gt.getMessages) };
 });
 
 vi.mock("~/hooks/useSettings", () => ({
@@ -24,7 +29,7 @@ import { confirmTerminalClose, isTerminalCloseConfirmPending } from "./terminalC
 
 describe("terminal close confirmation", () => {
   it("translates the question without translating the terminal name", async () => {
-    using _locale = vi.spyOn(messages, "m").mockImplementation(createUiMessageResolver("he"));
+    vi.mocked(getMessages).mockResolvedValueOnce(createUiMessageResolver("he"));
     confirmMock.mockResolvedValue(false);
     await confirmTerminalClose(["Settings עברית 123"], {} as Window);
     expect(confirmMock.mock.calls[0]?.[0].split("\n")[0]).toBe(

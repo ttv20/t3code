@@ -18,23 +18,25 @@ import { codeFenceRenderer } from "./codeBlockMarkdown";
 import { HighlightedCodeBlock } from "./HighlightedCodeBlock";
 import { MermaidCodeBlock } from "./MermaidCodeBlock";
 import type { SelectableMarkdownTextProps } from "./SelectableMarkdownText.types";
-import * as Dialog from "../components/ui/Dialog";
-import { Menu } from "../components/ui/Menu";
+
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
+import { Menu } from "../components/ui/Menu";
+import { inlineCodeFileLinkRegexFor } from "@t3tools/shared/markdownLinks";
+import { useEnrichedLinkVariants } from "./useEnrichedLinkVariants";
+import { useRetryingImageSource } from "./useRetryingImageSource";
+import * as Dialog from "../components/ui/Dialog";
+
 import { attachComposerContextClipboard } from "../lib/composerContextClipboard";
 import { notifyClipboardWriteStart } from "../lib/clipboardWriteObserver";
 import { writeCopiedSelectionComposerContext } from "./selectionCopyComposerContext";
 import { copyTextWithHaptic } from "../lib/copyTextWithHaptic";
 import type { HighlightScheme } from "../lib/highlights";
 import {
-  ENRICHED_INLINE_FILE_LINK_REGEX,
   enrichedLinkVariantPattern,
   enrichedModelDetails,
   enrichedModelReference,
   enrichedTextLinkRegex,
 } from "../lib/enrichedLinkPresentation";
-import { useEnrichedLinkVariants } from "./useEnrichedLinkVariants";
-import { useRetryingImageSource } from "./useRetryingImageSource";
 
 function enrichedStyle(
   style: SelectableMarkdownTextProps["textStyle"],
@@ -263,15 +265,16 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
     }),
     [gt],
   );
+  const { windowsDrivePaths } = props;
   const { markdown, fileHrefs } = useMemo(
     () =>
       prepareNativeMarkdown(
         props.markdown,
-        ENRICHED_INLINE_FILE_LINK_REGEX,
+        inlineCodeFileLinkRegexFor(windowsDrivePaths),
         fileEmbedLabel,
         mathEnabled,
       ),
-    [props.markdown, fileEmbedLabel, mathEnabled],
+    [props.markdown, fileEmbedLabel, mathEnabled, windowsDrivePaths],
   );
   const [parsedLinkUrls, setParsedLinkUrls] = useState<ReadonlyArray<string>>([]);
   const onLinksChange = (links: MarkdownLinkOccurrence[]) => {

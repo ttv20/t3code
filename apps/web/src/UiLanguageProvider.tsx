@@ -1,3 +1,4 @@
+import { useLocale } from "gt-react";
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 import {
   createUiTranslator,
@@ -11,13 +12,9 @@ import { UiLanguageContext } from "./i18n";
 
 /** Sets document direction too, so portals inherit the selected language and layout. */
 export function UiLanguageProvider({ children }: { children: ReactNode }) {
-  const language = useClientSettings((settings) => settings.interfaceLanguage);
+  const language = useLocale();
   const directionPreference = useClientSettings((settings) => settings.interfaceDirection);
-  const desktopLanguages = window.desktopBridge?.getPreferredSystemLanguages?.();
-  const locale = resolveUiLocale(
-    language,
-    desktopLanguages?.length ? desktopLanguages : navigator.languages,
-  );
+  const locale = resolveUiLocale("system", [language]);
   const direction = resolveUiDirection(locale, directionPreference);
   const value = { locale, direction, t: createUiTranslator(locale) };
 

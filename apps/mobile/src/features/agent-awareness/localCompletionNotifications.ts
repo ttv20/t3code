@@ -2,7 +2,7 @@ import type { NotificationRequestInput } from "expo-notifications";
 import { presentThreadShell } from "@t3tools/client-runtime/state/models";
 import { WORKING_EXIT_GRACE_MS } from "@t3tools/client-runtime/state/thread-inbox";
 import type { EnvironmentId, OrchestrationV2ThreadShell } from "@t3tools/contracts";
-import { resolveThreadListV2Status } from "../threads/threadListV2";
+import { resolveThreadListStatus } from "../threads/threadList";
 
 export interface LocalCompletionThread {
   readonly id: string;
@@ -215,7 +215,7 @@ export function localCompletionThread(
     completed:
       thread.latestRun?.status === "completed" &&
       thread.latestRun.completedAt !== null &&
-      resolveThreadListV2Status(thread) === "ready",
+      resolveThreadListStatus(thread) === "ready",
     quiet: raw.latestRunStopRequested === true || raw.archivedAt !== null || raw.deletedAt !== null,
   };
 }

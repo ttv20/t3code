@@ -16,7 +16,7 @@ import type {
 } from "@t3tools/contracts";
 import type { ComposerTriggerKind } from "@t3tools/shared/composerTrigger";
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
-import { msg, useMessages } from "gt-react-native";
+import { type M, msg, useMessages } from "gt-react-native";
 import { memo } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
 import { useUiLanguage } from "../../i18n";
@@ -126,10 +126,10 @@ const SKILL_SOURCE_SYMBOL_BY_KIND: Record<ProviderSkillSourceKind, AppSymbolName
   other: "cube",
 };
 
-function itemIcon(item: ComposerCommandItem): AppSymbolName | null {
+function itemIcon(item: ComposerCommandItem, m: M): AppSymbolName | null {
   switch (item.type) {
     case "pull-request":
-      return pullRequestStatus(item.pullRequest).icon;
+      return pullRequestStatus(item.pullRequest, m).icon;
     case "slash-command":
     case "provider-slash-command":
       return "terminal";
@@ -194,8 +194,9 @@ const CommandRow = memo(function CommandRow(props: {
   readonly isLast: boolean;
   readonly isSlashSkill: boolean;
 }) {
+  const m = useMessages();
   const { t: uiT } = useUiLanguage();
-  const iconName = itemIcon(props.item);
+  const iconName = itemIcon(props.item, m);
   const label =
     props.isSlashSkill && props.item.type === "skill"
       ? `${uiT("skill:")}${props.item.skill.name}`
@@ -239,7 +240,7 @@ const CommandRow = memo(function CommandRow(props: {
           size={14}
           tintColorClassName={
             props.item.type === "pull-request"
-              ? pullRequestStatus(props.item.pullRequest).tint
+              ? pullRequestStatus(props.item.pullRequest, m).tint
               : "accent-icon-subtle"
           }
           type="monochrome"

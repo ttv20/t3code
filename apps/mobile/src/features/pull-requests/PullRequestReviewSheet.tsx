@@ -30,9 +30,8 @@ import { usePullRequestCompletions } from "./usePullRequestCompletions";
 import { pullRequestTarget, type PullRequestParams } from "./usePullRequestDiff";
 import { usePullRequestPermissions } from "./usePullRequestPermissions";
 
-import { m as resolveMessage } from "../../i18n/messages";
-
 function useActionSubmission(params: PullRequestParams) {
+  const resolveMessage = useMessages();
   const navigation = useNavigation();
   const gt = useGT();
   const refreshDetail = useAtomRefresh(composerPullRequests.detail(pullRequestTarget(params)));
