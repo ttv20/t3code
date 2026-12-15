@@ -1,4 +1,5 @@
-import { FileFinder, type GrepResult } from "@ff-labs/fff-node";
+import * as NodeModule from "node:module";
+import type { FileFinder as FileFinderType, GrepResult } from "@ff-labs/fff-node";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { afterEach, expect, it } from "@effect/vitest";
 import * as HostProcess from "@t3tools/shared/HostProcess";
@@ -11,6 +12,11 @@ import { vi } from "vite-plus/test";
 
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import * as WorkspaceSearchIndex from "./WorkspaceSearchIndex.ts";
+
+// Spy on the same native module the server loads. Vite can give a static import a separate class.
+const { FileFinder } = NodeModule.createRequire(import.meta.url)(
+  "@ff-labs/fff-node",
+) as typeof import("@ff-labs/fff-node");
 
 const testLayer = VcsProcess.layer.pipe(Layer.provideMerge(NodeServices.layer));
 
@@ -126,11 +132,11 @@ it.live("answers content searches with git grep while a slow content index build
       }),
       watchAsync: async () => ({ ok: true as const, value: () => undefined }),
       grepAsync: grep,
-    } as unknown as FileFinder;
+    } as unknown as FileFinderType;
     const noPcreFinder = {
       ...finder,
       waitForIndexReady: vi.fn(async () => ({ ok: true as const, value: true })),
-    } as unknown as FileFinder;
+    } as unknown as FileFinderType;
     vi.spyOn(FileFinder, "create")
       .mockReturnValueOnce({ ok: true, value: finder })
       .mockReturnValueOnce({ ok: true, value: noPcreFinder })
