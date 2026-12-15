@@ -82,6 +82,7 @@ function makeFakeBrowserWindow() {
         onBeforeSendHeaders: vi.fn(),
       },
     },
+    ipc: { on: vi.fn() },
     copyImageAt: vi.fn(),
     focus: vi.fn(),
     isDestroyed: vi.fn(() => false),

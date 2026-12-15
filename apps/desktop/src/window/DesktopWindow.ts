@@ -52,6 +52,7 @@ import { m } from "../i18n/messages.ts";
 import * as DesktopRendererHistory from "../telemetry/DesktopRendererHistory.ts";
 import { makeAltMenuTap } from "./AltMenuTap.ts";
 import { makeQuitShortcutHandler } from "./QuitHold.ts";
+import { installRendererEditMenu, type EditMenuEntry } from "./RendererEditMenu.ts";
 import { copyContextMenuImage } from "./ContextMenuImage.ts";
 import { installMainWindowRemoteRequestHeaderPolicy } from "./RemoteRequestHeaders.ts";
 import { resolveSpellCheckerLanguages } from "./SpellCheckerLanguages.ts";
@@ -687,6 +688,8 @@ export const make = Effect.gen(function* () {
       }
     });
 
+    const showRendererEditMenu =
+      environment.platform === "win32" ? installRendererEditMenu(window.webContents) : undefined;
     const contextMenuContents = new WeakSet<Electron.WebContents>();
     const installContextMenu = (
       ownerWindow: Electron.BrowserWindow,
@@ -701,7 +704,7 @@ export const make = Effect.gen(function* () {
         // Right-clicking a guest may leave native editing roles targeting the host renderer.
         contents.focus();
 
-        const menuTemplate: Electron.MenuItemConstructorOptions[] = [];
+        const menuTemplate: EditMenuEntry[] = [];
 
         if (isBrowserContents) {
           menuTemplate.push(
@@ -793,6 +796,7 @@ export const make = Effect.gen(function* () {
           },
         );
 
+        if (contents === window.webContents && showRendererEditMenu?.(params, menuTemplate)) return;
         void runPromise(
           electronMenu.popupTemplate({
             window: ownerWindow,
