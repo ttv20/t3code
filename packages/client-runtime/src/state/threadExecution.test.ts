@@ -695,7 +695,15 @@ describe("presentPendingBackgroundWork", () => {
 
     expect(presentation).toEqual({
       title: "Waiting · Luna Window Properties",
-      items: [{ taskId: "luna", kind: "subagent", label: "Luna Window Properties", childThreadId }],
+      items: [
+        {
+          taskId: "luna",
+          kind: "subagent",
+          label: "Luna Window Properties",
+          childThreadId,
+          needsUserAction: false,
+        },
+      ],
       waiting: true,
     });
   });
