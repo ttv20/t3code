@@ -1309,6 +1309,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
           </View>
         </ComposerSurface>
         <ComposerStatus
+          model={currentModelSelection.model}
           environmentId={props.environmentId}
           threadRef={props.selectedThreadDetailRef}
           provider={selectedProviderStatus}

@@ -40,9 +40,9 @@ function UsageMeter({
 }) {
   const { t: uiT, locale } = useUiLanguage();
   const label =
-    window.kind === "session" && window.windowDurationMins === 300
+    driver !== "antigravity" && window.kind === "session" && window.windowDurationMins === 300
       ? uiT("5-hour quota")
-      : formatUiUsageWindowLabel(window.label, locale);
+      : formatUiUsageWindowLabel(window.label, locale, window.id);
   const highUsage = window.usedPercent > 80;
   const resetsIn = formatUiUsageReset(window, now, locale, compact);
   const compactLabel =
@@ -112,11 +112,13 @@ function UsageMeter({
 export function ComposerUsageIndicator({
   environmentId,
   provider,
+  model,
 }: {
   readonly environmentId: EnvironmentId;
   readonly provider: ServerProvider | null;
+  readonly model: string;
 }) {
-  const usage = resolveComposerUsageWindows(provider);
+  const usage = resolveComposerUsageWindows(provider, model);
   if (!provider?.usageLimits || !usage) return null;
   return (
     <ComposerUsagePanel

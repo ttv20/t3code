@@ -5051,6 +5051,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         {usageHost
           ? createPortal(
               <ComposerUsageIndicator
+                model={selectedModel}
                 environmentId={environmentId}
                 provider={selectedProviderStatus}
               />,

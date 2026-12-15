@@ -41,6 +41,7 @@ it("does not load a draft or queued creation before its delivered detail ref exi
   const props = {
     environmentId,
     provider: null,
+    model: "gpt-5",
     connected: true,
     hidden: false,
     onShowUsageLimits: () => {},

@@ -24,6 +24,14 @@ import { isLocalLoopbackHost, isWildcardHost } from "./hostClassification.ts";
 
 const MINUTE = 60_000;
 
+// A saved Antigravity default is an alias of the model advertised by this instance.
+export function antigravityModelPool(provider: Pick<ServerProvider, "models">, model: string) {
+  const slug = provider.models.find((entry) => entry.aliases?.includes(model))?.slug ?? model;
+  if (slug.startsWith("gemini-")) return "gemini";
+  if (/^(claude|gpt)-/.test(slug)) return "3p";
+  return undefined;
+}
+
 export function exhaustedUsageWindow(
   provider: ServerProvider | undefined,
   now: number,
@@ -49,17 +57,10 @@ export function exhaustedUsageWindow(
       return /^(auto|default|grok|composer)/.test(model) ? auto && api : api;
     }
     case "antigravity": {
-      // `agy usage` meters Gemini and Claude/GPT ("3p-") models in separate buckets.
-      // A saved default is an alias of the model the instance advertises as its default.
-      const slug = provider.models.find((entry) => entry.aliases?.includes(model))?.slug ?? model;
-      const family = slug.match(/^(gemini|claude|gpt)-/)?.[1];
+      const modelPool = antigravityModelPool(provider, model);
       return exhausted.find((window) => {
         const pool = window.id.match(/^(gemini|3p)-/)?.[1];
-        return (
-          pool === undefined ||
-          family === undefined ||
-          (pool === "gemini") === (family === "gemini")
-        );
+        return pool === undefined || modelPool === undefined || pool === modelPool;
       });
     }
     case "codex": {

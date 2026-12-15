@@ -46,6 +46,7 @@ export function ComposerStatus(props: {
   readonly environmentId: EnvironmentId;
   readonly threadRef: ScopedThreadRef | null;
   readonly provider: ServerProvider | null;
+  readonly model: string;
   readonly connected: boolean;
   readonly hidden: boolean;
   readonly onShowUsageLimits: () => void;
@@ -68,7 +69,7 @@ export function ComposerStatus(props: {
       providerThread,
     );
   }, [projection]);
-  const usage = resolveComposerUsageWindows(props.provider);
+  const usage = resolveComposerUsageWindows(props.provider, props.model);
   const environments = useMemo(() => new Set([props.environmentId]), [props.environmentId]);
   const refresh = useRefreshLimits(
     environments,
@@ -117,7 +118,7 @@ export function ComposerStatus(props: {
               ? "5h"
               : window.windowDurationMins === 10_080
                 ? "7d"
-                : formatUiUsageWindowLabel(window.label, locale);
+                : formatUiUsageWindowLabel(window.label, locale, window.id);
           const reset = formatUiUsageReset(window, now, locale, true);
           return (
             <Pressable
@@ -129,7 +130,7 @@ export function ComposerStatus(props: {
             >
               <Text className="text-3xs text-foreground-muted">{label}</Text>
               <UsageBar
-                label={formatUiUsageWindowLabel(window.label, locale)}
+                label={formatUiUsageWindowLabel(window.label, locale, window.id)}
                 percent={window.usedPercent}
               />
               <Text className="text-3xs tabular-nums text-foreground-muted">
