@@ -170,7 +170,7 @@ function WorkspaceAppBarView(props: WorkspaceAppBarProps) {
     </AndroidAnchoredMenu>
   ) : null;
   return (
-    <View className="bg-header" style={{ paddingTop, paddingBottom }}>
+    <View className="bg-header" style={{ direction, paddingTop, paddingBottom }}>
       {searching ? (
         <View
           className="flex-row items-center gap-1"
@@ -232,7 +232,7 @@ function WorkspaceAppBarView(props: WorkspaceAppBarProps) {
               onPress={search.onOpen}
               className="absolute"
               style={{
-                right: ACTION_END_INSET + ACTION_SIZE,
+                end: ACTION_END_INSET + ACTION_SIZE,
                 top: (height - ACTION_SIZE) / 2,
                 width: ACTION_SIZE,
                 height: ACTION_SIZE,
@@ -242,7 +242,7 @@ function WorkspaceAppBarView(props: WorkspaceAppBarProps) {
           {filter ? (
             <View
               className="absolute"
-              style={{ right: ACTION_END_INSET, top: (height - ACTION_SIZE) / 2 }}
+              style={{ end: ACTION_END_INSET, top: (height - ACTION_SIZE) / 2 }}
             >
               {filterMenu}
             </View>
