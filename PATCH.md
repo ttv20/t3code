@@ -9,6 +9,8 @@ Each release also attaches `t3-<version>-linux-x64.tgz` for direct npm or Bun in
 
 Before pushing a release, update the Hebrew highlights in `.github/fork-release-notes.md` and set its `since` marker to the latest published tag. The desktop updater reads the summary above GitHub's collapsed `Full changelog` block. The build falls back to highlights from the current comparison if the marker is stale.
 
+For a signed Android-only release, start the pushed tip's commit subject with `release(android):`. The fork workflow uses the same Android version counter and signing key, and publishes an `android-v…` prerelease so desktop and server updates stay on the latest full release. Normal pushes and manual runs still build all clients.
+
 ## In-app server updates
 
 - Upstream's sidebar **Update everything** popup is retained. Its standalone-server publication check uses this fork's GitHub release assets instead of upstream npm, refreshing every five minutes. It updates providers first, remote servers next, and the local desktop app last. Track switching also resolves releases from this fork. A cross-track switch stays blocked when a target release does not supply the database migration compatibility metadata.

@@ -16,13 +16,12 @@ concurrency:
 
 jobs:
   build_linux_x64:
-    if: github.repository == 'ttv20/t3code'
+    if: github.repository == 'ttv20/t3code' && !startsWith(github.event.head_commit.message, 'release(android):')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     outputs:
       version: ${{ steps.release.outputs.version }}
       tag: ${{ steps.release.outputs.tag }}
-      android_version_code: ${{ steps.release.outputs.android_version_code }}
       ref: ${{ github.sha }}
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
@@ -48,8 +47,6 @@ jobs:
           version="${version}-nightly.$(date -u +%Y%m%d).${GITHUB_RUN_NUMBER}"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
-          # Published APKs must also upgrade locally tested builds of this app.
-          echo "android_version_code=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
 
       - name: Stamp release version
         run: node scripts/update-release-package-versions.ts "${{ steps.release.outputs.version }}"
@@ -325,14 +322,17 @@ jobs:
   android:
     name: Android APK
     needs: [build_linux_x64]
-    if: ${{ !cancelled() && needs.build_linux_x64.result == 'success' }}
+    if: >-
+      !cancelled() && github.repository == 'ttv20/t3code' &&
+      (needs.build_linux_x64.result == 'success' ||
+       (needs.build_linux_x64.result == 'skipped' && startsWith(github.event.head_commit.message, 'release(android):')))
     uses: ./.github/workflows/fork-android.yml
     secrets: inherit
     with:
-      ref: ${{ needs.build_linux_x64.outputs.ref }}
+      ref: ${{ github.sha }}
       version: ${{ needs.build_linux_x64.outputs.version }}
-      version_code: "${{ needs.build_linux_x64.outputs.android_version_code }}"
       tag: ${{ needs.build_linux_x64.outputs.tag }}
+      android_only: ${{ needs.build_linux_x64.result == 'skipped' }}
 
   publish_macos:
     name: Publish macOS clients
