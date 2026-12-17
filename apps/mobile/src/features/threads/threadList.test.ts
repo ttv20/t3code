@@ -407,7 +407,6 @@ describe("resolveThreadListSwipeActions", () => {
       searchQuery: "",
       now: NOW,
       snoozedShelfExpanded: true,
-      snoozeEnvironmentIds: new Set([environmentId]),
     });
     expect(layout.snoozedCount).toBe(1);
   });
