@@ -23,4 +23,6 @@ Get push alerts, Live Activities, and home-screen widgets on iOS and Android whe
 
 Enable **Local completion notifications** in **Settings → Notifications** and allow Android notification permission to receive completion alerts through an active connection. This works with direct and Tailscale connections without signing in to T3 Connect. Tap an alert to open its thread. Opening the thread from the app also clears its alert, including when returning to the thread from the background.
 
+Opening the conversation on your computer also clears the local alert once the phone receives the read status. If the phone was offline, this can take until it reconnects. A newer unread reply keeps its own alert.
+
 The app must remain connected in the background. If Android blocks background network access, allow background battery usage in Android's settings for T3 Code. Depending on the device, this may be called **Unrestricted** or **Don't optimize**. Alerts stop when Android suspends the app or its connection; reconnecting does not replay earlier completions.

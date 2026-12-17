@@ -20,6 +20,7 @@ import {
   localCompletionNotificationRequest,
   localCompletionThread,
   presentLocalCompletionNotification,
+  readLocalCompletionNotificationIds,
   supersededLocalCompletionNotificationIds,
   type LocalCompletionThread,
 } from "./localCompletionNotifications";
@@ -47,6 +48,18 @@ export function installLocalCompletionNotifications(): () => void {
           .capabilities.agentActivityPublishing,
       })
     );
+  };
+  const dismissRead = async (environmentId: EnvironmentId) => {
+    const presented = await Notifications.getPresentedNotificationsAsync();
+    if (disposed || presented.length === 0) return;
+    const shell = appAtomRegistry.get(environmentShell.stateValueAtom(environmentId));
+    if (shell.status !== "live" || Option.isNone(shell.snapshot)) return;
+    const threads = shell.snapshot.value.threads;
+    const ids = readLocalCompletionNotificationIds(presented, environmentId, (id) => {
+      const raw = threads.find((thread) => thread.id === id);
+      return raw ? localCompletionThread(environmentId, raw) : undefined;
+    });
+    await Promise.all(ids.map((id) => Notifications.dismissNotificationAsync(id)));
   };
   const present = (environmentId: string, thread: LocalCompletionThread) => {
     const env = EnvironmentId.make(environmentId);
@@ -85,6 +98,8 @@ export function installLocalCompletionNotifications(): () => void {
             readUiTranslator()("Thread completed"),
           ),
         );
+        // A remote visit can race Android posting the notification.
+        await dismissRead(env);
       },
     });
   };
@@ -98,6 +113,7 @@ export function installLocalCompletionNotifications(): () => void {
     },
   });
   const watch = (environmentId: EnvironmentId) => {
+    let liveGeneration: number | undefined;
     let previous = new Map<
       string,
       { raw: OrchestrationV2ThreadShell; observation: LocalCompletionThread }
@@ -110,9 +126,12 @@ export function installLocalCompletionNotifications(): () => void {
           string,
           { raw: OrchestrationV2ThreadShell; observation: LocalCompletionThread }
         >();
+        const live = shell.status === "live";
+        let checkVisits = live && liveGeneration !== shell.generation;
+        liveGeneration = live ? shell.generation : undefined;
         tracker.observe(environmentId, {
           generation: shell.generation,
-          live: shell.status === "live",
+          live,
           threads: Option.isSome(shell.snapshot)
             ? shell.snapshot.value.threads
                 .filter(
@@ -129,12 +148,22 @@ export function installLocalCompletionNotifications(): () => void {
                     prior?.raw === raw
                       ? prior.observation
                       : localCompletionThread(environmentId, raw);
+                  if (
+                    live &&
+                    observation.visitedAt != null &&
+                    observation.visitedAt !== prior?.observation.visitedAt
+                  )
+                    checkVisits = true;
                   next.set(raw.id, { raw, observation });
                   return observation;
                 })
             : [],
         });
         previous = next;
+        if (checkVisits)
+          void dismissRead(environmentId).catch((error) =>
+            console.warn("Could not dismiss read completion notifications.", error),
+          );
       },
       { immediate: true },
     );

@@ -5,6 +5,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { makeRawThreadShell } from "../../test-fixtures";
 import {
   createLocalCompletionNotifications,
+  readLocalCompletionNotificationIds,
   localCompletionAllowed,
   localCompletionNotificationRequest,
   localCompletionThread,
@@ -379,4 +380,45 @@ it("uses publication capability per machine when a device is registered for push
       connected: false,
     }),
   ).toBe(false);
+});
+
+it("clears only local alerts covered by a synced visit and suppresses a read during grace", () => {
+  using h = setup();
+  const env = EnvironmentId.make("env");
+  const at = DateTime.makeUnsafe("2026-10-28T12:00:00Z");
+  const raw = makeRawThreadShell({
+    status: "completed",
+    latestRunId: RunId.make("run"),
+    latestRunCompletedAt: at,
+    lastVisitedAt: DateTime.makeUnsafe(at.epochMilliseconds - 1),
+  });
+  const unread = localCompletionThread(env, raw);
+  const read = localCompletionThread(env, { ...raw, lastVisitedAt: at });
+  expect(unread.quiet).toBe(false);
+  expect(read.quiet).toBe(true);
+  h.observe(env, [{ ...unread, completed: false }]);
+  h.observe(env, [unread]);
+  h.observe(env, [read]);
+  vi.advanceTimersByTime(WORKING_EXIT_GRACE_MS);
+  expect(h.notifications).toEqual([]);
+
+  const request = localCompletionNotificationRequest(env, unread, "השיחה הושלמה");
+  const data = request.content.data;
+  const presented = [
+    { request },
+    ...Object.entries({
+      legacy: { ...data, completedAt: undefined },
+      other: { ...data, threadId: "another" },
+      machine: { ...data, environmentId: "another" },
+      cloud: { ...data, localCompletion: false },
+      newer: { ...data, runId: "next", completedAt: at.epochMilliseconds + 1 },
+    }).map(([identifier, payload]) => ({ request: { identifier, content: { data: payload } } })),
+  ];
+  const matching = (thread: LocalCompletionThread) =>
+    readLocalCompletionNotificationIds(presented, env, (id) =>
+      id === thread.id ? thread : undefined,
+    );
+  expect(matching(unread)).toEqual([]);
+  expect(matching(read)).toEqual([request.identifier, "legacy"]);
+  expect(matching({ ...read, runId: "next", completedAt: null })).toEqual([request.identifier]);
 });

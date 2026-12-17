@@ -8,6 +8,8 @@ export interface LocalCompletionThread {
   readonly id: string;
   readonly runId: string | null;
   readonly completed: boolean;
+  readonly completedAt?: number | null;
+  readonly visitedAt?: number | null;
   readonly quiet: boolean;
   readonly title: string;
 }
@@ -30,6 +32,7 @@ export function localCompletionNotificationRequest(
         environmentId,
         threadId: thread.id,
         runId: thread.runId,
+        completedAt: thread.completedAt ?? null,
         deepLink: `/threads/${encodeURIComponent(environmentId)}/${encodeURIComponent(thread.id)}`,
       },
     },
@@ -37,13 +40,41 @@ export function localCompletionNotificationRequest(
   } satisfies NotificationRequestInput;
 }
 
+type PresentedAlerts = ReadonlyArray<{
+  readonly request: {
+    readonly identifier: string;
+    readonly content: { readonly data?: Readonly<Record<string, unknown>> };
+  };
+}>;
+
+export function readLocalCompletionNotificationIds(
+  presented: PresentedAlerts,
+  environmentId: string,
+  lookup: (threadId: string) => LocalCompletionThread | undefined,
+): string[] {
+  return presented.flatMap(({ request }) => {
+    const data = request.content.data;
+    if (
+      data?.localCompletion !== true ||
+      data.environmentId !== environmentId ||
+      typeof data.threadId !== "string"
+    )
+      return [];
+    const thread = lookup(data.threadId);
+    if (thread?.visitedAt == null) return [];
+    // Older APKs only included the run ID. Never use a later run's completion for those alerts.
+    const completedAt =
+      typeof data.completedAt === "number"
+        ? data.completedAt
+        : thread.runId != null && thread.runId === data.runId
+          ? thread.completedAt
+          : null;
+    return completedAt != null && thread.visitedAt >= completedAt ? [request.identifier] : [];
+  });
+}
+
 export function supersededLocalCompletionNotificationIds(
-  presented: ReadonlyArray<{
-    readonly request: {
-      readonly identifier: string;
-      readonly content: { readonly data?: Readonly<Record<string, unknown>> };
-    };
-  }>,
+  presented: PresentedAlerts,
   environmentId: string,
   thread: LocalCompletionThread,
 ): string[] {
@@ -208,15 +239,23 @@ export function localCompletionThread(
   raw: OrchestrationV2ThreadShell,
 ): LocalCompletionThread {
   const thread = presentThreadShell(environmentId, raw);
+  const completedAt = raw.latestRunCompletedAt?.epochMilliseconds ?? null;
+  const visitedAt = raw.lastVisitedAt?.epochMilliseconds ?? null;
   return {
     id: raw.id,
     runId: raw.latestRunId,
     title: raw.title,
+    completedAt,
+    visitedAt,
     completed:
       thread.latestRun?.status === "completed" &&
       thread.latestRun.completedAt !== null &&
       resolveThreadListStatus(thread) === "ready",
-    quiet: raw.latestRunStopRequested === true || raw.archivedAt !== null || raw.deletedAt !== null,
+    quiet:
+      (completedAt !== null && visitedAt !== null && visitedAt >= completedAt) ||
+      raw.latestRunStopRequested === true ||
+      raw.archivedAt !== null ||
+      raw.deletedAt !== null,
   };
 }
 
