@@ -69,13 +69,13 @@ export function createLocalApi(): LocalApi {
         // Windows aligns native menu labels to the OS language, even when the app uses RTL.
         if (
           window.desktopBridge &&
+          window.desktopBridge.getClientPlatform() !== "darwin" &&
           !(document.dir === "rtl" && isWindowsPlatform(navigator.platform))
         ) {
           return window.desktopBridge.showContextMenu(items, position, source) as Promise<T | null>;
         }
         return showContextMenuFallback(items, position, source, m);
       },
-      // Unlike native menus, the DOM fallback needs dismissal when underlying state disappears.
       close: async () => {
         dismissContextMenu();
       },

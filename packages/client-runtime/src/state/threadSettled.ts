@@ -7,8 +7,7 @@ import {
 } from "@t3tools/contracts/settings";
 
 import type { EnvironmentThreadShell, PendingSubagentRequest } from "./models.ts";
-import { mSource, msg, plural, part } from "gt-i18n";
-import type { M } from "gt-i18n";
+import { mSource, msg, plural, part, type M } from "gt-i18n";
 
 interface SettlementRunLike {
   readonly turnId?: unknown;
@@ -355,13 +354,24 @@ export function resolveSnoozePreset(
   // Durations and "Next week" don't name the wake day, so a wake on another day shows it.
   const labelNamesDay = setting.kind === "at" && !(daysAhead > 1 && setting.day === "monday");
   const time = formatTime(wake);
+  // A weekday alone is ambiguous a week or more out ("Thu" on a Thursday), so name the date.
+  const weekOut = addSnoozeDays(now, 7);
+  weekOut.setHours(0, 0, 0, 0);
+  const day: Intl.DateTimeFormatOptions =
+    wake < weekOut
+      ? { weekday: "short" }
+      : {
+          month: "short",
+          day: "numeric",
+          year: wake.getFullYear() === now.getFullYear() ? undefined : "numeric",
+        };
   return {
     id: snoozePresetId(setting),
     label,
     whenLabel:
       labelNamesDay || wake.toDateString() === now.toDateString()
         ? time
-        : `${wake.toLocaleDateString(locale, { weekday: "short", calendar: "gregory" })} ${time}`,
+        : `${wake.toLocaleDateString(locale, { ...day, calendar: "gregory" })} ${time}`,
     snoozedUntil: wake.toISOString(),
   };
 }

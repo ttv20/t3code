@@ -1,8 +1,4 @@
-import {
-  ProviderInstanceId,
-  ThreadId,
-  type OrchestrationV2ExecutionNode,
-} from "@t3tools/contracts";
+import { ThreadId, type OrchestrationV2ExecutionNode } from "@t3tools/contracts";
 import { createModelCapabilities, createModelSelection } from "@t3tools/shared/model";
 import {
   deriveReportedModelSelection,
@@ -12,7 +8,6 @@ import {
   formatSubagentEffort,
   presentPendingBackgroundWork,
   presentProviderGoal,
-  readSelectedEffortValue,
 } from "./threadExecution.ts";
 import { createUiMessageResolver } from "../i18n.ts";
 import {
@@ -22,6 +17,7 @@ import {
   ProviderThreadId,
   ProviderSessionId,
   ProviderDriverKind,
+  ProviderInstanceId,
   ProviderTurnId,
   RunAttemptId,
   RunId,
@@ -40,6 +36,7 @@ import {
   deriveResumableRunId,
   deriveThreadActivityRun,
   deriveThreadRuntime,
+  formatSelectedEffort,
   isBackgroundWorkStopPending,
   presentRunStop,
   providerGoalControls,
@@ -404,6 +401,28 @@ describe("thread execution presentation", () => {
       deriveThreadActivityRun(projection, [{ instanceId, driver, displayName: undefined }])
         ?.providerStartingLabel,
     ).toBe("Starting ACP Registry");
+  });
+});
+
+describe("formatSelectedEffort", () => {
+  const selection = (id: string, value: string) => ({
+    instanceId: ProviderInstanceId.make("pi"),
+    model: "pi-model",
+    options: [{ id, value }],
+  });
+
+  it("shows the picker's label for an explicit effort and keeps unknown values", () => {
+    const descriptors = [
+      {
+        id: "effort",
+        label: "Effort",
+        type: "select" as const,
+        options: [{ id: "xhigh", label: "Extra High" }],
+      },
+    ];
+    expect(formatSelectedEffort(selection("effort", "xhigh"), descriptors)).toBe("Extra High");
+    expect(formatSelectedEffort(selection("effort", "legacy"), descriptors)).toBe("legacy");
+    expect(formatSelectedEffort(selection("thinking", "high"))).toBe("high");
   });
 });
 
@@ -1032,9 +1051,9 @@ describe("formatModelSelectionEffort", () => {
         provider: { driver: ProviderDriverKind.make("antigravity"), models },
       }),
     ).toBe("high");
-    expect(
-      readSelectedEffortValue(customSelection, models[1]?.capabilities?.optionDescriptors),
-    ).toBe("deep");
+    expect(formatSelectedEffort(customSelection, models[1]?.capabilities?.optionDescriptors)).toBe(
+      "Deep",
+    );
   });
 });
 
