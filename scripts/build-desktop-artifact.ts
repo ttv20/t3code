@@ -1081,8 +1081,10 @@ export function resolveWindowsServerAsarIgnoreGlobs(arch: typeof BuildArch.Type)
   ];
 }
 
-// The Windows release has 144 loose files, including 75 prepared server compile-cache files.
-export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 160;
+// Node emits one cache entry per server chunk. Splitting lazy imports must not
+// consume the loose-file budget for native libraries and other runtime files.
+export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 85;
+const WINDOWS_SERVER_CACHE_ALLOWANCE = 320;
 export const WINDOWS_SERVER_RESOURCE_SOURCE_DIR = "apps/desktop/prod-resources/windows-server";
 export const WINDOWS_SERVER_EXTRA_RESOURCES = [
   {
@@ -3366,7 +3368,9 @@ const countPayloadFiles = Effect.fn("desktopArtifact.countPayloadFiles")(functio
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const pendingDirectories = [root];
-  let count = 0;
+  const cacheDirectory = path.join(root, "resources", "server-compile-cache");
+  let fileCount = 0;
+  let cacheEntries = 0;
 
   while (pendingDirectories.length > 0) {
     const directory = pendingDirectories.pop();
@@ -3378,12 +3382,13 @@ const countPayloadFiles = Effect.fn("desktopArtifact.countPayloadFiles")(functio
       if (kind === "Directory") {
         pendingDirectories.push(entryPath);
       } else if (kind === "File") {
-        count += 1;
+        fileCount += 1;
+        if (directory === cacheDirectory && /^[a-f0-9]{8}$/.test(name)) cacheEntries += 1;
       }
     }
   }
 
-  return count;
+  return { fileCount, cacheEntries };
 });
 
 export const verifyWindowsPrimaryFffNativeLoad = Effect.fn(
@@ -3506,7 +3511,6 @@ export const validateWindowsPackagedPayload = Effect.fn(
 }) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const fileLimit = input.fileLimit ?? WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT;
   const isFile = (filePath: string) =>
     fs.stat(filePath).pipe(
       Effect.map((stat) => stat.type === "File"),
@@ -3695,7 +3699,10 @@ export const validateWindowsPackagedPayload = Effect.fn(
     }
   }
 
-  const fileCount = yield* countPayloadFiles(packagedAppDir);
+  const { fileCount, cacheEntries } = yield* countPayloadFiles(packagedAppDir);
+  const fileLimit =
+    input.fileLimit ??
+    WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT + Math.min(cacheEntries, WINDOWS_SERVER_CACHE_ALLOWANCE);
   if (fileCount > fileLimit) {
     return yield* new WindowsPackagedPayloadValidationError({
       reason: "file-limit-exceeded",

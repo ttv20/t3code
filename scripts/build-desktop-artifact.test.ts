@@ -656,8 +656,13 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const fixture = yield* makeWindowsPayloadFixture({ copyUnpackedNatives: true });
-        // Match the loose-file count of the current Windows release payload.
-        for (let index = 0; index < 139; index += 1) {
+        const cache = path.join(fixture.packagedAppDir, "resources", "server-compile-cache");
+        yield* fs.makeDirectory(cache);
+        yield* fs.writeFileString(path.join(cache, "manifest.json"), "{}");
+        for (let index = 0; index < 239; index += 1) {
+          yield* fs.writeFileString(path.join(cache, index.toString(16).padStart(8, "0")), "data");
+        }
+        for (let index = 0; index < 69; index += 1) {
           yield* fs.writeFileString(
             path.join(fixture.packagedAppDir, `runtime-${index}.dll`),
             "MZ",
@@ -682,9 +687,8 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         ]);
 
         assert.equal(result.packagedAppDir, fixture.packagedAppDir);
-        assert.equal(result.fileCount, 144);
+        assert.equal(result.fileCount, 314);
         assert.deepStrictEqual(result.unpackedFiles, ["node_modules/native/addon.node"]);
-        assert.isBelow(result.fileCount, WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT);
         assert.deepStrictEqual(secondAsar, firstAsar);
       }),
     ).pipe(Effect.provideService(HostProcess.Platform, "linux")),
@@ -808,6 +812,11 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
         const fixture = yield* makeWindowsPayloadFixture({ copyUnpackedNatives: true });
+        const cache = path.join(fixture.packagedAppDir, "resources", "server-compile-cache");
+        yield* fs.makeDirectory(cache);
+        yield* fs.writeFileString(path.join(cache, "deadbeef"), "cache");
+        yield* fs.writeFileString(path.join(cache, "unexpected.dll"), "extra");
+        yield* fs.writeFileString(path.join(fixture.packagedAppDir, "deadbeef"), "extra");
         const error = yield* validateWindowsPackagedPayload({
           stageDistDir: fixture.stageDistDir,
           appExecutableName: fixture.appExecutableName,
@@ -818,6 +827,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
 
         assert.instanceOf(error, WindowsPackagedPayloadValidationError);
         assert.equal(error.reason, "file-limit-exceeded");
+        assert.equal(error.fileLimit, 2);
         assert.isAbove(error.fileCount ?? 0, 2);
 
         for (let index = 0; index < WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT; index += 1) {
@@ -835,7 +845,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
 
         assert.instanceOf(defaultLimitError, WindowsPackagedPayloadValidationError);
         assert.equal(defaultLimitError.reason, "file-limit-exceeded");
-        assert.equal(defaultLimitError.fileLimit, WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT);
+        assert.equal(defaultLimitError.fileLimit, WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT + 1);
         assert.isAbove(defaultLimitError.fileCount ?? 0, WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT);
       }),
     ),
