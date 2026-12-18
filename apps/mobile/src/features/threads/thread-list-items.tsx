@@ -707,8 +707,8 @@ function ThreadGroupRail(props: {
       className={props.sidebarPane ? undefined : THREAD_LIST_GROUP_INSETS.railClassName}
       style={{
         position: "absolute",
-        ...(props.sidebarPane ? { left: THREAD_LIST_SIDEBAR_ROW_STYLE.paddingHorizontal } : {}),
-        marginLeft: 6,
+        ...(props.sidebarPane ? { start: THREAD_LIST_SIDEBAR_ROW_STYLE.paddingHorizontal } : {}),
+        marginStart: 6,
         top: 0,
         bottom: 0,
         width: GROUP_RAIL_ELBOW_WIDTH,
@@ -720,11 +720,11 @@ function ThreadGroupRail(props: {
           className={color}
           style={{
             position: "absolute",
-            left: 0,
+            start: 0,
             top: "50%",
             marginTop: -GROUP_RAIL_RADIUS,
             bottom: 0,
-            borderLeftWidth: 1,
+            borderStartWidth: 1,
           }}
         />
       )}
@@ -732,13 +732,13 @@ function ThreadGroupRail(props: {
         className={color}
         style={{
           position: "absolute",
-          left: 0,
+          start: 0,
           top: 0,
           width: GROUP_RAIL_ELBOW_WIDTH,
           height: "50%",
-          borderLeftWidth: 1,
+          borderStartWidth: 1,
           borderBottomWidth: 1,
-          borderBottomLeftRadius: GROUP_RAIL_RADIUS,
+          borderBottomStartRadius: GROUP_RAIL_RADIUS,
         }}
       />
     </View>
@@ -758,6 +758,7 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
 }) {
   const gt = useGT();
   const m = useMessages();
+  const { direction } = useUiLanguage();
   const { heading } = props;
   const { projectIconSize } = useThreadRowMetrics();
   const sidebarPane = props.pane === "sidebar";
@@ -806,12 +807,12 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
   return (
     <View
       className={cn(
-        "mt-1 flex-row items-center pr-1",
+        "mt-1 flex-row items-center pe-1",
         !sidebarPane && THREAD_LIST_GROUP_INSETS.headingClassName,
       )}
       style={{
-        marginLeft: THREAD_LIST_GROUP_INSETS.marginLeft,
-        ...(sidebarPane ? { paddingLeft: THREAD_LIST_SIDEBAR_ROW_STYLE.paddingHorizontal } : {}),
+        marginStart: THREAD_LIST_GROUP_INSETS.marginStart,
+        ...(sidebarPane ? { paddingStart: THREAD_LIST_SIDEBAR_ROW_STYLE.paddingHorizontal } : {}),
       }}
     >
       <Menu
@@ -828,7 +829,7 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
           accessibilityLabel={accessibilityLabel}
           accessibilityRole="button"
           accessibilityState={{ expanded: !heading.collapsed }}
-          className="min-h-[44px] flex-row items-center gap-2 pr-1 android:min-h-[48px]"
+          className="min-h-[44px] flex-row items-center gap-2 pe-1 android:min-h-[48px]"
           onPress={() => props.onToggle(heading)}
           style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
         >
@@ -839,7 +840,13 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
               size={12}
               tintColorClassName={mutedTint}
               type="monochrome"
-              style={{ transform: [{ rotate: heading.collapsed ? "-90deg" : "0deg" }] }}
+              style={{
+                transform: [
+                  {
+                    rotate: heading.collapsed ? (direction === "rtl" ? "90deg" : "-90deg") : "0deg",
+                  },
+                ],
+              }}
             />
           </View>
           <Text
@@ -2352,7 +2359,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
 
   const fadedCardContent = props.outline ? (
     <View>
-      <View className="pl-2" style={{ marginLeft: metrics.projectIconSize }}>
+      <View className="ps-2" style={{ marginStart: metrics.projectIconSize }}>
         {dimmedCardContent}
         {snoozedRow && snoozeWakeLabelText ? (
           <Text className={cn("text-xs", rowItemContent.tone.text)}>{snoozeWakeLabelText}</Text>

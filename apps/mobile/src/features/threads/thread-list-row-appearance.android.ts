@@ -21,10 +21,10 @@ export const THREAD_LIST_SIDEBAR_ROW_CONTAINER_STYLE = {
 } satisfies ViewStyle;
 
 export const THREAD_LIST_GROUP_INSETS = {
-  headingClassName: "pl-3",
-  railClassName: "left-3",
+  headingClassName: "ps-3",
+  railClassName: "start-3",
   // Match the inset around each Android row so the chevron stays above the rail.
-  marginLeft: THREAD_LIST_SIDEBAR_ROW_CONTAINER_STYLE.marginHorizontal,
+  marginStart: THREAD_LIST_SIDEBAR_ROW_CONTAINER_STYLE.marginHorizontal,
 };
 
 /** The group connector's opacity in light mode; dark mode uses 0.2 and 0.4. */

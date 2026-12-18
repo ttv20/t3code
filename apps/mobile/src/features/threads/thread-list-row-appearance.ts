@@ -19,9 +19,9 @@ export const THREAD_LIST_SIDEBAR_ROW_CONTAINER_STYLE = {
 } satisfies ViewStyle;
 
 export const THREAD_LIST_GROUP_INSETS = {
-  headingClassName: "pl-5",
-  railClassName: "left-5",
-  marginLeft: 0,
+  headingClassName: "ps-5",
+  railClassName: "start-5",
+  marginStart: 0,
 };
 
 /** The group connector's opacity in light mode; dark mode uses 0.2 and 0.4. */
