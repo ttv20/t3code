@@ -1,12 +1,12 @@
 import type {
   NativeStackHeaderItem,
   NativeStackHeaderItemMenu,
-  NativeStackNavigationOptions,
 } from "@react-navigation/native-stack";
 import { useGT } from "gt-react-native";
 import { isValidElement, useEffect, useRef } from "react";
 import { StyleSheet } from "react-native";
 import { KeyboardController, useKeyboardState } from "react-native-keyboard-controller";
+import type { ScreenOptions } from "./StackHeader";
 import {
   SearchBar,
   Stack,
@@ -34,7 +34,7 @@ type ToolbarItem =
   | NativeStackHeaderItem
   | HeaderBarButtonMailSearchToolbarItem
   | HeaderBarButtonSearchBarPlacementItem;
-type Options = NativeStackNavigationOptions & {
+type Options = ScreenOptions & {
   readonly unstable_navigationItemStyle?: "editor" | "navigator";
   readonly unstable_headerMinimizationBehavior?: StackHeaderMinimizationBehaviorIOS;
   readonly headerSubtitle?: string;
@@ -335,9 +335,10 @@ export function V5StackHeader(props: {
           // resolves `automatic` to minimize on scroll, so the tall unfolded display opts out.
           minimizationBehavior: !isDuoDevice(deviceType)
             ? undefined
-            : deviceType === "duo-unfolded" &&
-                nativeMetrics &&
-                nativeMetrics.height > nativeMetrics.width
+            : options.headerMinimizationDisabled ||
+                (deviceType === "duo-unfolded" &&
+                  nativeMetrics &&
+                  nativeMetrics.height > nativeMetrics.width)
               ? "never"
               : options.unstable_headerMinimizationBehavior,
           tintColor: options.headerTintColor,

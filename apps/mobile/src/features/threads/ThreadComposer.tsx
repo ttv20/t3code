@@ -34,7 +34,7 @@ import {
 import { voiceMessageDuration } from "@t3tools/shared/speech";
 
 import { msg, T, useGT, useMessages } from "gt-react-native";
-
+import type { ComponentProps } from "react";
 import {
   type ReactNode,
   use,
@@ -178,6 +178,7 @@ export interface ThreadComposerProps {
   readonly promptSuggestion?: string | null;
   readonly contentMaxWidth?: number;
   readonly draftControls?: ReactNode;
+  readonly commandMenuStyle?: ComponentProps<typeof Animated.View>["style"];
   readonly bottomInset?: number;
   /** The editor row, and its height on the UI thread, which leads the row's layout while it animates. */
   readonly rowRef?: AnimatedRef<Animated.View>;
@@ -938,7 +939,10 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
         {props.draftControls}
         {showsCommandMenu || showDictationLevel ? (
           <ComposerPopoverAnchor passthrough={!showsCommandMenu}>
-            <View className="gap-2">
+            <Animated.View
+              className="gap-2"
+              style={showsCommandMenu ? props.commandMenuStyle : undefined}
+            >
               {showsCommandMenu && composerMenu.trigger ? (
                 <ComposerCommandPopover
                   items={composerMenu.items}
@@ -971,7 +975,7 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
               {showDictationLevel ? (
                 <ComposerDictationLevelPill audioLevels={voiceInput.audioLevels} />
               ) : null}
-            </View>
+            </Animated.View>
           </ComposerPopoverAnchor>
         ) : null}
 

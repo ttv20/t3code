@@ -6,7 +6,7 @@ import { RunId, RuntimeRequestId } from "@t3tools/contracts";
 import { ThreadId } from "@t3tools/contracts";
 import { TurnId } from "@t3tools/contracts";
 import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
   canSnooze,
@@ -275,6 +275,18 @@ describe("resolveSnoozePresets", () => {
     });
     expect(presets.map((preset) => preset.id)).toEqual(["at:monday:09:00", "indefinite"]);
     expect(new Date(presets[0]!.snoozedUntil)).toEqual(localDate(2026, 4, 20, 9));
+  });
+
+  it("keeps Tomorrow on the next calendar day across Nuuk's spring DST gap", () => {
+    vi.stubEnv("TZ", "America/Nuuk");
+    try {
+      const presets = resolveSnoozePresets(localDate(2026, 3, 27, 23, 30), { formatTime });
+      expect(presets.find((preset) => preset.id === "at:tomorrow:09:00")?.snoozedUntil).toBe(
+        localDate(2026, 3, 28, 9).toISOString(),
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("names the real day gap: a Monday option on Sunday is Tomorrow, a weekday a week out is Next", () => {

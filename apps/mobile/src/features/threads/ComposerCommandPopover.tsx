@@ -21,6 +21,7 @@ import { memo } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
 import { useUiLanguage } from "../../i18n";
 import { ENVIRONMENT_MACHINE_SYMBOLS } from "../../components/EnvironmentMachineSymbol";
+import { usePreventHeaderMinimization } from "../../components/ui/useBarInset";
 import { PierreEntryIcon } from "../../components/PierreEntryIcon";
 import { ProviderIcon } from "../../components/ProviderIcon";
 import type { MessageResolver } from "../../i18n/messages";
@@ -101,6 +102,7 @@ interface ComposerCommandPopoverProps {
 
 function PopoverSurface(props: { readonly children: React.ReactNode; readonly style?: ViewStyle }) {
   const baseStyle: ViewStyle = {
+    flexShrink: 1,
     borderRadius: 16,
     overflow: "hidden",
     ...props.style,
@@ -294,6 +296,8 @@ export const ComposerCommandPopover = memo(function ComposerCommandPopover(
   props: ComposerCommandPopoverProps,
 ) {
   const m = useMessages();
+  // UIKit can treat the results as the screen's main scroll view and resize the menu mid-swipe.
+  usePreventHeaderMinimization();
   const label = groupLabel(props.triggerKind, props.items, m);
 
   return (
