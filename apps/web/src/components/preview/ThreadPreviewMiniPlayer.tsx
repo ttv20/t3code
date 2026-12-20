@@ -470,6 +470,8 @@ function MiniPlayerShell({
       gesture,
       {
         pointerId: event.pointerId,
+        pointerType: event.pointerType,
+        currentTarget: event.currentTarget,
         buttons: event.buttons,
         clientX:
           gesture.pointerX + (event.clientX - gesture.pointerX) * (uiDirection === "rtl" ? -1 : 1),

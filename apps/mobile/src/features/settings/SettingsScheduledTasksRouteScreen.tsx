@@ -1,3 +1,8 @@
+import { getMessages, msg, T, useGT, useLocale, useMessages, Var } from "gt-react-native";
+import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+import { weekdayShortLabel } from "@t3tools/client-runtime/weekday-label";
+import * as Dialog from "../../components/ui/Dialog";
+import { useAtomValue } from "@effect/atom-react";
 import {
   resolveReportedProviderEnabled,
   AuthOrchestrationOperateScope,
@@ -14,11 +19,6 @@ import {
   scheduledTaskThreadMode,
   trimAsciiWhitespace,
 } from "@t3tools/contracts";
-import { msg, T, useGT, useLocale, useMessages, Var } from "gt-react-native";
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
-import { weekdayShortLabel } from "@t3tools/client-runtime/weekday-label";
-import * as Dialog from "../../components/ui/Dialog";
-import { useAtomValue } from "@effect/atom-react";
 
 import { readEnvironmentScope, usePreparedConnection } from "../../state/session";
 
@@ -29,6 +29,12 @@ import { DateTimePicker } from "@expo/ui/community/datetime-picker";
 import { useFocusEffect, useNavigation, usePreventRemove } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
+import {
+  isAtomCommandInterrupted,
+  atomCommandFailureMessage,
+  type AtomCommandResult,
+} from "@t3tools/client-runtime/state/runtime";
+import { resolvePastedPath } from "@t3tools/shared/path";
 import {
   DEFAULT_WEBHOOK_PROMPT,
   emptyWebhookFilterDraft,
@@ -106,13 +112,6 @@ import {
   formatScheduledTaskInterval,
 } from "./scheduledTaskPresentation";
 import { useSettingsEnvironmentFilter, type SettingsTarget } from "./settings-environment-filter";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-  type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-
-import { resolvePastedPath } from "@t3tools/shared/path";
 
 type ScheduledTaskRoutes = {
   SettingsScheduledTaskNew: undefined;
@@ -808,7 +807,9 @@ function TaskForm({
 
   const failure = (title: string, result: AtomCommandResult<unknown, unknown>) => {
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      Dialog.alert(title, String(squashAtomCommandFailure(result)));
+      void getMessages().then((resolveMessage) => {
+        Dialog.alert(title, atomCommandFailureMessage(result, resolveMessage));
+      });
     }
   };
 
@@ -1612,12 +1613,12 @@ function WebhookScheduleDetails({
                   style: "destructive",
                   onPress: () => {
                     setRotating(true);
-                    void rotate({ environmentId, input: { id: task.id } }).then((result) => {
+                    void rotate({ environmentId, input: { id: task.id } }).then(async (result) => {
                       setRotating(false);
                       if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
                         Dialog.alert(
                           gt`Could not rotate URL`,
-                          String(squashAtomCommandFailure(result)),
+                          atomCommandFailureMessage(result, await getMessages()),
                         );
                       }
                     });
@@ -1677,7 +1678,9 @@ function EnvironmentTasks({
   const selectDetail = useSelectWorkspaceDetail();
   const failure = (title: string, result: AtomCommandResult<unknown, unknown>) => {
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      Dialog.alert(title, String(squashAtomCommandFailure(result)));
+      void getMessages().then((resolveMessage) => {
+        Dialog.alert(title, atomCommandFailureMessage(result, resolveMessage));
+      });
     }
   };
 

@@ -10312,42 +10312,6 @@
   "af6bc7ae73374c91": "Loading work history",
   "015a485547489ae6": "No messages yet",
   "70267e0b78c1df51": "أرسل رسالة لبدء المحادثة.",
-  "8c2d81e40e6a8454": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    {
-      "t": "ArrowRightIcon",
-      "i": 3
-    },
-    {
-      "i": 4,
-      "v": "v"
-    },
-    " tokens"
-  ],
-  "1ef62b9636671aea": [
-    "Context compacted ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "ArrowRightIcon",
-      "i": 2
-    },
-    {
-      "i": 3,
-      "v": "v"
-    },
-    " tokens"
-  ],
   "5e304d3afa0b58f1": "مقطوع بواسطة توجيه",
   "a060187e70ab99ff": "موديل جديد",
   "9c02cb24883723b8": "جديد",
@@ -13696,7 +13660,6 @@
   "fd70fd2901ce4695": "Attach to chat",
   "f5c8b08a9b00899b": "غير قادر على نسخ لقطة الشاشة path",
   "a46a40ee11ab130e": "غير قادر على نسخ التسجيل path",
-  "b0f0eb1ac68d5dc8": "الحافظة API غير متاحة.",
   "409b7b3fddc75973": "غير قادر على إيقاف التسجيل",
   "cb25da6e6a0ee47f": "غير قادر على بدء التسجيل",
   "51c6114e19228270": "غير قادر على التقاط لقطة الشاشة",
@@ -19348,7 +19311,6 @@
     " to manage its secret providers."
   ],
   "13d4f258e93f1dc1": "Connect an environment to manage the secret providers its provider variables read from.",
-  "88466f5a03be2419": "الإعداد على مستوى البيئة. حدد بيئة لتغييرها.",
   "086f5a6d6476d383": [
     "هل تريد إزالة ",
     {
@@ -21464,7 +21426,6 @@
   "ddc3377ea8cd893d": "الافتراضي المدمج",
   "ee3a7b625ec7399d": "This connection lacks permission to change settings on the primary environment.",
   "68449937bfdab97c": "أعد توصيل البيئة المحددة لتغيير هذا الإعداد.",
-  "2e31de228d8d4aa6": "الإعداد على مستوى البيئة. حدد بيئة لتغييرها.",
   "ef28651b439c7ef2": "Saved on this device. Select All projects to change it.",
   "1ae0f59f32d82ff4": "إعادة التعيين إلى الوضع الافتراضي",
   "2275c11955885196": "حدد مشروعًا لاختيار أحد عمليات السحب الخاصة به.",
@@ -23467,5 +23428,94 @@
   "73002d07c97d5cdf": "Reset shared panel width to default",
   "7617d40445b3d64c": "Use the same right panel width in every thread",
   "1774ab1bf4f8947d": "Shared panel width",
-  "0a29678f5952bd2d": "right side panel diff changes browser resize size every all threads"
+  "0a29678f5952bd2d": "right side panel diff changes browser resize size every all threads",
+  "d6064ab3de2ceb9b": "Forget this send attempt?",
+  "95f6e6eb39eb739a": "Delivery is unconfirmed. The original message may still arrive.",
+  "5862b59a59f2ffb3": "Your draft will stay here. If you forget this attempt, sending again starts a separate side chat.",
+  "b4761d662bed1fc9": "Cannot fork from the last response.",
+  "9934be8a15d616f3": [["amount"], " (partial)"],
+  "2f138fe15b316411": "Loading totals",
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
+  "2c9a9539e606d4fd": "No threads in the selected environments",
+  "7bac7ac07f4f49f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Unpin ", ["count"], " thread?"],
+        "other": ["Unpin ", ["count"], " threads?"]
+      }
+    ]
+  ],
+  "d6c1accd646153b4": "This will move these threads out of your pinned section.",
+  "34cd7ecdba15034c": "Context compacted",
+  "6e66ea25a61c51a4": [
+    "(",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "ArrowRightIcon",
+      "i": 2
+    },
+    {
+      "i": 3,
+      "v": "v"
+    },
+    " tokens)"
+  ],
+  "08e4f118ba567126": "Waiting to retry",
+  "18617c48ad63b6fb": "Fork from the last response",
+  "fd0322cdd77dacec": "Preparing file download…",
+  "04251538afa1eaf4": "Owner",
+  "ddadb39f4b251309": [["count"], "+ files"],
+  "7baeba88b961ec4c": "Environment-wide setting. Select All projects to change it.",
+  "613ad09677b05c45": "Environment-wide setting. Select All projects to change it.",
+  "6595ad358d877e28": "Filter environments",
+  "ecc1823f3b7b99dc": [["label"], " account for ", ["owner"], " on ", ["host"]],
+  "371d90deafc56de4": [["label"], " account for ", ["repository"], " on ", ["host"]],
+  "54603e12d94d2b7d": [["label"], " account · ", ["environment"]],
+  "d9d03bb9f1e156ab": [["label"], " account"],
+  "639231705b9eebf8": "The chosen login is no longer signed in, so the default account is used.",
+  "cdea84304882e4b6": [
+    "The login pull requests in ",
+    ["repository"],
+    " are read and written as. Default follows the ",
+    ["owner"],
+    " owner in Source control settings."
+  ],
+  "a21254b9f28477f8": [["label"], " account for ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "Default (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "Default",
+  "9074ac3bf0bf490a": [
+    "This login is no longer signed in, so ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " uses the default account."
+  ],
+  "4e1b110c75783939": "Clear override",
+  "8c55d525001ecbb6": "Repository owners",
+  "4e15e440ba9dc3f5": "Repositories",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " is set on the server, so it overrides this choice until it is unset."
+  ],
+  "aaa9c9ba42349d8f": ["Remove override for ", ["name"]],
+  "a53fb5c2c4ea1862": "Default account",
+  "db7510b9fd01d062": "Overrides",
+  "4b0d04596075e4c8": "Every repository uses the default account. Add an override to use another login for one owner or repository.",
+  "1c62629150f90c20": "All of this owner's repositories",
+  "d474542c17ada902": "Add override",
+  "8077d6efcae6cf94": "Loading issues",
+  "cd87cdd348f8dc82": "Could not load issues"
 }

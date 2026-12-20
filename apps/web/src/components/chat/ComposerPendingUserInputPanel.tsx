@@ -31,6 +31,16 @@ import { isInSideChatPane } from "~/lib/sideChatPane";
 import { ComposerBanner } from "./ComposerBanner";
 import ChatMarkdown from "../ChatMarkdown";
 
+function pendingFieldsDirection(fields: readonly string[]) {
+  const counts = { ltr: 0, rtl: 0 };
+  for (const field of fields) {
+    const { ltr, rtl } = countMarkdownDirectionCharacters(field);
+    counts.ltr += ltr;
+    counts.rtl += rtl;
+  }
+  return resolveMarkdownDirection(counts);
+}
+
 const pendingQuestionDirection = (text: string) =>
   resolveMarkdownDirection(countMarkdownDirectionCharacters(text));
 
@@ -238,14 +248,12 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
     return null;
   }
 
-  const promptDirection = pendingQuestionDirection(
-    prompt.questions
-      .flatMap((question) => [
-        question.header,
-        question.question,
-        ...question.options.flatMap((option) => [option.label, option.description ?? ""]),
-      ])
-      .join(" "),
+  const promptDirection = pendingFieldsDirection(
+    prompt.questions.flatMap((question) => [
+      question.header,
+      question.question,
+      ...question.options.flatMap((option) => [option.label, option.description ?? ""]),
+    ]),
   );
   const questionDirection = resolveMarkdownDirection(
     countMarkdownDirectionCharacters(activeQuestion.question),

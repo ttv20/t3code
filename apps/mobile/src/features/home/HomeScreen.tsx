@@ -1228,7 +1228,12 @@ export function HomeScreen(props: HomeScreenProps) {
                     />
                   ) : null
                 }
-                ListEmptyComponent={threadListLayout.workingCount > 0 ? null : listEmpty}
+                // Rows inset their own content, so the card needs the same inset to clear the edges.
+                ListEmptyComponent={
+                  threadListLayout.workingCount > 0 ? null : (
+                    <View className={sidebarSurface ? "px-3" : "px-5"}>{listEmpty}</View>
+                  )
+                }
                 style={{ flex: 1, marginBottom: hasStickyShelf ? stickyHeight + stickyBottom : 0 }}
                 automaticallyAdjustsScrollIndicatorInsets={Platform.OS === "ios"}
                 contentInsetAdjustmentBehavior="never"
