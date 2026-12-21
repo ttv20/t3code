@@ -78,6 +78,7 @@ Translation scope and the reasons behind these choices are recorded in [Translat
 - Lists and quotes share their block's direction, including markers, checkboxes, and quote bars. Empty editor paragraphs continue the preceding paragraph's direction, and keyboard navigation follows the caret's block, including navigation across inline code.
 - Thread titles retain automatic direction in the header, sidebar, command palette, search results, rename fields, and tooltips.
 - Pending question cards and answer choices retain the shared 30% RTL-letter threshold. Choice rows mirror their text and shortcut/checkmark placement for RTL; collapsed previews preserve the question's direction.
+- The citation toolbar stays clear of selected chat text when space permits. Its first action and the comment editor’s save button follow the interface direction.
 - Timeline navigation previews resolve the user message and assistant answer directions separately and apply the same sentence-boundary correction as rendered Markdown.
 - In RTL prose, adjacent Latin words or numbers separated by sentence punctuation or a colon receive a display-only RLM before the next segment. This also works across emphasis and link labels; code and link destinations remain unchanged. The shared sentence-boundary helper also runs in native mobile Markdown. The web layout and preview fixes above do not imply identical native mobile layouts.
 

@@ -397,18 +397,18 @@ describe("selection toolbar positioning", () => {
   };
 
   it.each([
-    ["rtl", 220, 156, 106],
-    ["ltr", 220, 204, 106],
-    ["rtl", 122, 108, 126],
-    ["ltr", 580, 512, 126],
+    ["rtl", 220, 130, 156, 146],
+    ["ltr", 220, 130, 204, 146],
+    ["rtl", 122, 111, 108, 76],
+    ["ltr", 580, 111, 512, 76],
   ] as const)(
-    "keeps Cite under a %s release at %i or moves clear of the cursor at the edge",
-    (direction, pointerX, x, y) => {
+    "keeps Cite clear of the selected lines after a %s drag to %i, %i",
+    (direction, pointerX, pointerY, x, y) => {
       expect(
         resolveSelectionToolbarPosition({
           ...options,
           direction,
-          release: { x: pointerX, y: 120 },
+          release: { x: pointerX, y: pointerY },
         }),
       ).toEqual({ x, y });
     },

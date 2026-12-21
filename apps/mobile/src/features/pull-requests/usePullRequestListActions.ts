@@ -16,13 +16,11 @@ import type { MenuProps } from "../../components/ui/Menu.types";
 
 import { composerPullRequests } from "../../state/pull-requests";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { canPerformPullRequestAction } from "@t3tools/client-runtime/pull-request-actions";
+import { openOnProviderLabel, pullRequestActionLabel } from "./pullRequestActions";
+
 import { useOpenWorkspaceDetail } from "../layout/useOpenWorkspaceDetail";
 import { useSelectWorkspaceDetail } from "../layout/workspace/useSelectWorkspaceDetail";
-import {
-  canPerformPullRequestAction,
-  openOnProviderLabel,
-  pullRequestActionLabel,
-} from "./pullRequestActions";
 
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { scopedPullRequestListKey, type EnvironmentPullRequestListEntry } from "./pullRequestList";

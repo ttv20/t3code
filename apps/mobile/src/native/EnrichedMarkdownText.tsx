@@ -1,6 +1,5 @@
-import { prepareNativeMarkdown } from "../lib/markdownDocument";
 import { decodeComposerContextFragment } from "@t3tools/shared/composerContextClipboard";
-
+import { nativeMarkdown } from "../lib/nativeMarkdownStream";
 import { useGT } from "gt-react-native";
 import { isValidElement, useMemo, useState, type ReactElement, type ReactNode } from "react";
 import { Platform, Share, StyleSheet, useWindowDimensions, View } from "react-native";
@@ -268,12 +267,11 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
   const { windowsDrivePaths } = props;
   const { markdown, fileHrefs } = useMemo(
     () =>
-      prepareNativeMarkdown(
-        props.markdown,
-        inlineCodeFileLinkRegexFor(windowsDrivePaths),
+      nativeMarkdown(props.markdown, {
+        fileLink: inlineCodeFileLinkRegexFor(windowsDrivePaths),
+        math: mathEnabled,
         fileEmbedLabel,
-        mathEnabled,
-      ),
+      }),
     [props.markdown, fileEmbedLabel, mathEnabled, windowsDrivePaths],
   );
   const [parsedLinkUrls, setParsedLinkUrls] = useState<ReadonlyArray<string>>([]);

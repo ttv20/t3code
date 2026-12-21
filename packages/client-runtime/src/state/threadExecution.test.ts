@@ -919,6 +919,7 @@ describe("presentProviderGoal", () => {
       },
       true,
       createUiMessageResolver("he"),
+      "he",
     );
     expect(presentation).toMatchObject({
       title: "פועל להשגת המטרה",
@@ -930,6 +931,7 @@ describe("presentProviderGoal", () => {
         { objective: "Review README.md", status: "paused" },
         false,
         createUiMessageResolver("he"),
+        "he",
       ).title,
     ).toBe("המטרה הושהתה");
   });
@@ -941,7 +943,7 @@ describe("presentProviderGoal", () => {
       tokenBudget: 50_000,
       timeUsedSeconds: 245,
     };
-    expect(presentProviderGoal(goal, false)).toEqual({
+    expect(presentProviderGoal(goal, false, undefined, "en")).toEqual({
       title: "Goal paused",
       objective: "Ship the feature",
       usage: "12k / 50k tokens · 4m 5s",
@@ -954,7 +956,12 @@ describe("presentProviderGoal", () => {
 
   it("counts Claude evaluator checks and never offers resume", () => {
     expect(
-      presentProviderGoal({ objective: "All tests pass", status: "active", checks: 1 }, true),
+      presentProviderGoal(
+        { objective: "All tests pass", status: "active", checks: 1 },
+        true,
+        undefined,
+        "en",
+      ),
     ).toEqual({
       title: "Pursuing goal",
       objective: "All tests pass",
@@ -968,11 +975,16 @@ describe("presentProviderGoal", () => {
       }).canResume,
     ).toBe(false);
     expect(
-      presentProviderGoal({ objective: "All tests pass", status: "complete", checks: 0 }, false)
-        .usage,
+      presentProviderGoal(
+        { objective: "All tests pass", status: "complete", checks: 0 },
+        false,
+        undefined,
+        "en",
+      ).usage,
     ).toBeNull();
     expect(
-      presentProviderGoal({ objective: "All tests pass", status: "active" }, false).title,
+      presentProviderGoal({ objective: "All tests pass", status: "active" }, false, undefined, "en")
+        .title,
     ).toBe("Goal set");
   });
 });
