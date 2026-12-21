@@ -8,7 +8,7 @@ import { withKnownPullRequestSummary } from "../../state/use-thread-pr";
 
 import { PullRequestCardGroup, PullRequestCardRow } from "./PullRequestControls";
 import { PullRequestGlyph } from "./pullRequestGlyphs";
-import { pullRequestLayerParams } from "./pullRequestStack";
+import { pullRequestLayerParams } from "@t3tools/client-runtime/pull-request-stack";
 import { pullRequestStatus } from "./pullRequestStatus";
 import type { PullRequestParams } from "./usePullRequestDiff";
 import type { PullRequestStackState } from "./usePullRequestStack";

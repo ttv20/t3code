@@ -9,7 +9,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { useLocation, useRouter, type AnyRouter } from "@tanstack/react-router";
+import { useLocation, useMatches, useRouter, type AnyRouter } from "@tanstack/react-router";
 
 import { moveWorkspaceFocus, workspaceAreaProps } from "../lib/workspaceFocus";
 import { isCommandPaletteOpen } from "../commandPaletteBus";
@@ -34,7 +34,7 @@ import { isRightPanelOpen, selectActiveRightPanel, useRightPanelStore } from "..
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";
 import { cn, isMacPlatform } from "../lib/utils";
 import { primaryServerKeybindingsAtom } from "../state/server";
-import { useEnvironmentIdentificationMode } from "../hooks/useSettings";
+import { useClientSettings, useEnvironmentIdentificationMode } from "../hooks/useSettings";
 import {
   PanelAnimationSuppressionProvider,
   usePanelAnimationSettings,
@@ -42,6 +42,7 @@ import {
 } from "../panelAnimations";
 import { BackgroundThreadAnnouncer } from "./BackgroundThreadAnnouncer";
 import { HistorySwipeNavigation } from "./HistorySwipeNavigation";
+import { RecentThreadSwitcher } from "./recentThreads/RecentThreadSwitcher";
 import ThreadSidebar from "./Sidebar";
 import { SidebarBrandWidthProbe } from "./sidebar/SidebarChrome";
 import { isAppModalPage } from "./sidebar/mainAppLocation";
@@ -84,7 +85,7 @@ function readViewportWidth(): number {
 let windowFullscreenSnapshot: boolean | null = null;
 
 function macosDesktopBridge() {
-  if (!isElectron || !isMacPlatform(navigator.platform)) return null;
+  if (!isMacPlatform(navigator.platform)) return null;
   return window.desktopBridge ?? null;
 }
 
@@ -151,7 +152,7 @@ function readRoutePanelsOpen(router: AnyRouter) {
   };
 }
 
-export function registerNavigationHistoryCommands(router: AnyRouter): () => void {
+function registerNavigationHistoryCommands(router: AnyRouter): () => void {
   return registerCommands(
     {
       "navigation.back": (event) => {
@@ -259,7 +260,8 @@ function registerThreadUndoCommands(
           event,
           appAtomRegistry.get(primaryServerKeybindingsAtom),
           {
-            context: {
+            matchCommand: (candidate) => candidate === "thread.undo",
+            readContext: () => ({
               terminalFocus: isTerminalFocused(),
               previewFocus: isPreviewFocused(),
               ...readRoutePanelsOpen(router),
@@ -268,7 +270,7 @@ function registerThreadUndoCommands(
                 isEditableFocused(event.target) &&
                 !(readSidebarVisible() && threadUndoClaimsShortcut()),
               modelPickerOpen: isModelPickerOpen(),
-            },
+            }),
           },
         );
         if (command !== "thread.undo") {
@@ -354,12 +356,12 @@ function SidebarControl({ showSidebar }: { readonly showSidebar: boolean }) {
       }
       if (
         !isSidebarToggleShortcut(event, keybindings, {
-          context: {
+          readContext: () => ({
             terminalFocus: isTerminalFocused(),
             previewFocus: isPreviewFocused(),
             ...readRoutePanelsOpen(router),
             usagePageOpen,
-          },
+          }),
         })
       )
         return;
@@ -390,7 +392,7 @@ function SidebarControl({ showSidebar }: { readonly showSidebar: boolean }) {
     <div
       ref={appShellCommandsRef}
       className={cn(
-        "pointer-events-none fixed left-[var(--workspace-controls-left)] top-[var(--workspace-controls-top)] z-50 ml-px flex h-[var(--workspace-topbar-height)] items-center",
+        "pointer-events-none fixed left-[var(--workspace-controls-left)] top-[var(--workspace-controls-top)] z-50 flex h-[var(--workspace-topbar-height)] items-center",
         mobileSidebarSheetMounted && "hidden",
       )}
       data-sidebar-control=""
@@ -435,15 +437,21 @@ export function AppSidebarLayout({
   }));
   const { active: panelAnimationsActive, durationMs: panelAnimationDurationMs } =
     usePanelAnimationSettings();
-  const pathname = useLocation({ select: (location) => location.pathname });
-  const panelAnimationsSuppressed = usePanelNavigationSuppression(pathname);
+  // The rendered route, not the location: a navigation moves the location one commit before
+  // its route renders, and suppressing from there rendered the outgoing thread once more.
+  const renderedPathname = useMatches({ select: (matches) => matches.at(-1)?.pathname ?? "" });
+  const panelAnimationsSuppressed = usePanelNavigationSuppression(
+    renderedPathname,
+    panelAnimationsActive,
+  );
   const routePanelAnimationsActive = panelAnimationsActive && !panelAnimationsSuppressed;
-  const isMacosDesktop = isElectron && isMacPlatform(navigator.platform);
+  const isMacosDesktop = macosDesktopBridge() !== null;
   const [sidebarWidth, setSidebarWidth] = useState(readInitialThreadSidebarWidth);
   // A clamped drag may not change width, so viewport changes need a separate subscription.
   const viewportWidth = useSyncExternalStore(subscribeToViewportWidth, readViewportWidth);
   const [brandWidth, setBrandWidth] = useState(0);
-  const sidebarMinimumWidth = resolveThreadSidebarMinimumWidth(brandWidth);
+  const interfaceFontSize = useClientSettings((settings) => settings.fontSizeInterface);
+  const sidebarMinimumWidth = resolveThreadSidebarMinimumWidth(brandWidth, interfaceFontSize);
   const sidebarMaximumWidth = resolveThreadSidebarMaximumWidth(viewportWidth, sidebarMinimumWidth);
   const resetSidebarWidth = () => {
     try {
@@ -477,6 +485,7 @@ export function AppSidebarLayout({
       <SidebarProvider
         className="h-dvh! min-h-0!"
         data-panel-animations={routePanelAnimationsActive ? "true" : "false"}
+        data-window-fullscreen={isWindowFullscreen ? "" : undefined}
         storageKey="chat_thread_sidebar_open"
         style={sidebarProviderStyle}
       >
@@ -509,6 +518,7 @@ export function AppSidebarLayout({
         ) : null}
         {children}
         <BackgroundThreadAnnouncer />
+        <RecentThreadSwitcher />
         <SidebarControl showSidebar={showSidebar} />
         {isElectron ? <HistorySwipeNavigation /> : null}
       </SidebarProvider>

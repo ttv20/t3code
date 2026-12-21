@@ -16,13 +16,11 @@ import type { MenuProps } from "../../components/ui/Menu.types";
 
 import { composerPullRequests } from "../../state/pull-requests";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { canPerformPullRequestAction } from "@t3tools/client-runtime/pull-request-actions";
+import { openOnProviderLabel, pullRequestActionLabel } from "./pullRequestActions";
+
 import { useOpenWorkspaceDetail } from "../layout/useOpenWorkspaceDetail";
 import { useSelectWorkspaceDetail } from "../layout/workspace/useSelectWorkspaceDetail";
-import {
-  canPerformPullRequestAction,
-  openOnProviderLabel,
-  pullRequestActionLabel,
-} from "./pullRequestActions";
 
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { scopedPullRequestListKey, type EnvironmentPullRequestListEntry } from "./pullRequestList";
@@ -30,7 +28,14 @@ import { copyPullRequestLink, sharePullRequestLink } from "./pullRequestLink";
 
 import { pullRequestTarget } from "./usePullRequestDiff";
 
-import { m as resolveMessage } from "../../i18n/messages";
+// Keyed by the ids' text: the caller rebuilds the id array on every environment update, and a new
+// atom per array hands back a new Set, re-rendering the whole list.
+const writableEnvironmentsAtom = Atom.family((key: string) => {
+  const ids: readonly EnvironmentId[] = JSON.parse(key);
+  return Atom.make(
+    (get) => new Set(ids.filter((id) => get(composerPullRequests.runAction.permissionAtom(id)))),
+  );
+});
 
 export function usePullRequestListActions(
   environmentIds: readonly EnvironmentId[],
@@ -44,14 +49,9 @@ export function usePullRequestListActions(
   const m = useMessages();
   const selectDetail = useSelectWorkspaceDetail();
   const openDetail = useOpenWorkspaceDetail();
-  const permissionKey = JSON.stringify(environmentIds);
-  const permissionAtom = (() => {
-    const ids: readonly EnvironmentId[] = JSON.parse(permissionKey);
-    return Atom.make(
-      (get) => new Set(ids.filter((id) => get(composerPullRequests.runAction.permissionAtom(id)))),
-    );
-  })();
-  const writableEnvironments = useAtomValue(permissionAtom);
+  const writableEnvironments = useAtomValue(
+    writableEnvironmentsAtom(JSON.stringify(environmentIds)),
+  );
   const run = useAtomCommand(composerPullRequests.runAction, { reportFailure: false });
   const pending = useRef(false);
   const [busyKey, setBusyKey] = useState<string | null>(null);
@@ -143,9 +143,7 @@ export function usePullRequestListActions(
             other: "pull request",
           },
         )}`,
-        cause instanceof Error
-          ? (errorDisplayMessage(cause, resolveMessage) ?? cause.message)
-          : gt`Try again.`,
+        cause instanceof Error ? (errorDisplayMessage(cause, m) ?? cause.message) : gt`Try again.`,
       );
     }
   };

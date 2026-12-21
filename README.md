@@ -116,7 +116,7 @@ The installation links and package names in the original README below refer to u
 
 T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
 
-It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
+It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
 
 ## What you get
 
@@ -141,6 +141,8 @@ It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kir
 | Arch Linux     | `yay -S t3code-bin`                                                  |
 | Nix            | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`         |
 | Debian, Ubuntu | `.deb` from [Releases](https://github.com/pingdotgg/t3code/releases) |
+
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
 
 ### Command line
 

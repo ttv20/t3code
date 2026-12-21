@@ -120,13 +120,13 @@ export function renderPrivilegedScript(plan: ProtectionPlan, mode: "apply" | "un
     }
   } else {
     remove(plan.system.filter((dropIn) => dropIn.shared !== true));
-    const otherUsers = `${quoteShell(plan.systemUnitDir)}/user@*.service.d/${PROTECT_DROP_IN}`;
-    lines.push(`set -- ${otherUsers}`, 'if [ ! -e "$1" ]; then');
-    remove(
-      plan.system.filter((dropIn) => dropIn.shared === true),
-      "  ",
-    );
-    lines.push("fi");
+    const shared = plan.system.filter((dropIn) => dropIn.shared === true);
+    if (shared.length > 0) {
+      const otherUsers = `${quoteShell(plan.systemUnitDir)}/user@*.service.d/${PROTECT_DROP_IN}`;
+      lines.push(`set -- ${otherUsers}`, 'if [ ! -e "$1" ]; then');
+      remove(shared, "  ");
+      lines.push("fi");
+    }
   }
   lines.push(
     "systemctl daemon-reload",
@@ -173,7 +173,7 @@ function parseUnits(text: string): Array<Map<string, string>> {
 }
 
 /** Loaded remote-access units by canonical name, so an alias such as sshd.service counts once. */
-export function loadedRemoteAccessUnits(systemctlShow: string): ReadonlyArray<string> {
+function loadedRemoteAccessUnits(systemctlShow: string): ReadonlyArray<string> {
   const units = parseUnits(systemctlShow)
     .filter((values) => values.get("LoadState") === "loaded")
     .map((values) => values.get("Id") ?? "")

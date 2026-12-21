@@ -1,6 +1,5 @@
-import { prepareNativeMarkdown } from "../lib/markdownDocument";
 import { decodeComposerContextFragment } from "@t3tools/shared/composerContextClipboard";
-
+import { nativeMarkdown } from "../lib/nativeMarkdownStream";
 import { useGT } from "gt-react-native";
 import { isValidElement, useMemo, useState, type ReactElement, type ReactNode } from "react";
 import { Platform, Share, StyleSheet, useWindowDimensions, View } from "react-native";
@@ -18,22 +17,25 @@ import { codeFenceRenderer } from "./codeBlockMarkdown";
 import { HighlightedCodeBlock } from "./HighlightedCodeBlock";
 import { MermaidCodeBlock } from "./MermaidCodeBlock";
 import type { SelectableMarkdownTextProps } from "./SelectableMarkdownText.types";
-import * as Dialog from "../components/ui/Dialog";
-import { Menu } from "../components/ui/Menu";
+
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
+import { Menu } from "../components/ui/Menu";
+import { inlineCodeFileLinkRegexFor } from "@t3tools/shared/markdownLinks";
+import { useEnrichedLinkVariants } from "./useEnrichedLinkVariants";
+import { useRetryingImageSource } from "./useRetryingImageSource";
+import * as Dialog from "../components/ui/Dialog";
+
 import { attachComposerContextClipboard } from "../lib/composerContextClipboard";
+import { notifyClipboardWriteStart } from "../lib/clipboardWriteObserver";
 import { writeCopiedSelectionComposerContext } from "./selectionCopyComposerContext";
 import { copyTextWithHaptic } from "../lib/copyTextWithHaptic";
 import type { HighlightScheme } from "../lib/highlights";
 import {
-  ENRICHED_INLINE_FILE_LINK_REGEX,
   enrichedLinkVariantPattern,
   enrichedModelDetails,
   enrichedModelReference,
   enrichedTextLinkRegex,
 } from "../lib/enrichedLinkPresentation";
-import { useEnrichedLinkVariants } from "./useEnrichedLinkVariants";
-import { useRetryingImageSource } from "./useRetryingImageSource";
 
 function enrichedStyle(
   style: SelectableMarkdownTextProps["textStyle"],
@@ -93,7 +95,7 @@ function enrichedStyle(
       fontFamily: style.boldFontFamily,
       fontWeight: boldFontWeight,
     },
-    link: { color: style.linkColor, underline: false },
+    link: { color: style.linkColor, underline: true },
     code: {
       fontFamily: monospace,
       color: style.inlineCodeColor,
@@ -202,6 +204,7 @@ function codeBlockElement(
         selectable
         selectionColor={textStyle.selectionColor}
         selectionHandleColor={textStyle.selectionHandleColor}
+        onSelectionCopy={notifyClipboardWriteStart}
         accessibilityLabels={accessibilityLabels}
         selectionMenuConfig={selectionMenuConfig}
       />
@@ -227,6 +230,7 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
   const { renderImage, resolveImageSource, fileEmbedLabel } = props;
   const gt = useGT();
   const { themeAppearance, mathRenderingEnabled } = useAppearancePreferences();
+  const mathEnabled = mathRenderingEnabled && !props.userMessage;
   // The library fills in {n}, {content} and {speech} itself when VoiceOver or TalkBack speaks.
   const accessibilityLabels = useMemo<AccessibilityLabels>(
     () => ({
@@ -260,9 +264,15 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
     }),
     [gt],
   );
+  const { windowsDrivePaths } = props;
   const { markdown, fileHrefs } = useMemo(
-    () => prepareNativeMarkdown(props.markdown, ENRICHED_INLINE_FILE_LINK_REGEX, fileEmbedLabel),
-    [props.markdown, fileEmbedLabel],
+    () =>
+      nativeMarkdown(props.markdown, {
+        fileLink: inlineCodeFileLinkRegexFor(windowsDrivePaths),
+        math: mathEnabled,
+        fileEmbedLabel,
+      }),
+    [props.markdown, fileEmbedLabel, mathEnabled, windowsDrivePaths],
   );
   const [parsedLinkUrls, setParsedLinkUrls] = useState<ReadonlyArray<string>>([]);
   const onLinksChange = (links: MarkdownLinkOccurrence[]) => {
@@ -350,15 +360,16 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
     () => decodeComposerContextFragment(props.contextClipboardFragment),
     [props.contextClipboardFragment],
   );
-  const onSelectionCopy = contextClipboardFragment
-    ? (event: SelectionCopyEvent) => {
-        writeCopiedSelectionComposerContext(
-          event,
-          contextClipboardFragment,
-          attachComposerContextClipboard,
-        );
-      }
-    : undefined;
+  const onSelectionCopy = (event: SelectionCopyEvent) => {
+    notifyClipboardWriteStart();
+    if (contextClipboardFragment) {
+      writeCopiedSelectionComposerContext(
+        event,
+        contextClipboardFragment,
+        attachComposerContextClipboard,
+      );
+    }
+  };
   const { fontScale } = useWindowDimensions();
   const baseMarkdownStyle = useMemo(() => {
     const style = enrichedStyle(props.textStyle, themeAppearance === "dark", fontScale);
@@ -391,7 +402,7 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
         block,
         props.textStyle,
         baseMarkdownStyle,
-        mathRenderingEnabled,
+        mathEnabled,
         themeAppearance,
         accessibilityLabels,
         selectionMenuConfig,
@@ -441,23 +452,46 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
           flavor="github"
           selectable
           contextMenuItems={
-            props.onCiteText
+            props.onCopyThought || props.onCiteText || props.onReadFromSelection
               ? [
-                  {
-                    text: gt({ context: "verb, quote selected text" })`Cite`,
-                    icon: "quote.bubble",
-                    onPress: ({ text }) => props.onCiteText?.(text),
-                  },
+                  ...(props.onCopyThought
+                    ? [{ text: gt`Copy thought`, icon: "doc.on.doc", onPress: props.onCopyThought }]
+                    : []),
+                  ...(props.onCiteText
+                    ? [
+                        {
+                          text: gt({ context: "verb, quote selected text" })`Cite`,
+                          icon: "quote.bubble",
+                          onPress: ({ text }: { text: string }) => props.onCiteText?.(text),
+                        },
+                      ]
+                    : []),
+                  ...(props.onReadFromSelection
+                    ? [
+                        {
+                          text: gt`Read from here`,
+                          icon: "speaker.wave.2",
+                          onPress: ({
+                            text,
+                            selection,
+                          }: {
+                            text: string;
+                            selection: { start: number };
+                          }) => props.onReadFromSelection?.({ text, start: selection.start }),
+                        },
+                      ]
+                    : []),
                 ]
               : undefined
           }
           copyLinksAs={contextClipboardFragment ? "markdown" : undefined}
+          onCopyPress={notifyClipboardWriteStart}
           onSelectionCopy={onSelectionCopy}
           selectionMenuConfig={selectionMenuConfig}
           selectionColor={props.textStyle.selectionColor}
           selectionHandleColor={props.textStyle.selectionHandleColor}
           md4cFlags={{
-            latexMath: mathRenderingEnabled,
+            latexMath: mathEnabled,
             hardSoftBreaks: props.preserveSoftBreaks ?? false,
             admonitions: true,
             preserveWindowsPaths: true,
@@ -473,6 +507,10 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
           linkContextMenuItems={linkContextMenuItems}
           linkPillContent={linkPillContent}
           accessibilityLabels={accessibilityLabels}
+          onTextPress={props.onTextPress}
+          highlights={props.highlights}
+          onRenderedTextChange={props.onRenderedTextChange}
+          onHighlightLayout={props.onHighlightLayout}
         />
       </View>
     );

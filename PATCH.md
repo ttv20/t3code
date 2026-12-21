@@ -7,9 +7,13 @@ and Windows x64 desktop clients. The archives and built-in updater use
 
 Each release also attaches `t3-<version>-linux-x64.tgz` for direct npm or Bun installation from its GitHub asset URL. It contains the same executable, web UI, and bundled native dependencies as the standalone archive, without depending on upstream's registry packages.
 
+Before pushing a release, update the Hebrew highlights in `.github/fork-release-notes.md` and set its `since` marker to the latest published tag. The desktop updater reads the summary above GitHub's collapsed `Full changelog` block. The build falls back to highlights from the current comparison if the marker is stale.
+
+For a signed Android-only release, start the pushed tip's commit subject with `release(android):`. The fork workflow uses the same Android version counter and signing key, and publishes an `android-v…` prerelease so desktop and server updates stay on the latest full release. Normal pushes and manual runs still build all clients.
+
 ## In-app server updates
 
-- Upstream's sidebar **Update everything** popup is retained. Its standalone-server publication check uses this fork's GitHub release assets instead of upstream npm, refreshing every five minutes. It updates providers first, remote servers next, and the local desktop app last. Track switching also resolves releases from this fork. A cross-track switch stays blocked when a target release does not supply the database migration compatibility metadata.
+- Upstream's sidebar **Update everything** popup is retained. Its standalone-server publication check uses this fork's GitHub release assets instead of upstream npm, refreshing every five minutes. Each server waits for its own provider updates and staged download. The local desktop app restarts last. Track switching also resolves releases from this fork. A cross-track switch stays blocked when a target release does not supply the database migration compatibility metadata.
 - Web and desktop **Settings → Connections** can check GitHub for newer fork releases even when the bundled client and server have identical versions. The primary machine has a **Check for updates** button; connected remote machines have the same action as a refresh icon.
 - Checks preserve the server's nightly/stable/preview channel and never offer a downgrade. Native mobile uses the same release lookup through its existing environment maintenance screen.
 - Installing uses upstream's remote self-update, progress, reconnect, and optional thread continuation. Settings actions show a confirmation popup naming the destination machine, version, install method, and restart impact; a missing popup host cancels rather than silently installing. These actions update T3 Code only, not provider CLIs.
@@ -30,6 +34,7 @@ Each release also attaches `t3-<version>-linux-x64.tgz` for direct npm or Bun in
 ## Provider usage limits
 
 - The web and desktop composer shows the selected account's reported five-hour and seven-day limits as two miniature meters in its original bottom spacing. Each meter includes a progress bar, used percentage, and minute-updated reset countdown. Usage above 80% is red.
+- Antigravity meters follow the selected model on desktop, web, and mobile. Gemini has its own allowance. Claude and GPT share a separate one. Missing periods stay hidden.
 - The indicator reads upstream's provider usage-limit snapshot and adds no separate polling or persistence. Upstream refreshes provider status on its configured interval and from live turn events.
 - Clicking the meters opens the account email, every reported usage window, exact reset times, last-check time, and a manual refresh action. Available reset credits can be redeemed through the existing permission checks and confirmation dialog. Manual refresh uses upstream's targeted provider refresh.
 - Claude reset choices remain separate in the footer popup and usage views on web, desktop, and mobile. Each choice keeps its own credit ID, available count, expiry, and translated confirmation. A Fable reset restores Fable's allowance and returns its weekly usage; it does not reset the whole weekly allowance. Older servers without typed choices retain the existing reset action.
@@ -40,7 +45,7 @@ Each release also attaches `t3-<version>-linux-x64.tgz` for direct npm or Bun in
 
 - Completion alerts replace the previous alert for the same environment and thread. The next completion removes older per-run local alerts for that thread, and tapping a later run still opens it once. Other threads, environments, and cloud alerts retain their own identity.
 - Opening a thread through any navigation path dismisses its local completion alerts. Returning to that thread from the background also clears them, without dismissing other threads' alerts.
-
+- Android compares the server's visit time with the completion time carried by each local alert. A live visit or reconnect also clears completions already read on another client. Older alerts need a matching run ID when they lack a timestamp.
 - Settings → Notifications can enable local completion alerts without signing in or configuring T3 Connect or Firebase. Notifications require Android's permission.
 - Android's app battery settings may also need to allow background activity so the connection stays active. See [Mobile notifications](docs/user/mobile-notifications.md#local-completion-alerts-on-android).
 - While the app receives live updates in the background, a completed turn can show a notification that opens its thread. The notification title follows the interface language; the thread title retains its original text.
@@ -73,6 +78,7 @@ Translation scope and the reasons behind these choices are recorded in [Translat
 - Lists and quotes share their block's direction, including markers, checkboxes, and quote bars. Empty editor paragraphs continue the preceding paragraph's direction, and keyboard navigation follows the caret's block, including navigation across inline code.
 - Thread titles retain automatic direction in the header, sidebar, command palette, search results, rename fields, and tooltips.
 - Pending question cards and answer choices retain the shared 30% RTL-letter threshold. Choice rows mirror their text and shortcut/checkmark placement for RTL; collapsed previews preserve the question's direction.
+- The citation toolbar stays clear of selected chat text when space permits. Its first action and the comment editor’s save button follow the interface direction.
 - Timeline navigation previews resolve the user message and assistant answer directions separately and apply the same sentence-boundary correction as rendered Markdown.
 - In RTL prose, adjacent Latin words or numbers separated by sentence punctuation or a colon receive a display-only RLM before the next segment. This also works across emphasis and link labels; code and link destinations remain unchanged. The shared sentence-boundary helper also runs in native mobile Markdown. The web layout and preview fixes above do not imply identical native mobile layouts.
 

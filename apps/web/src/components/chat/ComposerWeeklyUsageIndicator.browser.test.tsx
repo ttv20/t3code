@@ -84,7 +84,11 @@ it.each(["en", "he"] as const)("redeems only the confirmed footer choice in %s",
   await using screen = await render(
     <GTProvider locale={locale} translations={translations}>
       <UiLanguageContext value={{ locale, direction: locale === "he" ? "rtl" : "ltr", t }}>
-        <ComposerUsageIndicator environmentId={environmentId} provider={provider} />
+        <ComposerUsageIndicator
+          environmentId={environmentId}
+          provider={provider}
+          model="claude-opus-5-5"
+        />
       </UiLanguageContext>
     </GTProvider>,
   );

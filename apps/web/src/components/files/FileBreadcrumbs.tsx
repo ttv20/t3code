@@ -1,6 +1,7 @@
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { Spinner } from "~/components/ui/spinner";
 import type { EnvironmentId } from "@t3tools/contracts";
+import { projectEntryPath, projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
 import { ArrowLeftIcon, ChevronRightIcon } from "lucide-react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
@@ -30,6 +31,7 @@ import {
 } from "./filePath";
 import { useProjectEntriesQuery } from "./projectFilesQueryState";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
+import { TooltipPath } from "~/components/ui/tooltip";
 
 interface FileBreadcrumbsProps {
   readonly cwd: string;
@@ -58,13 +60,14 @@ function BreadcrumbLabel(props: {
     <SharedTooltipTrigger
       render={
         <span
+          dir="ltr"
           className={cn(
             "block max-w-40 truncate rounded-sm px-0.5",
             props.current ? "font-medium text-foreground" : "text-muted-foreground",
           )}
         />
       }
-      label={props.pathLabel}
+      label={<TooltipPath>{props.pathLabel}</TooltipPath>}
     >
       {props.label}
     </SharedTooltipTrigger>
@@ -110,7 +113,9 @@ function BreadcrumbMenuContent(props: {
       align="start"
       side="bottom"
       onKeyDown={(event) => {
-        if (event.key !== "ArrowLeft" || !canGoBack || parentPath === null) return;
+        const backKey =
+          getComputedStyle(event.currentTarget).direction === "rtl" ? "ArrowRight" : "ArrowLeft";
+        if (event.key !== backKey || !canGoBack || parentPath === null) return;
         event.preventDefault();
         event.stopPropagation();
         props.onDirectoryChange(parentPath);
@@ -119,7 +124,7 @@ function BreadcrumbMenuContent(props: {
       {canGoBack && parentPath !== null ? (
         <>
           <MenuItem closeOnClick={false} onClick={() => props.onDirectoryChange(parentPath)}>
-            <ArrowLeftIcon />
+            <ArrowLeftIcon className="rtl:rotate-180" />
             <span className="truncate">
               <T>
                 Back to <Var>{pathLabel(parentPath, props.projectName)}</Var>
@@ -157,7 +162,7 @@ function BreadcrumbMenuContent(props: {
             value={props.currentFilePath}
             onValueChange={(path) => {
               props.onOpenChange(false);
-              props.onOpenFile(path);
+              props.onOpenFile(projectPanelPath(path));
             }}
           >
             {children.map((entry) => {
@@ -168,14 +173,15 @@ function BreadcrumbMenuContent(props: {
                   <SharedTooltipTrigger
                     render={
                       <span
+                        dir="ltr"
                         className={cn(
                           "min-w-0 flex-1 truncate",
                           entry.ignored && "text-muted-foreground",
                         )}
                       />
                     }
-                    label={entry.path}
-                    side="right"
+                    label={<TooltipPath>{entry.path}</TooltipPath>}
+                    side="inline-end"
                   >
                     {entry.label}
                   </SharedTooltipTrigger>
@@ -188,7 +194,7 @@ function BreadcrumbMenuContent(props: {
                   onClick={() => props.onDirectoryChange(entry.path)}
                 >
                   {row}
-                  <ChevronRightIcon />
+                  <ChevronRightIcon className="rtl:rotate-180" />
                 </MenuItem>
               ) : (
                 <MenuRadioItem
@@ -228,7 +234,8 @@ function BreadcrumbMenuContent(props: {
 function FolderContentsMenu(props: FileBreadcrumbsProps & { readonly crumb: FileBreadcrumb }) {
   const gt = useGT();
   const [open, setOpen] = useState(false);
-  const [directoryPath, setDirectoryPath] = useState(props.crumb.path);
+  const rootPath = projectEntryPath(props.crumb.path);
+  const [directoryPath, setDirectoryPath] = useState(rootPath);
   const [shownFor, setShownFor] = useState({
     crumbPath: props.crumb.path,
     relativePath: props.relativePath,
@@ -236,12 +243,12 @@ function FolderContentsMenu(props: FileBreadcrumbsProps & { readonly crumb: File
   if (shownFor.crumbPath !== props.crumb.path || shownFor.relativePath !== props.relativePath) {
     setShownFor({ crumbPath: props.crumb.path, relativePath: props.relativePath });
     setOpen(false);
-    setDirectoryPath(props.crumb.path);
+    setDirectoryPath(rootPath);
   }
 
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
-    if (nextOpen) setDirectoryPath(props.crumb.path);
+    if (nextOpen) setDirectoryPath(rootPath);
   };
 
   return (
@@ -255,19 +262,19 @@ function FolderContentsMenu(props: FileBreadcrumbsProps & { readonly crumb: File
           />
         }
       >
-        <ChevronRightIcon className="size-3.5" />
+        <ChevronRightIcon className="size-3.5 rtl:rotate-180" />
       </MenuTrigger>
       {open ? (
         <BreadcrumbMenuContent
           cwd={props.cwd}
-          currentFilePath={props.relativePath}
+          currentFilePath={projectEntryPath(props.relativePath)}
           directoryPath={directoryPath}
           environmentId={props.environmentId}
           onDirectoryChange={setDirectoryPath}
           onOpenChange={handleOpenChange}
           onOpenFile={props.onOpenFile}
           projectName={props.projectName}
-          rootPath={props.crumb.path}
+          rootPath={rootPath}
           workspaceMutationId={props.workspaceMutationId}
         />
       ) : null}
@@ -289,14 +296,22 @@ function FolderBreadcrumb(props: {
           type="button"
           onClick={() => props.onNavigate(props.crumb.path)}
           className={cn(
-            "relative block max-w-40 cursor-pointer rounded-sm px-0.5 text-left outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-3 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+            "relative block max-w-40 cursor-pointer rounded-sm px-0.5 text-start outline-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-3 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
             props.descendant ? "text-muted-foreground/70" : "text-muted-foreground",
           )}
         />
       }
-      label={props.crumb.path || props.projectName}
+      label={
+        props.crumb.path ? (
+          <TooltipPath>{props.crumb.path}</TooltipPath>
+        ) : (
+          <bdi dir="ltr">{props.projectName}</bdi>
+        )
+      }
     >
-      <span className="block truncate">{props.crumb.label}</span>
+      <span dir="ltr" className="block truncate">
+        {props.crumb.label}
+      </span>
     </SharedTooltipTrigger>
   );
 }
@@ -342,7 +357,7 @@ export function FileBreadcrumbs(props: FileBreadcrumbsProps) {
               {index === breadcrumbs.length - 1 ? null : hostPath ? (
                 <ChevronRightIcon
                   aria-hidden
-                  className="mx-1 size-3.5 shrink-0 text-muted-foreground/60"
+                  className="mx-1 size-3.5 shrink-0 text-muted-foreground/60 rtl:rotate-180"
                 />
               ) : (
                 <FolderContentsMenu {...props} crumb={crumb} />

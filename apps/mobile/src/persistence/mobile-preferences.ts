@@ -1,4 +1,16 @@
 import { resolveInterfaceLanguage } from "@t3tools/client-runtime/i18n";
+import { ThreadSwipePreferences } from "@t3tools/client-runtime/state/thread-list";
+import {
+  ReadAloudSettings,
+  EnvironmentId,
+  IssueInvolvement,
+  IssueListSort,
+  IssueListState,
+  ProjectId,
+  type ProviderInstanceId,
+  PullRequestMergeMethod,
+  type SidebarProjectGroupingMode,
+} from "@t3tools/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -7,29 +19,27 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { SavedViewIdentity } from "@t3tools/client-runtime/saved-views";
+import { readSearchQueryHistory } from "@t3tools/client-runtime/search-query-history";
+import {
+  PullRequestListControls,
+  PullRequestSavedView,
+} from "@t3tools/client-runtime/pull-request-list";
 import {
   HostPressureDismissal,
   type HostPressureDismissals,
 } from "@t3tools/client-runtime/host-pressure-dismissals";
+
 import {
-  EnvironmentId,
-  IssueInvolvement,
-  IssueListSort,
-  IssueListState,
-  PullRequestInvolvement,
-  PullRequestListFilters,
-  PullRequestListState,
-  type ProviderInstanceId,
-  PullRequestMergeMethod,
-  type SidebarProjectGroupingMode,
-} from "@t3tools/contracts";
-import type { InterfaceDirection, InterfaceLanguage } from "@t3tools/contracts/settings";
-import { ToolCallVisibility } from "@t3tools/contracts/settings";
+  type InterfaceDirection,
+  type InterfaceLanguage,
+  ToolCallVisibility,
+} from "@t3tools/contracts/settings";
 
 import type { AndroidNavigationStyle } from "../lib/androidNavigationStyle";
 import type { MobileFontId, MobileMonoFontId } from "../lib/fontFamilies";
 import type { ComposerEnterBehavior } from "../lib/composerEnterBehavior";
 import type { FollowUpBehavior } from "../lib/followUpBehavior";
+import type { ReviewDefaultSection } from "../features/review/reviewModel";
 import { isMicrophoneKind, type MicrophoneEntry } from "../lib/microphonePriority";
 import { MOBILE_THEME_IDS, type MobileThemeId, type MobileThemeMode } from "../lib/mobileTheme";
 import * as MobileDatabase from "./mobile-database";
@@ -40,23 +50,8 @@ const PREFERENCES_KEY = "t3code.preferences";
 const PREFERENCES_FALLBACK_KEY = "t3code.preferences.fallback";
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 
-export const PullRequestListControls = Schema.Struct({
-  state: PullRequestListState,
-  involvement: PullRequestInvolvement,
-  filters: PullRequestListFilters,
-  projectId: Schema.optional(Schema.String),
-  projectEnvironmentId: Schema.optional(Schema.String),
-  sort: Schema.Literals(["updated", "created", "oldest"]),
-});
-export type PullRequestListControls = typeof PullRequestListControls.Type;
-
-export const PullRequestSavedView = Schema.Struct({
-  ...SavedViewIdentity.fields,
-  environmentId: Schema.NullOr(Schema.String),
-  controls: PullRequestListControls,
-  query: Schema.String,
-});
-export type PullRequestSavedView = typeof PullRequestSavedView.Type;
+export { PullRequestListControls, PullRequestSavedView };
+const isThreadSwipePreferences = Schema.is(ThreadSwipePreferences);
 const isPullRequestSavedView = Schema.is(PullRequestSavedView);
 
 export const IssueSavedView = Schema.Struct({
@@ -69,6 +64,8 @@ export const IssueSavedView = Schema.Struct({
   assignee: Schema.NullOr(
     Schema.Struct({ login: Schema.String, name: Schema.NullOr(Schema.String) }),
   ),
+  projectId: Schema.optional(ProjectId),
+  projectEnvironmentId: Schema.optional(EnvironmentId),
 });
 export type IssueSavedView = typeof IssueSavedView.Type;
 const isIssueSavedView = Schema.is(IssueSavedView);
@@ -145,6 +142,7 @@ const isThreadProject = Schema.is(ThreadProject);
 export interface Preferences {
   readonly interfaceLanguage?: InterfaceLanguage;
   readonly interfaceDirection?: InterfaceDirection;
+  readonly readAloud?: ReadAloudSettings;
   readonly navigationTabOrder?: readonly string[];
   readonly hiddenNavigationTabs?: readonly string[];
   /** Whether pull requests or issues last held the tab bar slot they share. */
@@ -156,6 +154,8 @@ export interface Preferences {
   readonly pullRequestMergeMethod?: PullRequestMergeMethod;
   readonly liveActivitiesEnabled?: boolean;
   readonly localCompletionNotificationsEnabled?: boolean;
+  /** Push only approvals, questions and failures; finished turns stay quiet. */
+  readonly notificationsOnlyWhenNeeded?: boolean;
   readonly themeId?: MobileThemeId;
   readonly lightThemeId?: MobileThemeId;
   readonly darkThemeId?: MobileThemeId;
@@ -170,6 +170,7 @@ export interface Preferences {
   readonly markdownFontSize?: number;
   readonly codeFontSize?: number | null;
   readonly codeWordBreak?: boolean;
+  readonly usageLimitsShowUsed?: boolean;
   readonly mathRenderingEnabled?: boolean;
   /** Unset means on: crash reports are sent unless the user turns them off. */
   readonly crashReportsEnabled?: boolean;
@@ -184,15 +185,31 @@ export interface Preferences {
   /** Hardware-keyboard Return behavior in the composer. */
   readonly composerEnterBehavior?: ComposerEnterBehavior;
   readonly followUpBehavior?: FollowUpBehavior;
+  readonly reviewDefaultSection?: ReviewDefaultSection;
+  /** Unset means off: haptic ticks stay silent until opted in. */
+  readonly streamingHapticsEnabled?: boolean;
+  /** Unset means on: attached images scale down to 2000px on the longest edge unless turned off. */
+  readonly resizeImageAttachments?: boolean;
   /** Alias of interfaceLanguage for the upstream language setting. */
   readonly language?: string;
   readonly microphones?: ReadonlyArray<MicrophoneEntry>;
+  readonly dictationEnabled?: boolean;
+  readonly rawAudioEnabled?: boolean;
   readonly projectGroupingEnabled?: boolean;
   readonly projectGroupingMode?: SidebarProjectGroupingMode;
   readonly toolCallVisibility?: ToolCallVisibility;
+  /** Unset means off; on, a thread opens at its last user message instead of its end. */
+  readonly openThreadsAtLastUserMessage?: boolean;
+  readonly threadSwipes?: ThreadSwipePreferences;
   /** Thread list card layout, stored like the web client's `sidebarRowLayout`. */
   readonly threadRowLayout?: Readonly<Record<string, ReadonlyArray<string>>>;
+  /** When `threadRowLayout` was last set here or by an agent; only newer agent sets apply. */
+  readonly threadRowLayoutSetAt?: string;
+  readonly sidebarThreadGroupTint?: boolean;
   readonly workingShelfEnabled?: boolean;
+  readonly boringSidebarEnabled?: boolean;
+  /** Set once the Labs page's unstable-features warning is accepted. */
+  readonly labsWarningAccepted?: boolean;
   /** The kind of question the Workflows tab's Needs you list was last narrowed to. */
   readonly workflowQuestionKind?: string;
   readonly useLastProjectForNewThreads?: boolean;
@@ -204,7 +221,11 @@ export interface Preferences {
   readonly threadListSettledShelfExpanded?: boolean;
   readonly threadListSnoozedShelfExpanded?: boolean;
   readonly threadListWorkingShelfExpanded?: boolean;
+  readonly threadListCollapsedProjectFolders?: readonly string[];
+  /** Thread groups collapsed or expanded away from how their section starts. */
+  readonly threadListToggledGroups?: readonly string[];
   readonly threadListFilters?: ThreadListFilters;
+  readonly threadSearchHistory?: ReadonlyArray<string>;
   readonly pullRequestListFilters?: PullRequestListPreferences;
   readonly workspaceSelections?: WorkspaceSelections;
   readonly pullRequestSavedViews?: ReadonlyArray<PullRequestSavedView>;
@@ -250,6 +271,7 @@ export class MobilePreferencesStore extends Context.Service<
   }
 >()("@t3tools/mobile/persistence/mobile-preferences/MobilePreferencesStore") {}
 
+const isReadAloudSettings = Schema.is(ReadAloudSettings);
 const isToolCallVisibility = Schema.is(ToolCallVisibility);
 const isPullRequestMergeMethod = Schema.is(PullRequestMergeMethod);
 
@@ -264,6 +286,7 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   const preferences: {
     interfaceLanguage?: InterfaceLanguage;
     interfaceDirection?: InterfaceDirection;
+    readAloud?: ReadAloudSettings;
     navigationTabOrder?: readonly string[];
     hiddenNavigationTabs?: readonly string[];
     sharedSlotTab?: "pullRequests" | "issues";
@@ -273,6 +296,7 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     pullRequestMergeMethod?: PullRequestMergeMethod;
     liveActivitiesEnabled?: boolean;
     localCompletionNotificationsEnabled?: boolean;
+    notificationsOnlyWhenNeeded?: boolean;
     themeId?: MobileThemeId;
     lightThemeId?: MobileThemeId;
     darkThemeId?: MobileThemeId;
@@ -287,6 +311,7 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     markdownFontSize?: number;
     codeFontSize?: number | null;
     codeWordBreak?: boolean;
+    usageLimitsShowUsed?: boolean;
     mathRenderingEnabled?: boolean;
     crashReportsEnabled?: boolean;
     connectionTracesEnabled?: boolean;
@@ -297,13 +322,24 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     hostPressureDismissals?: HostPressureDismissals;
     composerEnterBehavior?: ComposerEnterBehavior;
     followUpBehavior?: FollowUpBehavior;
+    reviewDefaultSection?: ReviewDefaultSection;
+    streamingHapticsEnabled?: boolean;
+    resizeImageAttachments?: boolean;
     language?: string;
     microphones?: ReadonlyArray<MicrophoneEntry>;
+    dictationEnabled?: boolean;
+    rawAudioEnabled?: boolean;
     projectGroupingEnabled?: boolean;
     projectGroupingMode?: SidebarProjectGroupingMode;
     toolCallVisibility?: ToolCallVisibility;
+    openThreadsAtLastUserMessage?: boolean;
+    threadSwipes?: ThreadSwipePreferences;
     threadRowLayout?: Readonly<Record<string, ReadonlyArray<string>>>;
+    threadRowLayoutSetAt?: string;
+    sidebarThreadGroupTint?: boolean;
     workingShelfEnabled?: boolean;
+    boringSidebarEnabled?: boolean;
+    labsWarningAccepted?: boolean;
     workflowQuestionKind?: string;
     useLastProjectForNewThreads?: boolean;
     lastThreadProject?: typeof ThreadProject.Type;
@@ -311,7 +347,10 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     threadListSettledShelfExpanded?: boolean;
     threadListSnoozedShelfExpanded?: boolean;
     threadListWorkingShelfExpanded?: boolean;
+    threadListCollapsedProjectFolders?: readonly string[];
+    threadListToggledGroups?: readonly string[];
     threadListFilters?: ThreadListFilters;
+    threadSearchHistory?: ReadonlyArray<string>;
     pullRequestListFilters?: PullRequestListPreferences;
     workspaceSelections?: WorkspaceSelections;
     pullRequestSavedViews?: ReadonlyArray<PullRequestSavedView>;
@@ -329,6 +368,7 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   if (["auto", "ltr", "rtl"].includes(parsed.interfaceDirection ?? "")) {
     preferences.interfaceDirection = parsed.interfaceDirection;
   }
+  if (isReadAloudSettings(parsed.readAloud)) preferences.readAloud = parsed.readAloud;
 
   if (Array.isArray(parsed.hiddenNavigationTabs)) {
     preferences.hiddenNavigationTabs = parsed.hiddenNavigationTabs.filter(
@@ -364,6 +404,9 @@ function sanitizePreferences(parsed: Preferences): Preferences {
 
   if (typeof parsed.liveActivitiesEnabled === "boolean") {
     preferences.liveActivitiesEnabled = parsed.liveActivitiesEnabled;
+  }
+  if (typeof parsed.notificationsOnlyWhenNeeded === "boolean") {
+    preferences.notificationsOnlyWhenNeeded = parsed.notificationsOnlyWhenNeeded;
   }
   if (
     typeof parsed.themeId === "string" &&
@@ -414,6 +457,8 @@ function sanitizePreferences(parsed: Preferences): Preferences {
     preferences.codeFontSize = parsed.codeFontSize;
   }
   if (typeof parsed.codeWordBreak === "boolean") preferences.codeWordBreak = parsed.codeWordBreak;
+  if (typeof parsed.usageLimitsShowUsed === "boolean")
+    preferences.usageLimitsShowUsed = parsed.usageLimitsShowUsed;
   if (typeof parsed.mathRenderingEnabled === "boolean")
     preferences.mathRenderingEnabled = parsed.mathRenderingEnabled;
   if (typeof parsed.crashReportsEnabled === "boolean") {
@@ -457,7 +502,25 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   if (parsed.followUpBehavior === "queue" || parsed.followUpBehavior === "steer") {
     preferences.followUpBehavior = parsed.followUpBehavior;
   }
-
+  if (
+    parsed.reviewDefaultSection === "branch-range" ||
+    parsed.reviewDefaultSection === "working-tree" ||
+    parsed.reviewDefaultSection === "latest-turn"
+  ) {
+    preferences.reviewDefaultSection = parsed.reviewDefaultSection;
+  }
+  if (typeof parsed.streamingHapticsEnabled === "boolean") {
+    preferences.streamingHapticsEnabled = parsed.streamingHapticsEnabled;
+  }
+  if (typeof parsed.resizeImageAttachments === "boolean") {
+    preferences.resizeImageAttachments = parsed.resizeImageAttachments;
+  }
+  if (typeof parsed.dictationEnabled === "boolean") {
+    preferences.dictationEnabled = parsed.dictationEnabled;
+  }
+  if (typeof parsed.rawAudioEnabled === "boolean") {
+    preferences.rawAudioEnabled = parsed.rawAudioEnabled;
+  }
   if (Array.isArray(parsed.microphones)) {
     preferences.microphones = parsed.microphones.flatMap((entry): MicrophoneEntry[] => {
       if (typeof entry !== "object" || entry === null || !isMicrophoneKind(entry.kind)) return [];
@@ -480,6 +543,12 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   if (isToolCallVisibility(parsed.toolCallVisibility)) {
     preferences.toolCallVisibility = parsed.toolCallVisibility;
   }
+  if (typeof parsed.openThreadsAtLastUserMessage === "boolean") {
+    preferences.openThreadsAtLastUserMessage = parsed.openThreadsAtLastUserMessage;
+  }
+  if (isThreadSwipePreferences(parsed.threadSwipes)) {
+    preferences.threadSwipes = parsed.threadSwipes;
+  }
   if (typeof parsed.threadRowLayout === "object" && parsed.threadRowLayout !== null) {
     preferences.threadRowLayout = Object.fromEntries(
       Object.entries(parsed.threadRowLayout).flatMap(([line, ids]) =>
@@ -487,8 +556,20 @@ function sanitizePreferences(parsed: Preferences): Preferences {
       ),
     );
   }
+  if (typeof parsed.threadRowLayoutSetAt === "string") {
+    preferences.threadRowLayoutSetAt = parsed.threadRowLayoutSetAt;
+  }
+  if (typeof parsed.sidebarThreadGroupTint === "boolean") {
+    preferences.sidebarThreadGroupTint = parsed.sidebarThreadGroupTint;
+  }
   if (typeof parsed.workingShelfEnabled === "boolean") {
     preferences.workingShelfEnabled = parsed.workingShelfEnabled;
+  }
+  if (typeof parsed.boringSidebarEnabled === "boolean") {
+    preferences.boringSidebarEnabled = parsed.boringSidebarEnabled;
+  }
+  if (typeof parsed.labsWarningAccepted === "boolean") {
+    preferences.labsWarningAccepted = parsed.labsWarningAccepted;
   }
   if (typeof parsed.workflowQuestionKind === "string") {
     preferences.workflowQuestionKind = parsed.workflowQuestionKind;
@@ -519,8 +600,22 @@ function sanitizePreferences(parsed: Preferences): Preferences {
   if (typeof parsed.threadListWorkingShelfExpanded === "boolean") {
     preferences.threadListWorkingShelfExpanded = parsed.threadListWorkingShelfExpanded;
   }
+  const uniqueKeys = (keys: readonly unknown[]) => [
+    ...new Set(keys.filter((key): key is string => typeof key === "string" && key.length > 0)),
+  ];
+  if (Array.isArray(parsed.threadListCollapsedProjectFolders)) {
+    preferences.threadListCollapsedProjectFolders = uniqueKeys(
+      parsed.threadListCollapsedProjectFolders,
+    );
+  }
+  if (Array.isArray(parsed.threadListToggledGroups)) {
+    preferences.threadListToggledGroups = uniqueKeys(parsed.threadListToggledGroups);
+  }
   if (isThreadListFilters(parsed.threadListFilters)) {
     preferences.threadListFilters = parsed.threadListFilters;
+  }
+  if (Array.isArray(parsed.threadSearchHistory)) {
+    preferences.threadSearchHistory = readSearchQueryHistory(parsed.threadSearchHistory);
   }
   if (isPullRequestListPreferences(parsed.pullRequestListFilters)) {
     preferences.pullRequestListFilters = parsed.pullRequestListFilters;

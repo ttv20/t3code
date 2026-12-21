@@ -7,7 +7,7 @@ import {
   useRoute,
   type StaticScreenProps,
 } from "@react-navigation/native";
-import { msg, T, useGT } from "gt-react-native";
+import { getMessages, msg, T, useGT } from "gt-react-native";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useAtomValue } from "@effect/atom-react";
@@ -20,7 +20,6 @@ import { AsyncResult, Atom } from "effect/reactivity";
 
 import { AppBar } from "../../components/ui/AppBar";
 import { AppText as Text } from "../../components/ui/AppText";
-import { m } from "../../i18n/messages";
 import { useProjects } from "../../state/entities";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { rootNavigationRef } from "../../lib/rootNavigation";
@@ -71,9 +70,11 @@ const branchCheckouts = makeNewTaskBranchCheckouts({
   onFailure: (request, result) => {
     if (!isAtomCommandInterrupted(result)) {
       const error = squashAtomCommandFailure(result);
-      Dialog.alert(
-        m(msg("Could not switch branch")),
-        errorDisplayMessage(error, m) ?? m(msg("The branch could not be checked out.")),
+      void getMessages().then((m) =>
+        Dialog.alert(
+          m(msg("Could not switch branch")),
+          errorDisplayMessage(error, m) ?? m(msg("The branch could not be checked out.")),
+        ),
       );
     }
     rootNavigationRef.dispatch({

@@ -15,6 +15,10 @@ describe("usage quota translations", () => {
   it("translates quota periods without translating a model's name", () => {
     expect(formatUiUsageWindowLabel("Weekly · Fable", "he")).toBe("מכסה שבועית · Fable");
     expect(formatUiUsageWindowLabel("Session", "he")).toBe("מכסה שוטפת");
+    expect(formatUiUsageWindowLabel("Session", "he", "gemini-5h")).toBe("מכסה שוטפת · Gemini");
+    expect(formatUiUsageWindowLabel("Claude and GPT weekly", "he", "3p-weekly")).toBe(
+      "מכסה שבועית · Claude/GPT",
+    );
     expect(formatUiUsageWindowLabel("Weekly · Fable", "en")).toBe("Weekly · Fable");
   });
   it("uses complete Hebrew labels and summaries instead of positional Left or English fragments", () => {

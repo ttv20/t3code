@@ -1,8 +1,8 @@
 import { formatMessageTree, isMessageTree, type MessagePlainValue } from "@generaltranslation/icu";
 import { icuToMessage, messageTreeToIcu } from "@generaltranslation/icu/convert";
-import { mFallback, msg, type M } from "gt-i18n";
-import { createMessages, hashContent } from "gt-i18n/internal";
-import { nativeLanguageName, resolveLocale } from "./locales.ts";
+import { mSource, msg, type M } from "gt-i18n";
+import { hashContent } from "gt-i18n/internal";
+import { localeDirection, nativeLanguageName, resolveLocale } from "./locales.ts";
 import { HEBREW_UI_MESSAGES } from "./locales/he.ts";
 import { ARABIC_UI_MESSAGES } from "./locales/ar.ts";
 import { PERSIAN_UI_MESSAGES } from "./locales/fa.ts";
@@ -52,7 +52,7 @@ export function resolveUiLocale(
 }
 
 export function resolveUiDirection(locale: UiLocale, direction: InterfaceDirection): UiDirection {
-  return direction === "auto" ? (["he", "ar", "fa"].includes(locale) ? "rtl" : "ltr") : direction;
+  return direction === "auto" ? localeDirection(locale) : direction;
 }
 
 const UI_MESSAGES: Readonly<Record<UiLocale, Readonly<Record<string, string>>>> = {
@@ -84,18 +84,6 @@ export function registerUiTranslationCatalog(locale: string, catalog: unknown): 
   if (catalog && typeof catalog === "object" && !Array.isArray(catalog)) {
     translationCatalogs.set(locale, catalog as Readonly<Record<string, unknown>>);
   }
-}
-
-export function createCatalogMessageResolver(
-  locale: string,
-  catalog: Readonly<Record<string, unknown>> | undefined,
-): M {
-  return catalog
-    ? createMessages({
-        getLocale: () => locale,
-        lookupTranslation: (tree, options) => catalog[hashContent(tree, options)],
-      })
-    : mFallback;
 }
 
 function lookupCatalogMessage(locale: UiLocale, source: string): string | undefined {
@@ -185,7 +173,7 @@ function formatUiDateTime(value: number, locale: UiLocale) {
 }
 
 /** Format past and future instants in the interface language; reject invalid dates. */
-// @effect-diagnostics-next-line globalDate:off -- UI labels also run outside an Effect runtime.
+// oxlint-disable-next-line effecttsgo/global-date -- UI labels also run outside an Effect runtime.
 export function formatUiRelativeTime(value: string, locale: UiLocale, now = Date.now()) {
   const elapsedSeconds = (Date.parse(value) - now) / 1000;
   if (!Number.isFinite(elapsedSeconds)) return null;
@@ -249,7 +237,7 @@ export function createUiMessageResolver(locale: UiLocale): M {
     if (typeof message === "string") return translateUiText(locale, message, variables);
     const source = messageTreeToIcu(message.tree);
     const target = lookupStructuredMessage(locale, source) ?? translateUiText(locale, source);
-    if (source === target) return mFallback(message, variables);
+    if (source === target) return mSource(message, variables);
     const values = { ...message.values, ...variables } as Readonly<
       Record<string, MessagePlainValue>
     >;

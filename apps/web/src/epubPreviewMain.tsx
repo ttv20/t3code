@@ -1,9 +1,10 @@
+import "./i18n/initializeI18n";
 import { epubPreviewRequest } from "@t3tools/shared/filePreview";
 import { T } from "gt-react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter";
 import "./index.css";
-import OfficeViewer from "./components/files/OfficeViewer";
+import { OfficeFilePreview } from "./components/files/OfficeFilePreview";
 import { SharedTooltipProvider } from "./components/ui/shared-tooltip";
 import { UiLanguageProvider } from "./UiLanguageProvider";
 import { I18nProvider } from "./i18n/I18nProvider";
@@ -17,19 +18,19 @@ if (root) {
   startI18n();
   void whenLocaleReady().then(() =>
     createRoot(root).render(
-      <UiLanguageProvider>
-        <I18nProvider>
+      <I18nProvider>
+        <UiLanguageProvider>
           <SharedTooltipProvider>
             {request ? (
-              <OfficeViewer {...request} kind="epub" />
+              <OfficeFilePreview {...request} kind="epub" />
             ) : (
               <p className="p-4 text-sm">
                 <T>The file is unavailable.</T>
               </p>
             )}
           </SharedTooltipProvider>
-        </I18nProvider>
-      </UiLanguageProvider>,
+        </UiLanguageProvider>
+      </I18nProvider>,
     ),
   );
 }

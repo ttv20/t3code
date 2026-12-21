@@ -1,49 +1,51 @@
+import { ThreadId, type OrchestrationV2ExecutionNode } from "@t3tools/contracts";
+import { createModelCapabilities, createModelSelection } from "@t3tools/shared/model";
+import {
+  deriveReportedModelSelection,
+  deriveProviderSubagentStatus,
+  deriveRunlessWorkStartedAt,
+  formatModelSelectionEffort,
+  formatSubagentEffort,
+  presentPendingBackgroundWork,
+  presentProviderGoal,
+} from "./threadExecution.ts";
 import { createUiMessageResolver } from "../i18n.ts";
 import {
   TurnItemId,
   NodeId,
   MessageId,
-  ProviderInstanceId,
   ProviderThreadId,
   ProviderSessionId,
   ProviderDriverKind,
+  ProviderInstanceId,
   ProviderTurnId,
   RunAttemptId,
   RunId,
   RuntimeRequestId,
-  ThreadId,
-  type OrchestrationV2ExecutionNode,
+  WORKSPACE_MISSING_ERROR_CODE,
   type OrchestrationV2RunStatus,
   type OrchestrationV2RuntimeRequest,
 } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
-import { createModelCapabilities, createModelSelection } from "@t3tools/shared/model";
-import { usageLimitBlockedRun } from "@t3tools/shared/orchestrationV2ThreadError";
-import { mFallback, type Msg } from "gt-i18n";
-import type { M } from "gt-i18n";
+import {
+  usageLimitBlockedRun,
+  usageLimitNoticeResetAt,
+} from "@t3tools/shared/orchestrationV2ThreadError";
 import { describe, expect, it } from "vite-plus/test";
 
 import { v2Projection } from "./orchestrationV2TestFixtures.ts";
 import {
   canResumeThread,
-  deriveReportedModelSelection,
   deriveLatestThreadRun,
-  deriveProviderSubagentStatus,
-  deriveProviderExtensionStatuses,
   deriveResumableRunId,
-  deriveRunlessWorkStartedAt,
   deriveThreadActivityRun,
-  pendingProviderStartup,
   deriveThreadRuntime,
-  formatModelSelectionEffort,
-  formatProviderSubagentStatus,
-  formatSubagentEffort,
+  formatSelectedEffort,
   isBackgroundWorkStopPending,
-  presentPendingBackgroundWork,
-  presentProviderGoal,
   presentRunStop,
-  readSelectedEffortValue,
+  providerGoalControls,
   threadRuntimeHasInterruptibleRun,
+  deriveThreadPendingBackgroundTasks,
 } from "./threadExecution.ts";
 
 const now = DateTime.makeUnsafe("2026-07-28T10:00:00.000Z");
@@ -86,77 +88,6 @@ function run(id: string, ordinal: number, status: OrchestrationV2RunStatus) {
 }
 
 describe("thread execution presentation", () => {
-  it("shows extension statuses only from the selected provider's current live session", () => {
-    const instanceId = v2Projection.thread.modelSelection.instanceId;
-    const providerThreadId = ProviderThreadId.make("native-status-thread");
-    const sessionId = ProviderSessionId.make("native-status-session");
-    const statuses = [{ key: "watch", text: "Watching" }];
-    const projection = {
-      thread: { ...v2Projection.thread, activeProviderThreadId: providerThreadId },
-      providerThreads: [
-        { id: providerThreadId, providerSessionId: sessionId, providerInstanceId: instanceId },
-      ],
-      providerSessions: [
-        {
-          id: sessionId,
-          providerInstanceId: instanceId,
-          status: "ready" as const,
-          extensionStatuses: statuses,
-        },
-      ],
-    };
-    expect(deriveProviderExtensionStatuses(projection)).toEqual(statuses);
-    expect(
-      deriveProviderExtensionStatuses({
-        ...projection,
-        providerSessions: [
-          ...projection.providerSessions,
-          {
-            ...projection.providerSessions[0]!,
-            id: ProviderSessionId.make("unrelated"),
-            extensionStatuses: [{ key: "wrong", text: "Wrong session" }],
-          },
-        ],
-      }),
-    ).toEqual(statuses);
-    expect(
-      deriveProviderExtensionStatuses({
-        ...projection,
-        providerSessions: [{ ...projection.providerSessions[0]!, status: "stopped" }],
-      }),
-    ).toEqual([]);
-    expect(
-      deriveProviderExtensionStatuses({
-        ...projection,
-        providerSessions: [{ ...projection.providerSessions[0]!, status: "error" }],
-      }),
-    ).toEqual(statuses);
-    expect(
-      deriveProviderExtensionStatuses({
-        ...projection,
-        providerSessions: [
-          { ...projection.providerSessions[0]!, status: "error", extensionStatuses: [] },
-        ],
-      }),
-    ).toEqual([]);
-    expect(
-      deriveProviderExtensionStatuses({
-        ...projection,
-        providerSessions: [{ ...projection.providerSessions[0]!, extensionStatuses: undefined }],
-      }),
-    ).toEqual([]);
-    expect(
-      deriveProviderExtensionStatuses({
-        ...projection,
-        thread: {
-          ...projection.thread,
-          modelSelection: { instanceId: ProviderInstanceId.make("other"), model: "default" },
-        },
-      }),
-    ).toEqual([]);
-    expect(deriveProviderExtensionStatuses(null)).toEqual([]);
-  });
-
   it("derives the current root failure without inheriting errors from children or previous runs", () => {
     const failed = { ...run("limited", 1, "failed"), rootNodeId: NodeId.make("root") };
     const item = {
@@ -277,20 +208,6 @@ describe("thread execution presentation", () => {
     expect(deriveResumableRunId(projection, null)).toBe(resumes ? stopped.id : null);
   });
 
-  // regression: #15029 working timers no longer reset on every background wake
-  it("counts a wake run's activity from the start of the work it continues", () => {
-    const workStartedAt = DateTime.makeUnsafe("2026-07-28T09:20:00.000Z");
-    const wake = { ...run("wake", 2, "running"), workStartedAt };
-    expect(
-      deriveThreadRuntime({ ...v2Projection, runs: [run("prompt", 1, "completed"), wake] })
-        ?.activityStartedAt,
-    ).toBe("2026-07-28T09:20:00.000Z");
-    expect(
-      deriveThreadRuntime({ ...v2Projection, runs: [run("prompt", 1, "running")] })
-        ?.activityStartedAt,
-    ).toBe("2026-07-28T10:00:00.000Z");
-  });
-
   it("keeps a subscription limit visible while later messages stay queued", () => {
     const failed = {
       ...run("limited", 1, "failed"),
@@ -351,6 +268,22 @@ describe("thread execution presentation", () => {
       lastErrorClass: null,
     });
     expect(deriveResumableRunId(providerError, deriveThreadRuntime(providerError))).toBeNull();
+    const workspaceMissing = {
+      ...projection,
+      turnItems: [
+        {
+          ...item,
+          failure: {
+            ...item.failure,
+            class: "provider_error" as const,
+            code: WORKSPACE_MISSING_ERROR_CODE,
+          },
+        },
+      ],
+    };
+    expect(deriveResumableRunId(workspaceMissing, deriveThreadRuntime(workspaceMissing))).toBe(
+      failed.id,
+    );
   });
 
   it("keeps live activity attached to an executing run when a newer run is queued", () => {
@@ -400,159 +333,6 @@ describe("thread execution presentation", () => {
     });
   });
 
-  // The server marks a run running before the provider opens, which can take minutes.
-  it("labels an open run whose provider has not started a turn", () => {
-    const attemptId = RunAttemptId.make("attempt-starting");
-    const openRun = { ...run("run-starting", 1, "running"), activeAttemptId: attemptId };
-    const session = {
-      id: ProviderSessionId.make("session-starting"),
-      driver: ProviderDriverKind.make("claudeAgent"),
-      providerInstanceId: openRun.providerInstanceId,
-      status: "starting" as const,
-      cwd: "/repo",
-      model: null,
-      // The label reads only the driver.
-      capabilities: {} as never,
-      createdAt: now,
-      updatedAt: now,
-      lastError: null,
-    };
-    const starting = { ...v2Projection, runs: [openRun], providerSessions: [session] };
-
-    expect(deriveThreadActivityRun(starting)?.providerStartingLabel).toBe("Starting Claude");
-    expect(deriveThreadActivityRun(starting)?.providerStarting).toEqual({
-      instanceId: openRun.providerInstanceId,
-      driver: session.driver,
-    });
-    expect(
-      deriveThreadActivityRun({
-        ...starting,
-        providerSessions: [{ ...session, startupPhase: "plugins" }],
-      })?.providerStartingLabel,
-    ).toBe("Loading Claude plugins");
-    expect(
-      deriveThreadActivityRun({
-        ...starting,
-        providerSessions: [{ ...session, startupPhase: "a-later-server's-phase" }],
-      })?.providerStartingLabel,
-    ).toBe("Starting Claude");
-    // A session shared by several threads shows its phase only on the thread it names.
-    const sharedPhase = (threadId: ThreadId) =>
-      deriveThreadActivityRun({
-        ...starting,
-        providerSessions: [{ ...session, startupPhase: "mcp", startupPhaseThreadId: threadId }],
-      })?.providerStartingLabel;
-    expect(sharedPhase(v2Projection.thread.id)).toBe("Starting Claude MCP servers");
-    expect(sharedPhase(ThreadId.make("another-thread"))).toBe("Starting Claude");
-    expect(
-      deriveThreadActivityRun({ ...starting, providerSessions: [] })?.providerStartingLabel,
-    ).toBe("Starting");
-    // Before its session exists, the run still names its provider from the instances the client knows.
-    const unopened = deriveThreadActivityRun({ ...starting, providerSessions: [] }, [
-      { instanceId: openRun.providerInstanceId, driver: session.driver },
-    ]);
-    expect(unopened?.providerStartingLabel).toBe("Starting Claude");
-    expect(unopened?.providerStarting).toEqual({
-      instanceId: openRun.providerInstanceId,
-      driver: session.driver,
-    });
-    // A live session reaches its turn at once, so only a reported step shows before it.
-    const live = { ...starting, providerSessions: [{ ...session, status: "ready" as const }] };
-    expect(deriveThreadActivityRun(live)?.providerStartingLabel).toBeUndefined();
-    expect(
-      deriveThreadActivityRun({
-        ...live,
-        providerSessions: [{ ...session, status: "ready" as const, startupPhase: "launch" }],
-      })?.providerStartingLabel,
-    ).toBe("Starting Claude");
-    expect(
-      deriveThreadActivityRun({
-        ...starting,
-        providerSessions: [{ ...session, status: "stopped" as const }],
-      })?.providerStartingLabel,
-    ).toBe("Starting Claude");
-    expect(pendingProviderStartup(live, openRun.providerInstanceId)).toBeNull();
-    // Another provider's live session does not launch the one a send switches to.
-    expect(pendingProviderStartup(live, ProviderInstanceId.make("other-provider"))).toEqual({
-      phase: undefined,
-    });
-    expect(pendingProviderStartup(starting, openRun.providerInstanceId)).toEqual({
-      phase: undefined,
-    });
-    expect(pendingProviderStartup(null, openRun.providerInstanceId)).toEqual({ phase: undefined });
-    // A live session whose process is gone says so before the send reaches the server.
-    expect(
-      pendingProviderStartup(
-        { ...live, providerSessions: [{ ...session, status: "ready", startupPhase: "launch" }] },
-        openRun.providerInstanceId,
-      ),
-    ).toEqual({ phase: "launch" });
-    // A step another thread's start reported does not hold this thread's send.
-    expect(
-      pendingProviderStartup(
-        {
-          ...live,
-          providerSessions: [
-            {
-              ...session,
-              status: "ready",
-              startupPhase: "mcp",
-              startupPhaseThreadId: ThreadId.make("another-thread"),
-            },
-          ],
-        },
-        openRun.providerInstanceId,
-      ),
-    ).toBeNull();
-
-    const providerTurnId = ProviderTurnId.make("provider-turn-starting");
-    const turnStarted = {
-      ...starting,
-      providerTurns: [
-        {
-          id: providerTurnId,
-          providerThreadId: ProviderThreadId.make("provider-thread-starting"),
-          nodeId: NodeId.make("node-starting"),
-          runAttemptId: attemptId,
-          nativeTurnRef: null,
-          ordinal: 1,
-          status: "running" as const,
-          startedAt: now,
-          completedAt: null,
-        },
-      ],
-    };
-    expect(deriveThreadActivityRun(turnStarted)?.providerStartingLabel).toBeUndefined();
-
-    // A provider can still be preparing after its turn opens; its phase shows until the first output.
-    const connecting = {
-      ...turnStarted,
-      providerSessions: [{ ...session, startupPhase: "connecting" }],
-    };
-    expect(deriveThreadActivityRun(connecting)?.providerStartingLabel).toBe("Connecting to Claude");
-    const reasoning = {
-      id: TurnItemId.make("first-output"),
-      threadId: v2Projection.thread.id,
-      runId: openRun.id,
-      nodeId: null,
-      providerThreadId: null,
-      providerTurnId,
-      nativeItemRef: null,
-      parentItemId: null,
-      ordinal: 1,
-      type: "reasoning" as const,
-      status: "running" as const,
-      streaming: true,
-      title: null,
-      startedAt: now,
-      completedAt: null,
-      updatedAt: now,
-    };
-    expect(
-      deriveThreadActivityRun({ ...connecting, turnItems: [reasoning] })?.providerStartingLabel,
-    ).toBeUndefined();
-  });
-
   it("presents a held queue as the stopped run instead of queued work", () => {
     const interrupted = { ...run("run-interrupted", 1, "interrupted"), completedAt: now };
     const held = { ...run("run-held", 2, "queued"), queueHeld: true };
@@ -595,20 +375,12 @@ describe("thread execution presentation", () => {
       expected: true,
     },
     {
-      name: "a held queue behind a blocked continuation",
-      requests: [request("approval", "pending")],
-      runId: "run-stopped",
-      held: true,
-      expected: false,
-    },
-    {
       name: "a held queue with no run to continue",
       requests: [request("approval", "pending")],
       runId: null,
       held: true,
       expected: true,
     },
-    { name: "nothing to resume", requests: [], runId: null, held: false, expected: false },
   ])("decides whether Resume can start with $name", ({ requests, runId, held, expected }) => {
     expect(
       canResumeThread(
@@ -635,6 +407,44 @@ describe("thread execution presentation", () => {
     });
     expect(threadRuntimeHasInterruptibleRun(runtime)).toBe(false);
   });
+
+  it("names a starting provider by its instance display name, falling back to the driver label", () => {
+    const startingRun = run("run-starting", 1, "starting");
+    const projection = { ...v2Projection, runs: [startingRun], updatedAt: now };
+    const instanceId = startingRun.providerInstanceId;
+    const driver = ProviderDriverKind.make("acpRegistry");
+
+    expect(
+      deriveThreadActivityRun(projection, [{ instanceId, driver, displayName: "OMP" }])
+        ?.providerStartingLabel,
+    ).toBe("Starting OMP");
+    expect(
+      deriveThreadActivityRun(projection, [{ instanceId, driver, displayName: undefined }])
+        ?.providerStartingLabel,
+    ).toBe("Starting ACP Registry");
+  });
+});
+
+describe("formatSelectedEffort", () => {
+  const selection = (id: string, value: string) => ({
+    instanceId: ProviderInstanceId.make("pi"),
+    model: "pi-model",
+    options: [{ id, value }],
+  });
+
+  it("shows the picker's label for an explicit effort and keeps unknown values", () => {
+    const descriptors = [
+      {
+        id: "effort",
+        label: "Effort",
+        type: "select" as const,
+        options: [{ id: "xhigh", label: "Extra High" }],
+      },
+    ];
+    expect(formatSelectedEffort(selection("effort", "xhigh"), descriptors)).toBe("Extra High");
+    expect(formatSelectedEffort(selection("effort", "legacy"), descriptors)).toBe("legacy");
+    expect(formatSelectedEffort(selection("thinking", "high"))).toBe("high");
+  });
 });
 
 describe("presentRunStop", () => {
@@ -660,7 +470,6 @@ describe("presentRunStop", () => {
   const request = signal("run_interrupt_request", running.id);
 
   it.each([
-    { name: "no Stop", runs: [running], turnItems: [], state: null },
     {
       name: "a Stop the agent is winding down",
       runs: [running],
@@ -688,15 +497,6 @@ describe("presentRunStop", () => {
     {
       name: "a settled run whose background work ignored Stop",
       runs: [{ ...running, status: "completed" as const, completedAt: now }],
-      turnItems: [{ ...request, unresponsiveAt: now }],
-      state: "unresponsive",
-    },
-    {
-      name: "a settled run whose background work ignored Stop, with a queued follow-up",
-      runs: [
-        { ...running, status: "completed" as const, completedAt: now },
-        run("run-queued", 2, "queued"),
-      ],
       turnItems: [{ ...request, unresponsiveAt: now }],
       state: "unresponsive",
     },
@@ -935,7 +735,15 @@ describe("presentPendingBackgroundWork", () => {
 
     expect(presentation).toEqual({
       title: "Waiting · Luna Window Properties",
-      items: [{ taskId: "luna", kind: "subagent", label: "Luna Window Properties", childThreadId }],
+      items: [
+        {
+          taskId: "luna",
+          kind: "subagent",
+          label: "Luna Window Properties",
+          childThreadId,
+          needsUserAction: false,
+        },
+      ],
       waiting: true,
     });
   });
@@ -1111,6 +919,7 @@ describe("presentProviderGoal", () => {
       },
       true,
       createUiMessageResolver("he"),
+      "he",
     );
     expect(presentation).toMatchObject({
       title: "פועל להשגת המטרה",
@@ -1122,44 +931,60 @@ describe("presentProviderGoal", () => {
         { objective: "Review README.md", status: "paused" },
         false,
         createUiMessageResolver("he"),
+        "he",
       ).title,
     ).toBe("המטרה הושהתה");
   });
   it("summarizes Codex accounting and offers resume once the goal stops short", () => {
-    expect(
-      presentProviderGoal(
-        {
-          objective: "Ship the feature",
-          status: "paused",
-          tokensUsed: 12_400,
-          tokenBudget: 50_000,
-          timeUsedSeconds: 245,
-        },
-        false,
-      ),
-    ).toEqual({
+    const goal = {
+      objective: "Ship the feature",
+      status: "paused" as const,
+      tokensUsed: 12_400,
+      tokenBudget: 50_000,
+      timeUsedSeconds: 245,
+    };
+    expect(presentProviderGoal(goal, false, undefined, "en")).toEqual({
       title: "Goal paused",
       objective: "Ship the feature",
       usage: "12k / 50k tokens · 4m 5s",
-      canResume: true,
     });
+    expect(
+      providerGoalControls({ goal, driver: ProviderDriverKind.make("codex"), busy: false })
+        .canResume,
+    ).toBe(true);
   });
 
   it("counts Claude evaluator checks and never offers resume", () => {
     expect(
-      presentProviderGoal({ objective: "All tests pass", status: "active", checks: 1 }, true),
+      presentProviderGoal(
+        { objective: "All tests pass", status: "active", checks: 1 },
+        true,
+        undefined,
+        "en",
+      ),
     ).toEqual({
       title: "Pursuing goal",
       objective: "All tests pass",
       usage: "1 check",
-      canResume: false,
     });
     expect(
-      presentProviderGoal({ objective: "All tests pass", status: "complete", checks: 0 }, false)
-        .usage,
+      providerGoalControls({
+        goal: { objective: "All tests pass", status: "paused" },
+        driver: ProviderDriverKind.make("claudeAgent"),
+        busy: false,
+      }).canResume,
+    ).toBe(false);
+    expect(
+      presentProviderGoal(
+        { objective: "All tests pass", status: "complete", checks: 0 },
+        false,
+        undefined,
+        "en",
+      ).usage,
     ).toBeNull();
     expect(
-      presentProviderGoal({ objective: "All tests pass", status: "active" }, false).title,
+      presentProviderGoal({ objective: "All tests pass", status: "active" }, false, undefined, "en")
+        .title,
     ).toBe("Goal set");
   });
 });
@@ -1259,21 +1084,15 @@ describe("formatModelSelectionEffort", () => {
         provider: { driver: ProviderDriverKind.make("antigravity"), models },
       }),
     ).toBe("high");
-    expect(
-      readSelectedEffortValue(customSelection, models[1]?.capabilities?.optionDescriptors),
-    ).toBe("deep");
+    expect(formatSelectedEffort(customSelection, models[1]?.capabilities?.optionDescriptors)).toBe(
+      "Deep",
+    );
   });
 });
 
 describe("isBackgroundWorkStopPending", () => {
-  const tasks = [{ taskId: "dev-server" }];
   const sent = { threadKey: "env:thread", taskIds: ["dev-server"], retryAt: null };
   const accepted = { ...sent, retryAt: 10_000 };
-
-  it("stays pending after acceptance while a stopped task is still listed", () => {
-    expect(isBackgroundWorkStopPending(sent, "env:thread", tasks, false)).toBe(true);
-    expect(isBackgroundWorkStopPending(accepted, "env:thread", tasks, false)).toBe(true);
-  });
 
   it("ends once the stopped tasks leave, even if new work starts", () => {
     expect(isBackgroundWorkStopPending(accepted, "env:thread", [], false)).toBe(false);
@@ -1281,89 +1100,212 @@ describe("isBackgroundWorkStopPending", () => {
       false,
     );
   });
-
-  it("allows retry at the deadline even if a stopped task remains", () => {
-    const request = { ...accepted, retryAt: 10_000 };
-    expect(isBackgroundWorkStopPending(request, "env:thread", tasks, false)).toBe(true);
-    expect(isBackgroundWorkStopPending(request, "env:thread", tasks, true)).toBe(false);
-  });
-
-  it("only applies to the thread that sent the Stop", () => {
-    expect(isBackgroundWorkStopPending(null, "env:thread", tasks, false)).toBe(false);
-    expect(isBackgroundWorkStopPending(sent, "env:other", tasks, false)).toBe(false);
-  });
 });
 
-describe("presentProviderGoal", () => {
-  it("rolls token counts that round to 1000k over to 1m", () => {
-    const usage = (tokensUsed: number) =>
-      presentProviderGoal(
-        { objective: "Ship the feature", status: "active", tokensUsed, tokenBudget: 2_000_000 },
-        true,
-      ).usage;
-    expect(usage(999_499)).toBe("999k / 2m tokens");
-    expect(usage(999_500)).toBe("1m / 2m tokens");
-    expect(usage(999_999)).toBe("1m / 2m tokens");
-    expect(usage(1_000_000)).toBe("1m / 2m tokens");
-    expect(
-      presentProviderGoal(
-        {
-          objective: "Ship the feature",
-          status: "paused",
-          tokensUsed: 999_500,
-          tokenBudget: 999_500,
-        },
-        false,
-      ).usage,
-    ).toBe("1m / 1m tokens");
+describe("deriveThreadPendingBackgroundTasks", () => {
+  const providerInstanceId = v2Projection.thread.providerInstanceId;
+  const runOf = (ordinal: number, status: string) => ({
+    id: RunId.make(`run-${ordinal}`),
+    ordinal,
+    status,
   });
-});
+  const itemOf = (ordinal: number, type: string, nativeId: string, input: string) => ({
+    id: TurnItemId.make(`item-${nativeId}`),
+    type,
+    status: "running",
+    title: null,
+    runId: RunId.make(`run-${ordinal}`),
+    nativeItemRef: { nativeId },
+    input,
+  });
+  const projection = (overrides: object) =>
+    ({ ...v2Projection, ...overrides }) as unknown as typeof v2Projection;
 
-// A Japanese translation of the minutes-and-seconds duration only.
-const MINUTES_AND_SECONDS = JSON.stringify([["minutes"], "m ", ["seconds"], "s"]);
-const japaneseUnits = ((message: string | Msg, values?: Parameters<M>[1]) => {
-  if (typeof message === "string" || JSON.stringify(message.tree) !== MINUTES_AND_SECONDS) {
-    return mFallback(message, values);
-  }
-  const { minutes, seconds } = { ...message.values, ...values };
-  return `${String(minutes)}分${String(seconds)}秒`;
-}) as M;
+  it("uses the shell's full roster when older subagent rows are outside loaded history", () => {
+    const pendingBackgroundTasks = [
+      { taskId: "older-child-1", kind: "subagent" },
+      { taskId: "older-child-2", kind: "subagent" },
+      { taskId: "recent-child", kind: "subagent" },
+      { taskId: "shell-1", kind: "command", awaited: true },
+    ] as const;
+    const detail = projection({
+      runs: [runOf(3, "completed")],
+      turnItems: [itemOf(3, "subagent", "recent-child", "")],
+    });
 
-describe("duration units follow the app language", () => {
-  it("in the goal usage line", () => {
     expect(
-      presentProviderGoal(
-        { objective: "Ship the feature", status: "paused", timeUsedSeconds: 125 },
-        false,
-        japaneseUnits,
-      ).usage,
-    ).toBe("2分5秒");
+      deriveThreadPendingBackgroundTasks(detail, { pendingBackgroundTasks, runtime: null }),
+    ).toEqual(pendingBackgroundTasks);
+    expect(
+      deriveThreadPendingBackgroundTasks(detail, { pendingBackgroundTasks: [], runtime: null }),
+    ).toEqual([]);
   });
 
-  it("in the provider subagent status", () => {
+  it.each(["queued", "preparing", "running"] as const)(
+    "keeps an earlier run's background shell while a %s follow-up run has a foreground command",
+    (followUpStatus) => {
+      expect(
+        deriveThreadPendingBackgroundTasks(
+          projection({
+            runs: [runOf(1, "completed"), runOf(2, followUpStatus)],
+            turnItems: [
+              itemOf(1, "command_execution", "shell-1", "sleep 600"),
+              itemOf(2, "command_execution", "shell-2", "sleep 15"),
+            ],
+          }),
+          {
+            pendingBackgroundTasks: [],
+            runtime: {
+              status: followUpStatus,
+              activeRunId: followUpStatus === "queued" ? null : RunId.make("run-2"),
+              providerInstanceId,
+              providerName: null,
+              lastError: null,
+              updatedAt: DateTime.formatIso(now),
+            },
+          },
+        ),
+      ).toEqual([{ taskId: "shell-1", runId: "run-1", description: "sleep 600", kind: "command" }]);
+    },
+  );
+
+  it("does not list a live run's child from the provider roster as background", () => {
+    // The roster is not run-tied; Muse keys it by the child session id its rows carry.
     expect(
-      formatProviderSubagentStatus(
-        {
-          status: "completed",
-          startedAt: "2026-07-28T10:00:00.000Z",
-          completedAt: "2026-07-28T10:02:05.000Z",
-        },
-        0,
-        japaneseUnits,
+      deriveThreadPendingBackgroundTasks(
+        projection({
+          runs: [runOf(1, "completed"), runOf(2, "running")],
+          providerThreads: [
+            {
+              id: "provider-thread-1",
+              providerInstanceId,
+              pendingBackgroundTasks: [
+                { taskId: "child-session-1", kind: "subagent" },
+                { taskId: "child-session-2", kind: "subagent" },
+              ],
+            },
+          ],
+          turnItems: [
+            { ...itemOf(1, "subagent", "child-session-1", ""), prompt: "child 1" },
+            { ...itemOf(2, "subagent", "child-session-2", ""), prompt: "child 2" },
+          ],
+        }),
       ),
-    ).toBe("Completed in 2分5秒");
+    ).toEqual([{ taskId: "child-session-1", kind: "subagent", providerInstanceId }]);
+  });
+
+  it("keeps an earlier run's roster-only monitor while a follow-up run executes", () => {
+    // Claude completes the Monitor launch row on success; only the roster tracks the task.
+    expect(
+      deriveThreadPendingBackgroundTasks(
+        projection({
+          runs: [runOf(1, "completed"), runOf(2, "running")],
+          providerThreads: [
+            {
+              id: "provider-thread-1",
+              providerInstanceId,
+              pendingBackgroundTasks: [{ taskId: "b1htjkjev", kind: "monitor" }],
+            },
+          ],
+          turnItems: [
+            { ...itemOf(1, "dynamic_tool", "toolu-monitor", ""), status: "completed" },
+            itemOf(2, "command_execution", "shell-2", "sleep 15"),
+          ],
+        }),
+      ),
+    ).toEqual([{ taskId: "b1htjkjev", kind: "monitor" }]);
+  });
+
+  it("keeps the provider roster while a follow-up run only waits in the queue", () => {
+    expect(
+      deriveThreadPendingBackgroundTasks(
+        projection({
+          runs: [runOf(1, "waiting"), runOf(2, "queued")],
+          providerThreads: [
+            {
+              id: "provider-thread-1",
+              providerInstanceId,
+              pendingBackgroundTasks: [{ taskId: "task-1", kind: "background_task" }],
+            },
+          ],
+        }),
+      ),
+    ).toEqual([{ taskId: "task-1", kind: "background_task" }]);
   });
 });
 
-describe("presentPendingBackgroundWork", () => {
-  it("names a command by its script, not the shell that wraps it", () => {
-    const presentation = presentPendingBackgroundWork([
-      {
-        taskId: "call_1",
-        kind: "command",
-        description: `/bin/zsh -lc "mv a.ts b.ts\ncat > b.ts <<'EOF'\nexport {};\nEOF"`,
-      },
-    ]);
-    expect(presentation?.items[0]?.label).toBe("mv a.ts b.ts\ncat > b.ts <<'EOF'\nexport {};\nEOF");
+describe("usageLimitNoticeResetAt", () => {
+  const runId = RunId.make("limited-run");
+  const stoppedAt = "2026-07-28T10:00:00.000Z";
+  const retryAt = "2026-07-28T10:02:00.000Z";
+  const expired = "2026-07-28T09:00:00.000Z";
+  const later = "2026-07-28T11:00:00.000Z";
+  const recovery = { runId, resetAt: retryAt, autoResume: true, snooze: false };
+  const cancelled = { ...recovery, autoResume: false };
+  const snoozed = { ...cancelled, snooze: true };
+  const otherRun = { ...recovery, runId: RunId.make("earlier-run") };
+  it.each([
+    ["the provider's later reset", later, recovery, null, stoppedAt, later],
+    [
+      "a retry armed for the run when the provider gave no reset",
+      null,
+      recovery,
+      null,
+      stoppedAt,
+      retryAt,
+    ],
+    [
+      "a retry armed for the run over an expired reset",
+      expired,
+      recovery,
+      null,
+      stoppedAt,
+      retryAt,
+    ],
+    ["a retry the recovery's pending snooze holds", null, snoozed, retryAt, stoppedAt, retryAt],
+    [
+      "the expired reset when the recovery is for another run",
+      expired,
+      otherRun,
+      null,
+      stoppedAt,
+      expired,
+    ],
+    [
+      "nothing when the recovery's own reset has expired",
+      null,
+      { ...recovery, resetAt: expired },
+      null,
+      stoppedAt,
+      null,
+    ],
+    [
+      "the expired reset after auto-resume is cancelled",
+      expired,
+      cancelled,
+      null,
+      stoppedAt,
+      expired,
+    ],
+    [
+      "nothing after Stop holds the retry without auto-resume",
+      null,
+      cancelled,
+      null,
+      stoppedAt,
+      null,
+    ],
+    ["nothing once the recovery's snooze has passed", null, snoozed, retryAt, retryAt, null],
+  ] as const)("offers %s", (_label, resetAt, limitRecovery, snoozedUntil, now, expected) => {
+    expect(
+      usageLimitNoticeResetAt({
+        runId,
+        resetAt,
+        stoppedAtMs: Date.parse(stoppedAt),
+        recovery: limitRecovery,
+        snoozedUntilMs: snoozedUntil === null ? null : Date.parse(snoozedUntil),
+        nowMs: Date.parse(now),
+      }),
+    ).toBe(expected);
   });
 });

@@ -6,6 +6,7 @@ import {
   applyPullRequestFilterChange,
   parsePullRequestQuery,
   pullRequestMenuFilters,
+  typedAuthorsConflict,
 } from "@t3tools/client-runtime/pull-request-query";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 
@@ -42,6 +43,7 @@ import {
   distinctIgnoringCase,
   filterPullRequestList,
   scopedPullRequestListKey as pullRequestKey,
+  pullRequestListCoveredRepositories,
   pullRequestListFacets,
   pullRequestListInput,
   pullRequestListRowsAreEqual,
@@ -189,6 +191,19 @@ export function PullRequestsScreen(
   const sidebar = props.sidebar === true || (primaryColumn !== null && paneRole === "sidebar");
   const selectedKey = props.selectedPullRequestKey ?? primaryColumn?.selectedPullRequestKey;
   const connectedKey = connectedTargets.map((target) => target.environmentId).join("\n");
+  const connectedEnvironmentIds = useMemo(
+    () => new Set(connectedKey ? connectedKey.split("\n") : []),
+    [connectedKey],
+  );
+  const coveredRepositories = useMemo(
+    () =>
+      pullRequestListCoveredRepositories(
+        result.answeredHeads,
+        allProjects,
+        connectedEnvironmentIds,
+      ),
+    [result.answeredHeads, allProjects, connectedEnvironmentIds],
+  );
   const entries = useMemo(
     () =>
       filterPullRequestList(
@@ -197,9 +212,10 @@ export function PullRequestsScreen(
         result.data?.viewers ?? {},
         query,
         result.data.localSearchHosts,
-        new Set(connectedKey.split("\n")),
+        connectedEnvironmentIds,
+        coveredRepositories,
       ),
-    [result.entries, controls, query, result.data, connectedKey],
+    [result.entries, controls, query, result.data, connectedEnvironmentIds, coveredRepositories],
   );
   const facets = pullRequestListFacets(result.entries);
   const [knownFacets, setKnownFacets] = useState({ environmentId, source: facets, ...facets });
@@ -242,8 +258,14 @@ export function PullRequestsScreen(
       ...controls,
       filters: pullRequestMenuFilters(parsePullRequestQuery(typedQuery).filters, controls.filters),
     },
-    onChange: (next) => {
-      const update = applyPullRequestFilterChange(typedQuery, controls.filters, next.filters);
+    hidesAuthor: typedAuthorsConflict(parsePullRequestQuery(typedQuery).filters),
+    onChange: (next, reset) => {
+      const update = applyPullRequestFilterChange(
+        typedQuery,
+        controls.filters,
+        next.filters,
+        reset,
+      );
       listControls.setControls(environmentId, { ...next, filters: update.filters });
       if (update.query !== typedQuery)
         workspace.dispatch({ type: "query", tab: "pullRequests", query: update.query });

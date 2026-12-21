@@ -23,7 +23,8 @@ import { AppBar } from "../../components/ui/AppBar";
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
 import { GlassSurface } from "../../components/ui/GlassSurface";
-import { compareTimestamps, relativeTime } from "../../lib/time";
+import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
+import { compareTimestamps } from "../../lib/time";
 import { composerPullRequests } from "../../state/pull-requests";
 import { useEnvironmentQuery } from "../../state/query";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -31,12 +32,10 @@ import { PullRequestCompletionSuggestions } from "./PullRequestCompletionSuggest
 import { PullRequestMarkdown, PullRequestMarkdownRepository } from "./PullRequestMarkdown";
 import { PullRequestAvatar } from "./PullRequestPresentation";
 import { PullRequestCommentFooter } from "./PullRequestReactions";
-import { pullRequestReviewKey } from "./pullRequestReviewDrafts";
 import { usePullRequestCompletions } from "./usePullRequestCompletions";
 import { pullRequestTarget, type PullRequestParams } from "./usePullRequestDiff";
 import { usePullRequestPermissions } from "./usePullRequestPermissions";
-
-import { m } from "../../i18n/messages";
+import { pullRequestReviewKey } from "@t3tools/client-runtime/pull-request-review-drafts";
 
 export function PullRequestDiscussionScreen({
   route,
@@ -109,7 +108,7 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
       const cause = squashAtomCommandFailure(result);
       setError(
         cause instanceof Error
-          ? (errorDisplayMessage(cause, m) ?? cause.message)
+          ? (errorDisplayMessage(cause, messages) ?? cause.message)
           : gt`The provider could not complete this action.`,
       );
     }
@@ -269,7 +268,7 @@ function Discussion({ params }: { params: PullRequestParams & { readonly discuss
                     {comment.author?.login ?? gt`Unknown author`}
                   </Text>
                   <Text className="text-2xs text-foreground-muted">
-                    {relativeTime(comment.createdAt, undefined, messages)}
+                    {formatCompactRelativeTime(comment.createdAt, messages)}
                   </Text>
                 </View>
                 <PullRequestMarkdown markdown={comment.body} />

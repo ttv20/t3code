@@ -1,3 +1,4 @@
+import { formatDateTimeTimestamp } from "./timestampFormat";
 import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@t3tools/contracts/settings";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -66,9 +67,9 @@ async function renderApp(children: ReactNode) {
   else for (const listener of state.runtimeListeners) listener();
   await whenLocaleReady();
   return render(
-    <UiLanguageProvider>
-      <I18nProvider>{children}</I18nProvider>
-    </UiLanguageProvider>,
+    <I18nProvider>
+      <UiLanguageProvider>{children}</UiLanguageProvider>
+    </I18nProvider>,
     { router: false, locale: false },
   );
 }
@@ -100,6 +101,15 @@ describe("interface language in the document and portals", () => {
       // The language fixture has no navigation.
       await using _screen = await renderApp(<PortalLabel />);
       expect(portalText()).toBe(label);
+      const instant = "2026-07-01T17:18:00Z";
+      expect(formatDateTimeTimestamp(instant, "12-hour")).toBe(
+        new Intl.DateTimeFormat(locale, {
+          calendar: "gregory",
+          dateStyle: "medium",
+          timeStyle: "short",
+          hour12: true,
+        }).format(new Date(instant)),
+      );
       expect(document.documentElement.lang).toBe(locale);
       expect(document.documentElement.dir).toBe(direction);
       await changePreferences({ interfaceLanguage: "en" });

@@ -3,11 +3,14 @@
   "locales": ["es", "zh", "pt-BR", "fr", "de", "ja", "ko", "ru", "sv", "pl", "he", "ar", "fa"],
   "src": [
     "src/**/*.{ts,tsx}",
+    "../mobile-nitro/src/**/*.{ts,tsx}",
     "../../packages/client-runtime/src/**/*.{ts,tsx}",
     "../../packages/shared/src/**/*.{ts,tsx}",
+    "!../../packages/{client-runtime,shared}/src/**/*.test.{ts,tsx}",
     "!**/*.test.{ts,tsx}",
     "!../../packages/client-runtime/src/**/*.test.{ts,tsx}",
-    "!../../packages/shared/src/**/*.test.{ts,tsx}"
+    "!../../packages/shared/src/**/*.test.{ts,tsx}",
+    "!../mobile-nitro/src/**/*.test.{ts,tsx}"
   ],
   "files": {
     "gt": {

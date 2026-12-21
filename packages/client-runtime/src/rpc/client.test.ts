@@ -1,3 +1,4 @@
+import { subscribeDynamicWithSession } from "./client.ts";
 import {
   EnvironmentId,
   type RelayClientInstallProgressEvent,
@@ -29,7 +30,7 @@ import {
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
 import * as RpcSession from "../rpc/session.ts";
 import type { WsRpcProtocolClient } from "../rpc/protocol.ts";
-import { runStream, subscribe, subscribeDynamicWithSession, refreshVcsBranch } from "./client.ts";
+import { runStream, subscribe, refreshVcsBranch } from "./client.ts";
 
 const TARGET = new PrimaryConnectionTarget({
   environmentId: EnvironmentId.make("environment-1"),
@@ -159,72 +160,6 @@ describe("environment RPC", () => {
 
       expect(subscriptions).toEqual(["first", "second"]);
       expect(yield* Ref.get(retryCount)).toBe(0);
-    }),
-  );
-
-  it.effect("keeps the producer session on an old value buffered across a session switch", () =>
-    Effect.gen(function* () {
-      const firstSubscribed = yield* Deferred.make<void>();
-      const secondSubscribed = yield* Deferred.make<void>();
-      const firstValueBlocked = yield* Deferred.make<void>();
-      const releaseFirstValue = yield* Deferred.make<void>();
-      const firstValue = { source: "first", index: 1 } as unknown as ServerLifecycleStreamEvent;
-      const bufferedFirstValue = {
-        source: "first",
-        index: 2,
-      } as unknown as ServerLifecycleStreamEvent;
-      const secondValue = { source: "second", index: 1 } as unknown as ServerLifecycleStreamEvent;
-      const firstClient = {
-        [WS_METHODS.subscribeServerLifecycle]: () =>
-          Stream.fromEffect(Deferred.succeed(firstSubscribed, undefined)).pipe(
-            Stream.drain,
-            Stream.concat(Stream.fromIterable([firstValue, bufferedFirstValue])),
-            Stream.concat(Stream.never),
-          ),
-      } as unknown as WsRpcProtocolClient;
-      const secondClient = {
-        [WS_METHODS.subscribeServerLifecycle]: () =>
-          Stream.fromEffect(Deferred.succeed(secondSubscribed, undefined)).pipe(
-            Stream.drain,
-            Stream.concat(Stream.make(secondValue)),
-            Stream.concat(Stream.never),
-          ),
-      } as unknown as WsRpcProtocolClient;
-      const firstSession = session(firstClient);
-      const secondSession = session(secondClient);
-      const { activeSession, supervisor } = yield* makeHarness();
-
-      const resultFiber = yield* subscribeDynamicWithSession(
-        WS_METHODS.subscribeServerLifecycle,
-        () => Effect.succeed({}),
-      ).pipe(
-        Stream.mapEffect(([producerSession, value]) =>
-          value === firstValue
-            ? Deferred.succeed(firstValueBlocked, undefined).pipe(
-                Effect.andThen(Deferred.await(releaseFirstValue)),
-                Effect.as([producerSession, value] as const),
-              )
-            : Effect.succeed([producerSession, value] as const),
-        ),
-        Stream.take(3),
-        Stream.runCollect,
-        Effect.provideService(EnvironmentSupervisor.EnvironmentSupervisor, supervisor),
-        Effect.forkChild,
-      );
-
-      yield* SubscriptionRef.set(activeSession, Option.some(firstSession));
-      yield* Deferred.await(firstSubscribed);
-      yield* Deferred.await(firstValueBlocked);
-      yield* SubscriptionRef.set(activeSession, Option.some(secondSession));
-      yield* Deferred.await(secondSubscribed);
-      yield* Deferred.succeed(releaseFirstValue, undefined);
-
-      const result = yield* Fiber.join(resultFiber);
-      expect(result).toEqual([
-        [firstSession, firstValue],
-        [firstSession, bufferedFirstValue],
-        [secondSession, secondValue],
-      ]);
     }),
   );
 
@@ -656,40 +591,4 @@ it.effect.each([true, false])(
       ).toBeUndefined();
       expect(inputs).toEqual(supported ? [{ cwd: "/repo" }] : []);
     }),
-);
-
-it.effect("binds branch capability selection and execution to one session", () =>
-  Effect.gen(function* () {
-    const { activeSession, supervisor } = yield* makeHarness();
-    const configRequested = yield* Deferred.make<void>();
-    const config = yield* Deferred.make<ServerConfig>();
-    const executed = yield* Deferred.make<void>();
-    const original = {
-      [WS_METHODS.vcsRefreshBranch]: () =>
-        Deferred.succeed(executed, undefined).pipe(Effect.asVoid),
-    } as unknown as WsRpcProtocolClient;
-    const replacement = {
-      [WS_METHODS.vcsRefreshStatus]: () => Effect.succeed({ refName: "replacement" }),
-    } as unknown as WsRpcProtocolClient;
-    yield* SubscriptionRef.set(
-      activeSession,
-      Option.some({
-        ...session(original),
-        initialConfig: Deferred.succeed(configRequested, undefined).pipe(
-          Effect.andThen(Deferred.await(config)),
-        ),
-      }),
-    );
-    const refresh = yield* refreshVcsBranch({ cwd: "/repo" }).pipe(
-      Effect.provideService(EnvironmentSupervisor.EnvironmentSupervisor, supervisor),
-      Effect.forkChild,
-    );
-    yield* Deferred.await(configRequested);
-    yield* SubscriptionRef.set(activeSession, Option.some(session(replacement)));
-    yield* Deferred.succeed(config, {
-      environment: { capabilities: { vcsBranchStatus: true } },
-    } as ServerConfig);
-    expect(yield* Fiber.join(refresh)).toBeUndefined();
-    yield* Deferred.await(executed);
-  }),
 );

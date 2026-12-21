@@ -2,20 +2,20 @@ import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { useState, type ReactElement } from "react";
 import { View } from "react-native";
 import { GestureDetector, useNativeGesture } from "react-native-gesture-handler";
-import { threadListV2ListItemsAreEqual, type ThreadListV2ListItem } from "../threads/threadListV2";
+import { threadListRowsAreEqual, type ThreadListRowItem } from "../threads/threadList";
 import { SwipeableScrollGateProvider, useSwipeableScrollGate } from "./thread-swipe-actions";
 
 export function StickyWorkingShelf(props: {
-  readonly items: ReadonlyArray<ThreadListV2ListItem>;
+  readonly items: ReadonlyArray<ThreadListRowItem>;
   readonly maxHeight: number;
   readonly paddingLeft: number;
   readonly paddingRight: number;
   readonly extraData: object;
   readonly estimatedItemSize: number;
   readonly renderItem: (
-    item: ThreadListV2ListItem,
+    item: ThreadListRowItem,
     gesture: ReturnType<typeof useNativeGesture>,
-  ) => ReactElement;
+  ) => ReactElement | null;
   readonly onScrollBeginDrag: () => void;
 }) {
   const gesture = useNativeGesture();
@@ -46,7 +46,7 @@ export function StickyWorkingShelf(props: {
               renderItem={({ item }) => props.renderItem(item, gesture)}
               keyExtractor={(item) => item.key}
               getItemType={(item) => item.type}
-              itemsAreEqual={threadListV2ListItemsAreEqual}
+              itemsAreEqual={threadListRowsAreEqual}
               extraData={props.extraData}
               estimatedItemSize={props.estimatedItemSize}
               drawDistance={Math.min(props.maxHeight, 320)}

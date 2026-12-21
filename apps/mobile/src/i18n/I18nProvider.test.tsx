@@ -8,19 +8,25 @@ import { expect, it, vi } from "vite-plus/test";
 vi.mock("gt-react-native", async (importOriginal) => {
   const testing = await importOriginal<typeof import("gt-react-native/testing")>();
   const pure = await import("@generaltranslation/react-core/pure");
-  const { SelfLoadingGTProvider } = await import("@generaltranslation/react-core/components");
-  const storage = {
-    readLocale: () => nativeLocales.value,
-    get: (key: string) => nativeStore.get(key),
-    set: (key: string, value: string) => nativeWrites.push(() => nativeStore.set(key, value)),
-  };
+  const { SelfLoadingGTProvider, StoredConditionStore } =
+    await import("@generaltranslation/react-core/components");
+  class NativeStore extends StoredConditionStore {
+    protected readLocale(name: string) {
+      const value = nativeStore.get(name);
+      return value ? [value, ...nativeLocales.value] : nativeLocales.value;
+    }
+    protected write(name: string, value: string) {
+      nativeWrites.push(() => nativeStore.set(name, value));
+    }
+  }
   return {
     ...testing,
     getNativeLocales: () => nativeLocales.value,
-    initializeGT: pure.internalInitializeGTSRA,
-    GTProvider: (props: React.ComponentProps<typeof testing.GTProvider>) => (
-      <SelfLoadingGTProvider {...props} storage={storage} />
-    ),
+    initializeGT: (config: Parameters<typeof pure.internalInitializeGTSRA>[0]) => {
+      pure.internalInitializeGTSRA({ ...config, cacheExpiryTime: null });
+      pure.setConditionStore(new NativeStore());
+    },
+    GTProvider: SelfLoadingGTProvider,
   };
 });
 
@@ -52,6 +58,7 @@ vi.mock("@effect/atom-react", async () => {
   return { useAtomValue: () => AsyncResult.success({ interfaceLanguage: language.value }) };
 });
 
+import "./initializeI18n";
 import { UiLanguageContext } from "../i18n";
 import { I18nProvider } from "./I18nProvider";
 
@@ -101,14 +108,16 @@ it("loads Hebrew Settings through the native GT provider on startup and language
   expect(labels()).toBe("הגדרות|חיבורים|כללי|שפה");
 
   const cache = getReactI18nCache();
-  const loadTranslations = cache.loadTranslations.bind(cache);
-  const spanish = Promise.withResolvers<Awaited<ReturnType<typeof loadTranslations>>>();
+  const ensureTranslations = cache.ensureTranslations.bind(cache);
+  const spanish = Promise.withResolvers<Awaited<ReturnType<typeof ensureTranslations>>>();
   using _load = vi
-    .spyOn(cache, "loadTranslations")
-    .mockImplementation((locale) => (locale === "es" ? spanish.promise : loadTranslations(locale)));
+    .spyOn(cache, "ensureTranslations")
+    .mockImplementation((locale) =>
+      locale === "es" ? spanish.promise : ensureTranslations(locale),
+    );
   await render("es");
   expect(labels()).toBe("הגדרות|חיבורים|כללי|שפה");
-  await act(async () => spanish.resolve(await loadTranslations("es")));
+  await act(async () => spanish.resolve(await ensureTranslations("es")));
   expect(labels()?.split("|")[0]).toBe("Ajustes");
 
   for (const [locale, settings] of [

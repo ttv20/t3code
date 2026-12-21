@@ -1,10 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-import {
-  observeSelectionActions,
-  resolveSelectionActionPlacement,
-  resolveSelectionActionPosition,
-} from "./selectionActions";
+import { observeSelectionActions, resolveSelectionToolbarPosition } from "./selectionActions";
 
 function event(type: string, values: Record<string, unknown> = {}) {
   return Object.assign(new Event(type, { cancelable: true }), values);
@@ -161,7 +157,7 @@ describe("selection action gestures", () => {
     surface.flush(499);
     expect(surface.onSelection).not.toHaveBeenCalled();
     surface.flush(1);
-    expect(surface.onSelection.mock.calls).toEqual([[{ x: 310, y: 210 }]]);
+    expect(surface.onSelection.mock.calls).toEqual([[null]]);
   });
 
   it("accepts release outside the surface but never a gesture that started outside", () => {
@@ -391,118 +387,34 @@ describe("interactive selection actions", () => {
   });
 });
 
-describe("selection action positioning", () => {
-  const bounds = { left: 100, top: 50, width: 500, height: 220 };
-  const viewport = { width: 1024, height: 768 };
-  const selectionRect = { left: 180, right: 260, bottom: 140 };
+describe("selection toolbar positioning", () => {
+  const options = {
+    bounds: { left: 100, top: 50, right: 600, bottom: 270 },
+    viewport: { width: 1024, height: 768 },
+    size: { width: 80, height: 28 },
+    selection: { top: 110, bottom: 140 },
+    anchorLeft: 150,
+  };
 
   it.each([
-    ["rtl", 220, 180],
-    ["rtl", 150, 150],
-    ["ltr", 220, 260],
-    ["ltr", 300, 300],
+    ["rtl", 220, 130, 156, 146],
+    ["ltr", 220, 130, 204, 146],
+    ["rtl", 122, 111, 108, 76],
+    ["ltr", 580, 111, 512, 76],
   ] as const)(
-    "anchors %s word selections outside the highlight after release at %i",
-    (direction, pointerX, x) => {
-      const point = resolveSelectionActionPosition({
-        bounds,
-        selectionRect,
-        pointer: { x: pointerX, y: 120 },
-        viewport,
-        direction,
-      });
-      expect(point).toEqual({ x, y: 120 });
-      const action = resolveSelectionActionPlacement({
-        point,
-        size: { width: 60, height: 24 },
-        direction,
-        viewport,
-      });
-      if (direction === "rtl") expect(action.x + 60).toBeLessThan(selectionRect.left);
-      else expect(action.x).toBeGreaterThan(selectionRect.right);
-    },
-  );
-
-  it.each([
-    ["rtl", 180],
-    ["ltr", 260],
-  ] as const)("anchors %s keyboard selections outside the highlight", (direction, x) => {
-    expect(
-      resolveSelectionActionPosition({ bounds, selectionRect, pointer: null, viewport, direction }),
-    ).toEqual({ x, y: 144 });
-  });
-
-  it.each([
-    ["rtl", 212],
-    ["ltr", 308],
-  ] as const)(
-    "opens %s paragraph actions on the reading direction's trailing side",
-    (direction, x) => {
+    "keeps Cite clear of the selected lines after a %s drag to %i, %i",
+    (direction, pointerX, pointerY, x, y) => {
       expect(
-        resolveSelectionActionPlacement({
-          point: { x: 300, y: 200 },
-          viewport,
-          size: { width: 80, height: 28 },
+        resolveSelectionToolbarPosition({
+          ...options,
           direction,
+          release: { x: pointerX, y: pointerY },
         }),
-      ).toEqual({ x, y: 204 });
+      ).toEqual({ x, y });
     },
   );
 
-  it.each([
-    ["rtl", 12, 20],
-    ["ltr", 1000, 912],
-  ] as const)("flips %s actions at the browser edge", (direction, pointerX, x) => {
-    expect(
-      resolveSelectionActionPlacement({
-        point: { x: pointerX, y: 755 },
-        viewport,
-        size: { width: 80, height: 28 },
-        direction,
-      }),
-    ).toEqual({ x, y: 732 });
-  });
-
-  it("prefers the cursor release over the selection's bounding box", () => {
-    expect(
-      resolveSelectionActionPosition({
-        bounds,
-        selectionRect,
-        pointer: { x: 520, y: 200 },
-        viewport,
-      }),
-    ).toEqual({ x: 520, y: 200 });
-  });
-
-  it("anchors keyboard selections just below the text end", () => {
-    expect(
-      resolveSelectionActionPosition({ bounds, selectionRect, pointer: null, viewport }),
-    ).toEqual({ x: 260, y: 144 });
-  });
-
-  it.each([
-    [
-      { x: 720, y: 340 },
-      { x: 600, y: 270 },
-    ],
-    [
-      { x: 40, y: 20 },
-      { x: 100, y: 50 },
-    ],
-  ])("keeps an outside release %j within the surface", (pointer, expected) => {
-    expect(resolveSelectionActionPosition({ bounds, selectionRect, pointer, viewport })).toEqual(
-      expected,
-    );
-  });
-
-  it("keeps the anchor inside the browser even if the surface extends beyond it", () => {
-    expect(
-      resolveSelectionActionPosition({
-        bounds: { left: -100, top: -100, width: 2000, height: 2000 },
-        selectionRect,
-        pointer: { x: 1800, y: -50 },
-        viewport,
-      }),
-    ).toEqual({ x: 1016, y: 8 });
+  it("keeps the message anchor for keyboard selection", () => {
+    expect(resolveSelectionToolbarPosition(options)).toEqual({ x: 150, y: 76 });
   });
 });

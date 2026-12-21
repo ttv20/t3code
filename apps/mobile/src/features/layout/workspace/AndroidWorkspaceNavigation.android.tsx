@@ -31,9 +31,13 @@ import {
   type AndroidWorkspaceNavigationTab,
 } from "./android-workspace-tabs";
 import { useAndroidWorkspaceRoot } from "./AndroidWorkspaceTabsProvider";
-import { FLOATING_TABS, floatingTabsMetrics } from "./floating-workspace-tabs";
-import { useHiddenNavigationTabs, useNavigationTabOrder } from "./navigation-tabs";
+import { useNavigationTabOrder, useHiddenNavigationTabs } from "./navigation-tabs";
 import { useWorkspaceTabs } from "./WorkspaceTabsContext";
+import {
+  FLOATING_TABS,
+  floatingTabsBarWidth,
+  floatingTabsMetrics,
+} from "./floating-workspace-tabs";
 
 // Matches RAIL_WIDTH in the native rail.
 export const ANDROID_WORKSPACE_RAIL_WIDTH = 72;
@@ -118,10 +122,11 @@ export function AndroidWorkspaceNavigation(props: {
     hidden,
     rail ? 5 : 4,
   );
-  // FloatingWorkspaceTabs starts the bar at the left inset, so a cutout narrows the room.
-  const barWidth =
-    (props.paneWidth ?? window.width) -
-    (Math.max(insets.left, FLOATING_TABS.edge) - FLOATING_TABS.edge);
+  // FloatingWorkspaceTabs starts the bar at the start inset, so a cutout narrows the room.
+  const barWidth = floatingTabsBarWidth(
+    props.paneWidth ?? window.width,
+    direction === "rtl" ? insets.right : insets.left,
+  );
   const metrics = floatingTabsMetrics(tabs.length, scale, fabSize, barWidth, props.fillWidth);
   if (!rail && keyboardVisible) return null;
 
@@ -221,13 +226,15 @@ export function FloatingWorkspaceTabs(props: {
   readonly onSelect?: () => void;
 }) {
   const insets = useSafeAreaInsets();
+  const { direction } = useUiLanguage();
+  const startInset = direction === "rtl" ? insets.right : insets.left;
   return (
     <View
       pointerEvents="box-none"
       style={{
         position: "absolute",
-        left: Math.max(insets.left, FLOATING_TABS.edge) - FLOATING_TABS.shadow,
-        right: 0,
+        start: Math.max(startInset, FLOATING_TABS.edge) - FLOATING_TABS.shadow,
+        end: 0,
         bottom: insets.bottom + FLOATING_TABS.bottom - FLOATING_TABS.shadow,
         alignItems: "flex-start",
       }}

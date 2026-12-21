@@ -33,7 +33,16 @@ export function formatUiResetCreditChoices(
 }
 
 /** Translate the window period while retaining a provider's model qualifier. */
-export function formatUiUsageWindowLabel(label: string, locale: UiLocale): string {
+export function formatUiUsageWindowLabel(
+  label: string,
+  locale: UiLocale,
+  windowId?: string,
+): string {
+  if (windowId?.startsWith("gemini-") && (label === "Session" || label === "Weekly")) {
+    label = `${label} · Gemini`;
+  } else if (label === "Claude and GPT session" || label === "Claude and GPT weekly") {
+    label = label.endsWith("session") ? "Session · Claude/GPT" : "Weekly · Claude/GPT";
+  }
   if (locale === "en") return label;
   const t = createUiTranslator(locale);
   const [period = "", ...qualifiers] = label.split(" · ");

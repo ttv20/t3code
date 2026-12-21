@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { GHOSTTY_CELL_WIDE, type GhosttyCell, type GhosttySnapshot } from "./core";
+import {
+  GHOSTTY_CELL_WIDE,
+  type GhosttyCell,
+  type GhosttySnapshot,
+} from "@t3tools/terminal-ghostty/core";
 import {
   ghosttyTextRunEnd,
   measureGhosttyCell,
   renderGhosttySnapshot,
   terminalGridSize,
-} from "./renderer";
+} from "@t3tools/terminal-ghostty/renderer";
 
 const cell = (text: string, wide = 0): GhosttyCell => ({
   text,
