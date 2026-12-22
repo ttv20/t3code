@@ -514,8 +514,8 @@ function InstanceSessionManagement(
                     key={session.sessionId}
                     className="flex min-w-0 items-center justify-between gap-3 py-2"
                   >
-                    <div className="min-w-0 [unicode-bidi:plaintext]">
-                      <p className="truncate text-xs text-foreground">
+                    <div className="min-w-0">
+                      <p dir="auto" className="truncate text-xs text-foreground">
                         {session.title ?? session.sessionId}
                       </p>
                       <code className="block truncate text-3xs text-muted-foreground">

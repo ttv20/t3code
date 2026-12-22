@@ -71,8 +71,8 @@ function T3ConnectEnvironmentRow(props: {
     <ClerkUserProfileRow icon={<ServerIcon className="size-4" />}>
       <Collapsible open={props.confirmationOpen} onOpenChange={props.onConfirmationChange}>
         <div className="flex items-start gap-4">
-          <div className="min-w-0 flex-1 [unicode-bidi:plaintext]">
-            <h3 className="truncate text-sm leading-4.5 font-medium text-foreground">
+          <div className="min-w-0 flex-1">
+            <h3 dir="auto" className="truncate text-sm leading-4.5 font-medium text-foreground">
               {environment.label}
             </h3>
             <p className="mt-1 text-xs leading-4.5 text-muted-foreground">

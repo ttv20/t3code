@@ -60,18 +60,22 @@ import { threadContextsOutsideEnvironment } from "@t3tools/shared/composerContex
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { makeTurnCommandMetadata } from "../../lib/commandMetadata";
+import { useEnvironmentServerConfig, useProjects } from "../../state/entities";
+import { readNewThreadProject } from "../../state/new-thread-project";
+import { useProjectClone } from "../../state/projectClones";
+import { projectEnvironment } from "../../state/projects";
+import { sourceControlEnvironment } from "../../state/sourceControl";
+import { useAtomCommand } from "../../state/use-atom-command";
+import { ProjectCloneBanner } from "./ProjectCloneBanner";
 import {
   describeUnavailableModelSelection,
   isModelSelectionUnavailable,
   resolveSelectableModelSelection,
 } from "../../lib/modelOptions";
 import { appAtomRegistry } from "../../state/atom-registry";
-import { useEnvironmentServerConfig, useProjects } from "../../state/entities";
-import { useProjectClone } from "../../state/projectClones";
-import { projectEnvironment } from "../../state/projects";
-import { sourceControlEnvironment } from "../../state/sourceControl";
+
 import { enqueueThreadOutboxMessage } from "../../state/thread-outbox";
-import { useAtomCommand } from "../../state/use-atom-command";
+
 import {
   useRemoteConnections,
   useRemoteEnvironmentRuntime,
@@ -97,7 +101,7 @@ import { mobilePreferencesAtom } from "../../state/preferences";
 
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { resolveDraftProjectSelection } from "./new-task-project-selection";
-import { ProjectCloneBanner } from "./ProjectCloneBanner";
+
 import { resolveProjectThreadCreationBranch } from "./projectThreadCreationValidation";
 
 // Below this (keyboard up on iPad, phone landscape) the hero cannot fit above the composer,
@@ -512,7 +516,7 @@ export function NewTaskDraftScreen(props: {
       return;
     }
     if (selection.kind === "select") {
-      setProject(selection.project);
+      setProject(readNewThreadProject(selection.project));
       return;
     }
     if (selection.kind === "dismiss") {

@@ -202,7 +202,7 @@ function ScopeOptionLabel({
         }
         description={
           option.secondary ? (
-            <span className="truncate [unicode-bidi:plaintext] text-xs text-muted-foreground">
+            <span dir="ltr" className="truncate text-xs text-muted-foreground">
               {option.secondary}
             </span>
           ) : null
