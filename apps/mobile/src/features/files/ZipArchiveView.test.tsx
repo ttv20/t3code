@@ -4,7 +4,7 @@ import { act, type ComponentProps, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, onTestFinished, vi } from "vite-plus/test";
 
-import type { ZipTreeRow } from "./zipTree";
+import type { ZipTreeRow } from "@t3tools/client-runtime/zip/tree";
 
 const files = vi.hoisted(() => new Map<string, Uint8Array>());
 const navigation = vi.hoisted(() => ({ remove: null as (() => void) | null }));

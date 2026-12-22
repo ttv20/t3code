@@ -386,8 +386,10 @@ export function CloudEnvironmentConnectRows({
             kind={machineKind}
             className="size-4 shrink-0 text-muted-foreground"
           />
-          <span className="min-w-0 flex-1 [unicode-bidi:plaintext]">
-            <span className="block truncate text-sm font-medium">{environment.label}</span>
+          <span className="min-w-0 flex-1">
+            <span dir="auto" className="block truncate text-sm font-medium">
+              {environment.label}
+            </span>
             {unsupportedDetail !== null ? (
               <span className="mt-0.5 block text-xs text-muted-foreground">
                 {unsupportedDetail}

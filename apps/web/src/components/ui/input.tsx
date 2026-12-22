@@ -38,9 +38,9 @@ function Input({
 
     inputElement = (
       <input
-        dir="auto"
         className={inputClassName}
         data-slot="input"
+        dir={font === "mono" ? "ltr" : "auto"}
         size={typeof size === "number" ? size : undefined}
         style={nativeStyle}
         {...(nativeInputProps as React.ComponentProps<"input">)}
@@ -49,9 +49,9 @@ function Input({
   } else {
     inputElement = (
       <InputPrimitive
-        dir="auto"
         className={inputClassName}
         data-slot="input"
+        dir={font === "mono" ? "ltr" : "auto"}
         size={typeof size === "number" ? size : undefined}
         {...props}
       />
