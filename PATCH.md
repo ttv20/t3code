@@ -21,7 +21,7 @@ For a signed Android-only release, start the pushed tip's commit subject with `r
 
 ## Telemetry
 
-- Anonymous PostHog product analytics are opt-in in this fork. Set `T3CODE_TELEMETRY_ENABLED=true` to enable them.
+- Product telemetry defaults to Off. Opt in under Settings → General → Privacy & telemetry or set `T3CODE_TELEMETRY_TIER=minimal` or `full`. Events go to `https://ingest.t3.codes` unless overridden with `T3CODE_TELEMETRY_HOST`.
 - Personal desktop builds do not embed upstream's remote OTLP tracing configuration. Local diagnostic traces remain available on the machine.
 
 ## Mobile web controls

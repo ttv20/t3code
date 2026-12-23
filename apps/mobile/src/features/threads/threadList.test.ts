@@ -9,7 +9,6 @@ import {
   finishThreadSelectionDelete,
   IDLE_THREAD_SELECTION,
   pruneThreadSelection,
-  removeSelectedThreadKeys,
   resolveBulkThreadActions,
   threadSelectionKey,
   toggleSelectAllThreads,
@@ -47,9 +46,11 @@ import type { PendingNewTask } from "../../state/use-pending-new-tasks";
 import { makeRawThreadShell, makeThreadShellFixture } from "../../test-fixtures";
 import { threadJumpTarget } from "../keyboard/threadKeyboardShortcuts";
 import {
-  partitionWorkingShelf,
   threadListShowMoreAccessibilityLabel,
   threadListRowAccessibilityLabel,
+} from "./threadList";
+import {
+  partitionWorkingShelf,
   resolveThreadListSwipeActions,
   buildThreadListItems,
   buildThreadListRowItems,
@@ -60,7 +61,7 @@ import {
   resolveThreadListWokeAt,
   threadListRowsAreEqual,
   threadHasUnseenCompletion,
-} from "./threadList";
+} from "@t3tools/client-runtime/state/thread-list";
 
 const environmentId = EnvironmentId.make("environment-1");
 const decodeThreadShell = Schema.decodeUnknownSync(OrchestrationV2ThreadShell);
@@ -427,7 +428,10 @@ describe("search lists ranked matches", () => {
       ],
       environmentId: null,
       searchQuery: "deploy",
-      matchedThreadKeys: new Set([matchKey("mentioned"), matchKey("notes")]),
+      messageMatches: new Map([
+        [matchKey("mentioned"), {}],
+        [matchKey("notes"), {}],
+      ]),
       settledShelfExpanded: false,
       now: NOW,
     });
@@ -861,7 +865,7 @@ describe("buildThreadListRowItems", () => {
   });
 
   it("leads the list with unsent drafts and queued tasks, preserving section dividers", () => {
-    const items = buildThreadListRowItems({
+    const items = buildThreadListRowItems<PendingNewTask>({
       items: layout.items,
       pendingTasks: [
         {
@@ -1710,14 +1714,6 @@ describe("thread multi-select state and bulk action planning", () => {
     const pruned = pruneThreadSelection(selectedAll, new Set(["env:a", "env:c"]));
     expect(pruned.active ? [...pruned.selectedKeys].toSorted() : []).toEqual(["env:a", "env:c"]);
 
-    // Pruning + deleting the last visible selected thread exits selection instead of leaving 0 visible selected rows.
-    const removedWithHiddenLeftover = removeSelectedThreadKeys(
-      selectedAll,
-      new Set(["env:a", "env:c"]),
-      new Set(["env:a", "env:c"]),
-    );
-    expect(removedWithHiddenLeftover).toEqual({ active: false });
-
     const deleting = beginThreadSelectionDelete(pruned);
     expect(deleting).toMatchObject({ active: true, phase: "deleting" });
     expect(toggleThreadSelection(deleting, "env:a")).toBe(deleting);
@@ -1742,8 +1738,6 @@ describe("thread multi-select state and bulk action planning", () => {
     );
     expect(finished).toEqual({ active: false });
 
-    const removed = removeSelectedThreadKeys(pruned, new Set(["env:a", "env:c"]));
-    expect(removed).toEqual({ active: false });
     expect(exitThreadSelection()).toEqual({ active: false });
   });
 

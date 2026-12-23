@@ -2,7 +2,8 @@ import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { useState, type ReactElement } from "react";
 import { View } from "react-native";
 import { GestureDetector, useNativeGesture } from "react-native-gesture-handler";
-import { threadListRowsAreEqual, type ThreadListRowItem } from "../threads/threadList";
+import { threadListRowsAreEqual } from "@t3tools/client-runtime/state/thread-list";
+import type { ThreadListRowItem } from "../threads/threadList";
 import { SwipeableScrollGateProvider, useSwipeableScrollGate } from "./thread-swipe-actions";
 
 export function StickyWorkingShelf(props: {

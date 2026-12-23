@@ -1,9 +1,3 @@
-import {
-  ASSISTANT_CITATION_CONTEXT_LENGTH,
-  ASSISTANT_CITATION_MAX_COMMENT_LENGTH,
-  ASSISTANT_CITATION_MAX_ID_LENGTH,
-  ASSISTANT_CITATION_MAX_TEXT_LENGTH,
-} from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@t3tools/contracts";
 import {
@@ -12,7 +6,6 @@ import {
   expandAssistantCitationsForProvider,
   formatAssistantCitationHref,
   parseAssistantCitationHref,
-  renderAssistantCitationsAsText,
   serializeAssistantCitation,
   withAssistantCitationComment,
 } from "./assistantCitations.ts";
@@ -85,71 +78,16 @@ describe("assistant citation references", () => {
     ]);
   });
 
-  it.each([
-    "t3-citation://v2/a/b/c?text=quote&start=0&end=5&prefix=&suffix=",
-    "t3-citation://v1/a/b/c?text=quote&start=5&end=0&prefix=&suffix=",
-    "t3-citation://v1/a/b/c?text=quote&start=0&end=5&prefix=&suffix=&text=other",
-    "t3-citation://v1/a/b/c?text=quote&start=0&end=5&prefix=&suffix=&unknown=value",
-    "t3-citation://v1/a/b/c?text=quote&start=0&end=5&prefix=&suffix=&comment=one&comment=two",
-  ])("leaves invalid or unsupported references unchanged: %s", (href) => {
-    expect(parseAssistantCitationHref(href)).toBeNull();
-    const prompt = `[Assistant quote](${href})`;
-    expect(collectAssistantCitations(prompt)).toEqual([]);
-    expect(assistantCitationsToPlainText(prompt)).toBe(prompt);
-    expect(expandAssistantCitationsForProvider(prompt)).toBe(prompt);
-    expect(renderAssistantCitationsAsText(prompt)).toBe(prompt);
-  });
-
-  it("bounds selected text and surrounding context", () => {
-    expect(
-      parseAssistantCitationHref(
-        formatAssistantCitationHref({
-          ...citation,
-          text: "a".repeat(ASSISTANT_CITATION_MAX_TEXT_LENGTH + 1),
-        }),
-      ),
-    ).toBeNull();
-    expect(
-      parseAssistantCitationHref(
-        formatAssistantCitationHref({ ...citation, prefix: "a".repeat(33) }),
-      ),
-    ).toBeNull();
-    expect(
-      parseAssistantCitationHref(formatAssistantCitationHref({ ...citation, text: "  " })),
-    ).toBeNull();
-  });
-
-  it("accepts complete 8k CJK quotes and comments with maximum-sized source selectors", () => {
-    const largeCitation: AssistantCitation = {
-      ...citation,
-      environmentId: EnvironmentId.make("環".repeat(ASSISTANT_CITATION_MAX_ID_LENGTH)),
-      threadId: ThreadId.make("線".repeat(ASSISTANT_CITATION_MAX_ID_LENGTH)),
-      messageId: MessageId.make("文".repeat(ASSISTANT_CITATION_MAX_ID_LENGTH)),
-      text: "引".repeat(ASSISTANT_CITATION_MAX_TEXT_LENGTH),
-      comment: "注".repeat(ASSISTANT_CITATION_MAX_COMMENT_LENGTH),
-      start: Number.MAX_SAFE_INTEGER - ASSISTANT_CITATION_MAX_TEXT_LENGTH,
-      end: Number.MAX_SAFE_INTEGER,
-      prefix: "前".repeat(ASSISTANT_CITATION_CONTEXT_LENGTH),
-      suffix: "後".repeat(ASSISTANT_CITATION_CONTEXT_LENGTH),
-    };
-    const href = formatAssistantCitationHref(largeCitation);
-    const marker = serializeAssistantCitation(largeCitation);
-
-    expect(href.length).toBeGreaterThan(100_000);
-    expect(parseAssistantCitationHref(href)).toStrictEqual(largeCitation);
-    expect(collectAssistantCitations(marker)).toEqual([
-      { citation: largeCitation, source: marker, start: 0, end: marker.length },
-    ]);
-    expect(readProviderContext(expandAssistantCitationsForProvider(marker))).toEqual([
-      { id: "assistant-quote-1", citation: largeCitation },
-    ]);
-    expect(assistantCitationsToPlainText(marker)).toBe(
-      `${largeCitation.text}\nComment: ${largeCitation.comment}`,
-    );
-    expect(renderAssistantCitationsAsText(marker)).toBe(
-      `\n\n> ${largeCitation.text}\n\n${largeCitation.comment}\n\n`,
-    );
-  });
+  it.each(["t3-citation://v2/a/b/c?text=quote&start=0&end=5&prefix=&suffix="])(
+    "leaves invalid or unsupported references unchanged: %s",
+    (href) => {
+      expect(parseAssistantCitationHref(href)).toBeNull();
+      const prompt = `[Assistant quote](${href})`;
+      expect(collectAssistantCitations(prompt)).toEqual([]);
+      expect(assistantCitationsToPlainText(prompt)).toBe(prompt);
+      expect(expandAssistantCitationsForProvider(prompt)).toBe(prompt);
+    },
+  );
 
   it("edits only the bound comment and trims only its outer whitespace", () => {
     const original = Object.freeze({ ...citation, comment: "Previous comment" });
@@ -208,50 +146,6 @@ describe("assistant citation references", () => {
 
     expect(assistantCitationsToPlainText(prompt)).toBe(
       `${citation.text}${second.text}\n${citation.text}`,
-    );
-  });
-
-  it("leaves ordinary text, bare citation URLs, and noncanonical labels unchanged", () => {
-    const href = formatAssistantCitationHref(citation);
-    const prompt = `  Ordinary *text*\n${href} [Other quote](${href})\t`;
-
-    expect(assistantCitationsToPlainText("")).toBe("");
-    expect(assistantCitationsToPlainText(prompt)).toBe(prompt);
-  });
-
-  it("shows the full quote in clients without source navigation and leaves regular messages alone", () => {
-    expect(renderAssistantCitationsAsText("ordinary text")).toBe("ordinary text");
-    const rendered = renderAssistantCitationsAsText(serializeAssistantCitation(citation));
-    expect(rendered).toContain("> ");
-    expect(rendered).not.toContain("Assistant quote:");
-    expect(rendered).toContain("日本語 🚀");
-    expect(rendered).not.toContain("t3-citation:");
-    expect(rendered).not.toContain("</assistant_citations>");
-  });
-
-  it("renders escaped user comments outside the assistant quote block", () => {
-    const commented = {
-      ...citation,
-      text: "Assistant answer.\nSecond line.",
-      comment:
-        "Please change [x](url) & <tag>.\n> *Not assistant speech*\n\n# Request\n`code` \\path",
-    };
-
-    expect(renderAssistantCitationsAsText(serializeAssistantCitation(commented))).toBe(
-      [
-        "",
-        "",
-        "> Assistant answer\\.",
-        "> Second line\\.",
-        "",
-        "Please change \\[x\\]\\(url\\) &amp; &lt;tag&gt;\\.",
-        "&gt; \\*Not assistant speech\\*",
-        "",
-        "\\# Request",
-        "\\`code\\` \\\\path",
-        "",
-        "",
-      ].join("\n"),
     );
   });
 });

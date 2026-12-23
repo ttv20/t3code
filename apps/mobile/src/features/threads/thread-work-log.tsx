@@ -12,7 +12,11 @@ import {
 } from "./work-log-layout";
 import { QuestionAnswerHistory } from "./QuestionAnswerHistory";
 import { McpSignInSheet, type McpSignInTarget } from "./McpSignInSheet";
-import { ThreadCommandOutput, useCommandOutputStreaming } from "./thread-command-output";
+import {
+  CommandOutputNotice,
+  ThreadCommandOutput,
+  useCommandOutputStreaming,
+} from "./thread-command-output";
 import {
   getQuestionAnswerHistory,
   userInputRequestQuestions,
@@ -1724,6 +1728,11 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
             ) : null}
             {streamsOutput ? null : exitLine}
           </ScrollView>
+          {!streamsOutput &&
+          shownItem.type === "command_execution" &&
+          shownItem.savedOutputPath !== undefined ? (
+            <CommandOutputNotice path={shownItem.savedOutputPath} />
+          ) : null}
           {streamsOutput ? (
             <>
               <ThreadCommandOutput

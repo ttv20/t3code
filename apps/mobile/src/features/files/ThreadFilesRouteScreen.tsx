@@ -50,6 +50,8 @@ import { FilePreviewModal, type FilePreviewSource } from "../../components/ui/Fi
 import { attachmentTextAtom, noAttachmentText } from "../../lib/attachmentDocument";
 import { ScreenContent } from "../../components/ui/ScreenContent";
 import { useContentTopInset } from "../../components/ui/useBarInset";
+
+import { useShownValue } from "../../lib/useShownValue";
 import { copyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import { useUniwindTheme } from "../../lib/useUniwindTheme";
@@ -59,7 +61,7 @@ import { useMediaActions } from "../../state/mediaActions";
 
 import { useThreadSelection } from "../../state/use-thread-selection";
 import { useSelectedThreadWorktree } from "../../state/use-selected-thread-worktree";
-import { useFreshAssetUrl } from "../../state/assets";
+import { useFreshAssetUrl, useUnloadedAssetUrl } from "../../state/assets";
 import { useEnvironmentQuery } from "../../state/query";
 import { useEnvironmentConnection } from "../../state/presentation";
 import { projectEnvironment } from "../../state/projects";
@@ -269,6 +271,12 @@ function FileContent(props: {
   readonly onRefresh?: () => Promise<void> | void;
 }) {
   const gt = useGT();
+  // The parent remounts this for another file, Refresh and Retry.
+  const file = useUnloadedAssetUrl(props.previewUri);
+  const loadEvents = {
+    onLoad: () => file.setLoaded(true),
+    onLoadError: () => file.setLoaded(false),
+  };
   // Reopening a mutable host file must not reuse a poster from an earlier visit.
   const thumbnailInstanceId = useId();
   const barOverlap = useContentTopInset();
@@ -309,19 +317,31 @@ function FileContent(props: {
   }
 
   if (isAudioFile) {
-    return props.previewUri === null ? (
+    return file.url === null ? (
       <FilePreviewLoading message={gt`Loading file...`} />
     ) : (
-      <AudioFilePreview uri={props.previewUri} onRetry={props.onRetryPreview} />
+      <AudioFilePreview
+        uri={file.url}
+        environmentId={props.environmentId}
+        onRetry={props.onRetryPreview}
+        onLoaded={file.setLoaded}
+      />
     );
   }
 
   if (isEpubFile)
-    return <EpubFilePreview uri={props.previewUri} name={basename(props.relativePath)} />;
+    return (
+      <EpubFilePreview
+        key={file.url}
+        uri={file.url}
+        name={basename(props.relativePath)}
+        {...loadEvents}
+      />
+    );
 
   if (props.activeMode === "preview" && isImageFile) {
     if (isSvgImagePreviewFile(props.relativePath)) {
-      return <WorkspaceFileWebPreview uri={props.previewUri} />;
+      return <WorkspaceFileWebPreview uri={file.url} {...loadEvents} />;
     }
     return (
       <WorkspaceFileImagePreview
@@ -333,7 +353,7 @@ function FileContent(props: {
   }
 
   if (props.activeMode === "preview" && isBrowserFile) {
-    return <WorkspaceFileWebPreview uri={props.previewUri} />;
+    return <WorkspaceFileWebPreview uri={file.url} {...loadEvents} />;
   }
 
   if (props.fileError && props.fileContents === null) {
@@ -808,7 +828,15 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
         })
       : noAttachmentText,
   );
-  const decodedText = AsyncResult.isSuccess(decodedTextResult) ? decodedTextResult.value : null;
+  // Offline, `fileQuery` fails for the connection and no longer says that the file needs decoding.
+  const shownDecodedText = useShownValue(
+    JSON.stringify([environmentId, threadId, cwd, targetPath, fileRefreshCount]),
+    AsyncResult.isSuccess(decodedTextResult) ? decodedTextResult.value : null,
+  );
+  const decodedText =
+    fileData === null && (needsDecodedText || !isProjectReadFileError(fileQuery.failure))
+      ? shownDecodedText
+      : null;
   const decodedTextPending =
     needsDecodedText &&
     decodedText === null &&

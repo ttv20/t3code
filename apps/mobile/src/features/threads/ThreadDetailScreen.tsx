@@ -93,6 +93,9 @@ import {
 } from "@t3tools/client-runtime/state/thread-settled";
 import type { ComposerTextPaste } from "../../native/T3ComposerEditor.types";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+
+import { hasPendingMergeBack } from "@t3tools/client-runtime/state/thread-workflows";
+
 import {
   childThreadInputsTitle,
   type CodexFeedbackSubmission,
@@ -545,7 +548,12 @@ function ThreadTimelineFeed(
     pendingAcknowledgments,
     pendingCreation.length > 0 ? pendingCreationMessage : null,
   );
-  return <ThreadFeed {...feedProps} feed={feed} />;
+  // A message on its way is already taking the merged context along.
+  const mergeBackPending =
+    feedProps.queuedMessages.length === 0 &&
+    pendingAcknowledgments.length === 0 &&
+    hasPendingMergeBack(feedProps.threadId, structure?.projection.contextTransfers);
+  return <ThreadFeed {...feedProps} feed={feed} mergeBackPending={mergeBackPending} />;
 }
 
 // Anchors, the submitted message, follow state and pending scrolls belong to

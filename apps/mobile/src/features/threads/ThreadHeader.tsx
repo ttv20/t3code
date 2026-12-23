@@ -1,4 +1,4 @@
-import { threadSettlementBlocked } from "./threadList";
+import { threadSettlementBlocked } from "@t3tools/client-runtime/state/thread-list";
 import { useUiLanguage } from "../../i18n";
 import { useGT, useMessages } from "gt-react-native";
 import { useAtomValue } from "@effect/atom-react";

@@ -26,9 +26,7 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
       T3CODE_WEB_SOURCEMAP: "false"
-      T3CODE_POSTHOG_KEY: ${{ secrets.T3CODE_POSTHOG_KEY }}
-      T3CODE_POSTHOG_HOST: ${{ vars.T3CODE_POSTHOG_HOST || 'https://us.i.posthog.com' }}
-      T3CODE_TELEMETRY_ENABLED: ${{ vars.T3CODE_TELEMETRY_ENABLED || 'false' }}
+      T3CODE_TELEMETRY_ENABLED: "false"
     steps:
       - uses: actions/checkout@v6
 

@@ -832,7 +832,7 @@ export function markdownForNativeRendering(markdown: string, fileLink: RegExp): 
 
 export function prepareNativeMarkdown(
   markdown: string,
-  fileLink: RegExp,
+  fileLink: RegExp | undefined,
   fileEmbedLabel?: (href: string, standalone: boolean) => string | null,
   math = false,
   documentChecks?: FileLinkChecks,
@@ -862,7 +862,7 @@ export function prepareNativeMarkdown(
     markdown: markdownWithDisplayDirections(
       files.markdown,
       (href, label) =>
-        (fileLink.test(href) && label === href) || fileLabels.get(href)?.has(label) === true,
+        (fileLink?.test(href) && label === href) || fileLabels.get(href)?.has(label) === true,
       math,
     ),
   };

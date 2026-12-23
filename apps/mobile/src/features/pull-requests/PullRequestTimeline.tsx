@@ -15,6 +15,7 @@ import {
   pullRequestConversationThreads,
   type PullRequestActivity,
   type PullRequestComment,
+  type SourceControlProviderKind,
 } from "@t3tools/contracts";
 import { StackActions, type NavigationProp } from "@react-navigation/native";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";
@@ -22,6 +23,7 @@ import { useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { Pressable, View } from "react-native";
 
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
+import { isGitLabApprovalWithdrawal } from "@t3tools/client-runtime/pull-request-activity-filter";
 import { orderByTime } from "@t3tools/client-runtime/time-order";
 import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
 import { PullRequestAvatar } from "./PullRequestPresentation";
@@ -76,6 +78,7 @@ function TimelineEvent(props: {
 }
 
 type CommentActions = {
+  readonly provider: SourceControlProviderKind | undefined;
   readonly permissions: ComponentProps<typeof PullRequestCommentFooter>["permissions"];
   readonly onChanged: () => void;
 };
@@ -114,22 +117,37 @@ function TimelineComment({
     ) : null;
   const state = normalizedReviewState(comment.reviewState);
   const approved = state === "APPROVED";
+  const historical = comment.approvalConfirmed === false;
   const changes = state === "CHANGES_REQUESTED";
   return (
     <TimelineEvent
       icon={approved ? "checkmark" : changes ? "doc.text" : "text.bubble"}
-      tone={approved ? "success" : changes ? "danger" : undefined}
+      tone={approved && !historical ? "success" : changes ? "danger" : undefined}
     >
       <View accessible accessibilityRole="header" className="flex-row items-center gap-2">
         <PullRequestAvatar actor={comment.author} size={22} />
         <View className="min-w-0 flex-1 [unicode-bidi:plaintext]">
           <Text className="text-sm">
-            {approved ? (
+            {historical ? (
+              <T>
+                <Text className="font-t3-medium">
+                  <Var>{comment.author?.login ?? gt`Unknown author`}</Var>
+                </Text>
+                <Text className="text-foreground-muted"> previously approved</Text>
+              </T>
+            ) : approved ? (
               <T>
                 <Text className="font-t3-medium">
                   <Var>{comment.author?.login ?? gt`Unknown author`}</Var>
                 </Text>
                 <Text className="text-foreground-muted"> approved</Text>
+              </T>
+            ) : isGitLabApprovalWithdrawal(comment, actions.provider) ? (
+              <T>
+                <Text className="font-t3-medium">
+                  <Var>{comment.author?.login ?? gt`Unknown author`}</Var>
+                </Text>
+                <Text className="text-foreground-muted"> withdrew approval</Text>
               </T>
             ) : changes ? (
               <T>
