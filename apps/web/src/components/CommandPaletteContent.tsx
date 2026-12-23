@@ -68,19 +68,21 @@ export function CommandPaletteContent({
   return (
     <div className="contents" data-testid={testId}>
       <Command {...commandProps}>
-        <div className="relative">
-          <CommandInput
-            autoFocus={false}
-            {...inputProps}
-            ref={(input) => {
-              if (!input) return;
-              const isMount = mountedInputRef.current !== input;
-              mountedInputRef.current = input;
-              restorePendingSelection(input, pendingSelectionRef);
-              claimFocusInOpenDialog(input, inputDisabled || input.disabled, isMount);
-            }}
-          />
-          {inputAccessory}
+        <div className="flex items-center">
+          <div className="min-w-0 flex-1">
+            <CommandInput
+              autoFocus={false}
+              {...inputProps}
+              ref={(input) => {
+                if (!input) return;
+                const isMount = mountedInputRef.current !== input;
+                mountedInputRef.current = input;
+                restorePendingSelection(input, pendingSelectionRef);
+                claimFocusInOpenDialog(input, inputDisabled || input.disabled, isMount);
+              }}
+            />
+          </div>
+          {inputAccessory ? <div className="me-2.5 shrink-0">{inputAccessory}</div> : null}
         </div>
         <CommandPanel
           className={
