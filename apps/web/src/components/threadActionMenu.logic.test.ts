@@ -2,7 +2,7 @@ import { resolveSnoozePresets } from "@t3tools/client-runtime/state/thread-settl
 import { createUiMessageResolver } from "@t3tools/client-runtime/i18n";
 import { describe, expect, it } from "vite-plus/test";
 
-import type { ContextMenuItem } from "@t3tools/contracts";
+import type { ContextMenuItem } from "@t3tools/contracts/ipc";
 
 import {
   buildSidebarThreadMenuItems,

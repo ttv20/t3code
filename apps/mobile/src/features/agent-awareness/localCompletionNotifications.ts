@@ -1,7 +1,9 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
 import type { NotificationRequestInput } from "expo-notifications";
 import { presentThreadShell } from "@t3tools/client-runtime/state/models";
 import { WORKING_EXIT_GRACE_MS } from "@t3tools/client-runtime/state/thread-inbox";
-import type { EnvironmentId, OrchestrationV2ThreadShell } from "@t3tools/contracts";
+
 import { resolveThreadListStatus } from "@t3tools/client-runtime/state/thread-list";
 
 export interface LocalCompletionThread {

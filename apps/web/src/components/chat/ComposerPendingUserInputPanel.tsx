@@ -1,9 +1,9 @@
-import { type RuntimeRequestId, type ScopedThreadRef } from "@t3tools/contracts";
-import {
-  countMarkdownDirectionCharacters,
-  resolveMarkdownDirection,
-} from "@t3tools/client-runtime/markdown-direction";
+import { countMarkdownDirectionCharacters } from "@t3tools/client-runtime/markdown-direction";
+import { resolveMarkdownDirection } from "@t3tools/client-runtime/markdown-direction";
 import { useUiLanguage } from "../../i18n";
+import type { RuntimeRequestId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+
 import { useGT } from "gt-react";
 import {
   memo,
@@ -161,6 +161,13 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
     if (disabled || activeQuestion?.id === undefined) clearAutoAdvance();
     return clearAutoAdvance;
   }, [activeQuestion?.id, disabled]);
+
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- typing replaces the picked option, so it stops that option's auto-advance timer
+  useEffect(() => {
+    if (progress.customAnswer.length === 0 || autoAdvanceTimerRef.current === null) return;
+    window.clearTimeout(autoAdvanceTimerRef.current);
+    autoAdvanceTimerRef.current = null;
+  }, [progress.customAnswer]);
 
   // The panel's own window: a thread pop-out has its own keys and focus.
   const ownerDocument = useOwnerWindow().document;
@@ -373,7 +380,7 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
                   <>
                     <span className="pointer-events-none flex h-5 shrink-0 items-center">
                       {activeQuestion.multiSelect ? (
-                        <CheckboxMark checked={isSelected} variant="contrast" />
+                        <CheckboxMark checked={isSelected} />
                       ) : (
                         <OptionRadio checked={isSelected} />
                       )}

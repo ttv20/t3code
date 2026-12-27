@@ -1,5 +1,15 @@
 import { useNavigation } from "@react-navigation/native";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+
+import { Button } from "../../components/ui/Button";
+import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
+import {
+  type EnvironmentId,
+  type ThreadId,
+  type TurnItemId,
+  CommandId,
+  MessageId,
+} from "@t3tools/contracts/baseSchemas";
 import {
   makeMcpAppHost,
   McpAppHostRefusal,
@@ -10,14 +20,6 @@ import {
   type McpAppHostContext,
 } from "@t3tools/client-runtime/mcp-apps";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-
-import {
-  type EnvironmentId,
-  type ThreadId,
-  type TurnItemId,
-  CommandId,
-  MessageId,
-} from "@t3tools/contracts";
 import {
   mcpAppAllowAttribute,
   mcpAppFileName,
@@ -26,7 +28,7 @@ import {
 } from "@t3tools/shared/mcpApp";
 import { parseThreadLinkHref } from "@t3tools/shared/threadLinks";
 import * as Predicate from "effect/Predicate";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import Constants from "expo-constants";
 import { type M, msg, T, useGT, Var, useMessages } from "gt-react-native";
 
@@ -34,8 +36,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView, type WebViewMessageEvent } from "react-native-webview";
-import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
-import { Button } from "../../components/ui/Button";
+
 import * as Dialog from "../../components/ui/Dialog";
 
 import { readUiTranslator } from "../../state/ui-language";

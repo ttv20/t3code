@@ -189,5 +189,10 @@
     "` to each command. Then reopen T3 Code. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "da633553704329ef": ["The T3 Code background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stop it with `", ["command"], "` and reopen T3 Code. You can also set a separate T3CODE_HOME and pair with the running server."],
-  "8d2a42527fff502b": ["The T3 Code background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], "). Stop it with `", ["command"], "` and reopen T3 Code. You can also set a separate T3CODE_HOME and pair with the running server."]
+  "8d2a42527fff502b": ["The T3 Code background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], "). Stop it with `", ["command"], "` and reopen T3 Code. You can also set a separate T3CODE_HOME and pair with the running server."],
+  "7ac6c5e098aabe51": "wslpath timed out waiting for WSL to respond.",
+  "98f22d2462790e6b": "هل تريد إيقاف البيئة المحلية؟",
+  "d477df43f982cd14": "The background service is already running, so T3 Code can't start its own server. The service keeps running, and you can connect to it in Settings → Environments.",
+  "ef38662af2745542": "Turn off and open",
+  "e7526290d42a763c": ["Open ", ["appName"]]
 }

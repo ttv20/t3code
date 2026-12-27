@@ -121,7 +121,8 @@ export function AppBar(props: AppBarProps) {
   const { themeVariables } = useAppearancePreferences();
   const { colors } = useControlTheme();
   const usesNativeMailSearchToolbar = useNativeMailSearchToolbar();
-  const { search, menus } = props;
+  const { menus } = props;
+  const search = props.search ?? undefined;
   const menu = menus?.[0];
   const searchBarRef = useRef<SearchBarCommands>(null);
   const nativeSearchText = useRef(search?.value ?? "");
@@ -261,7 +262,9 @@ export function AppBar(props: AppBarProps) {
                       onSearchButtonPress: search.onSubmit,
                     },
               }
-            : undefined),
+            : props.search === null
+              ? { unstable_headerToolbarItems: () => [], headerSearchBarOptions: undefined }
+              : undefined),
         }}
       />
       {props.onClose ? (
@@ -334,7 +337,7 @@ export function AppBar(props: AppBarProps) {
             </Toolbar.Custom>
           ) : props.confirm ? (
             <Toolbar.Button
-              icon="checkmark"
+              icon={props.confirm.forward ? "arrow.right" : "checkmark"}
               variant="prominent"
               visibilityPriority="high"
               tintColor={colors["--color-prominent-action"]}

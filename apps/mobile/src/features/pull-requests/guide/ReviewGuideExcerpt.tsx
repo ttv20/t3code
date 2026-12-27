@@ -1,12 +1,14 @@
+import type { PullRequestReviewGuideExcerpt } from "@t3tools/contracts/pullRequestReviewGuide";
 import { type FileDiffMetadata } from "@pierre/diffs";
-import { type PullRequestReviewGuideExcerpt } from "@t3tools/contracts";
+
 import { rowsToPatch, excerptRows, fileDiffRows } from "@t3tools/client-runtime/review-guide-tour";
 
 import { useGT, useMessages, useLocale } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
-import { SymbolView } from "../../../components/ui/AppSymbol";
+
 import { AppText as Text } from "../../../components/ui/AppText";
+import { SymbolView } from "../../../components/ui/AppSymbol";
 
 import { resolveNativeReviewDiffView } from "../../diffs/nativeReviewDiffSurface";
 import { buildNativeReviewDiffData } from "../../review/nativeReviewDiffAdapter";

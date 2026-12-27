@@ -1,5 +1,8 @@
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { RunId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
 import { WORKING_EXIT_GRACE_MS } from "@t3tools/client-runtime/state/thread-inbox";
-import { EnvironmentId, RunId, type OrchestrationV2ThreadShell } from "@t3tools/contracts";
+
 import * as DateTime from "effect/DateTime";
 import { expect, it, vi } from "vite-plus/test";
 import { makeRawThreadShell } from "../../test-fixtures";

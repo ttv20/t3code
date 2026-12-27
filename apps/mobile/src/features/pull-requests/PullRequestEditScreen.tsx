@@ -4,8 +4,9 @@ import { useNavigation, type StaticScreenProps } from "@react-navigation/native"
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { PullRequestComment } from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+
+import type { PullRequestComment } from "@t3tools/contracts/pullRequest";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, useGT, select } from "gt-react-native";
 import { useRef, useState } from "react";
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/AppText";

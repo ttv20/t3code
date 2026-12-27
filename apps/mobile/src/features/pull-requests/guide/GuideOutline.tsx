@@ -1,10 +1,11 @@
-import { type PullRequestReviewGuide } from "@t3tools/contracts";
+import { Button } from "../../../components/ui/Button";
+import type { PullRequestReviewGuide } from "@t3tools/contracts/pullRequestReviewGuide";
 import { stopFilePaths } from "@t3tools/client-runtime/review-guide-tour";
 import { useGT, plural, part } from "gt-react-native";
 import { Pressable, View } from "react-native";
 import { SymbolView } from "../../../components/ui/AppSymbol";
 import { AppText as Text } from "../../../components/ui/AppText";
-import { Button } from "../../../components/ui/Button";
+
 import { Menu } from "../../../components/ui/Menu";
 
 import { PullRequestMarkdown } from "../PullRequestMarkdown";

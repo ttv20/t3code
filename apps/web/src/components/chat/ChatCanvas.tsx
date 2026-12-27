@@ -1,3 +1,13 @@
+import { useLayoutEffect } from "react";
+import { useRef } from "react";
+import { useState } from "react";
+import type { ComponentProps } from "react";
+import type { CSSProperties } from "react";
+import { useStore } from "zustand";
+import { useUiLanguage } from "../../i18n";
+import { ChatCanvasContext } from "./ChatCanvasContext";
+import { ChatCanvasTimelineContext } from "./ChatCanvasContext";
+import type { ChatCanvasPreview } from "./chatCanvasLayout";
 import {
   resolveCardLaneAnchor,
   type ChatCanvasMeasurements,
@@ -5,16 +15,9 @@ import {
   type ChatCanvasStore,
   selectCanvasMeasurements,
 } from "./canvasStore";
-
-import type { ScopedThreadRef } from "@t3tools/contracts";
-import { useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
-import { useStore } from "zustand";
-import { useUiLanguage } from "../../i18n";
-import { observeResize } from "../../lib/observeResize";
 import { selectThreadPanelOpen, useRightPanelStore } from "../../rightPanelStore";
-
-import { ChatCanvasContext, ChatCanvasTimelineContext } from "./ChatCanvasContext";
-import type { ChatCanvasPreview } from "./chatCanvasLayout";
+import { observeResize } from "../../lib/observeResize";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 
 function panelWidthTransitions(element: HTMLElement) {
   const panels = element

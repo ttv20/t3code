@@ -1,3 +1,4 @@
+import * as Clipboard from "expo-clipboard";
 import { AppText } from "../../components/ui/AppText";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { Button } from "../../components/ui/Button";
@@ -13,9 +14,8 @@ import {
   type PreviewStreamInput,
   type PreviewStreamSelectMenu,
 } from "@t3tools/client-runtime/preview/server-browser-stream";
-import type { EnvironmentId, PreviewStreamHostSetup } from "@t3tools/contracts";
-
-import * as Clipboard from "expo-clipboard";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { PreviewStreamHostSetup } from "@t3tools/contracts/preview";
 import {
   useEffectEvent,
   useImperativeHandle,
@@ -598,6 +598,7 @@ function PreviewStreamDocumentView({
                   onPress={() =>
                     command({
                       type: "dialog",
+                      dialogId: control.dialog?.dialogId,
                       accept: false,
                       authChallengeId: control.dialog?.authChallengeId,
                     })
@@ -609,6 +610,7 @@ function PreviewStreamDocumentView({
                   onPress={() =>
                     command({
                       type: "dialog",
+                      dialogId: control.dialog?.dialogId,
                       accept: true,
                       ...(control.dialog?.type === "prompt" ? { promptText } : {}),
                       ...(control.dialog?.type === "auth"

@@ -1,3 +1,14 @@
+import * as Dialog from "../../components/ui/Dialog";
+import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSymbol";
+import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
+import { AppText as Text } from "../../components/ui/AppText";
+import { AppTextInput as TextInput } from "../../components/ui/AppText";
+import { Button } from "../../components/ui/Button";
+import { ErrorBanner } from "../../components/ui/ErrorBanner";
+import { NavigationRow } from "../../components/ui/NavigationRow";
+import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
+import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
+import { useUiLanguage } from "../../i18n";
 import { uuidv4 } from "../../lib/uuid";
 import { resolvePastedPath } from "@t3tools/shared/path";
 import { errorDisplayMessage, type MarkedText } from "@t3tools/client-runtime/errors";
@@ -53,15 +64,16 @@ import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
+} from "@t3tools/contracts/auth";
+import {
   CommandId,
   ProjectId,
-  type ScopedThreadRef,
-  type TurnItemId,
-  resolveEnvironmentMachineKind,
-  SourceControlProviderKind,
   type EnvironmentId,
-  type EnvironmentMachineKind,
-} from "@t3tools/contracts";
+  type TurnItemId,
+} from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentMachineKind, ScopedThreadRef } from "@t3tools/contracts/environment";
+import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
+import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
 import {
   StackActions,
   useNavigation,
@@ -77,19 +89,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Order from "effect/Order";
-import { AsyncResult } from "effect/reactivity";
-
-import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSymbol";
-import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
-
-import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/AppText";
-import { Button } from "../../components/ui/Button";
-import * as Dialog from "../../components/ui/Dialog";
-import { ErrorBanner } from "../../components/ui/ErrorBanner";
-import { NavigationRow } from "../../components/ui/NavigationRow";
-import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
-import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
-import { useUiLanguage } from "../../i18n";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { cn } from "../../lib/cn";
 import { useProjects, useServerConfigs, waitForProject } from "../../state/entities";
 import { filesystemEnvironment } from "../../state/filesystem";
@@ -1002,6 +1002,16 @@ export function AddProjectRepositoryScreen(props: {
   const originRoute = useRoute();
   const environment = useEnvironmentFromParam(props.environmentId);
   const source = sourceFromParam(props.source);
+  const projects = useProjects();
+  const serverConfigs = useServerConfigs();
+  const discoveryState = useEnvironmentQuery(
+    environment === null || source !== "url"
+      ? null
+      : sourceControlEnvironment.discovery({
+          environmentId: environment.environmentId,
+          input: {},
+        }),
+  );
   const [repositoryInput, setRepositoryInput] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -1037,7 +1047,11 @@ export function AddProjectRepositoryScreen(props: {
     setIsSubmitting(true);
     const provider = addProjectRemoteSourceProvider(source);
     if (!provider) {
-      const remoteUrl = normalizePastedCloneUrl(repositoryInput);
+      const remoteUrl = normalizePastedCloneUrl(repositoryInput, {
+        discovery: discoveryState.data,
+        settings: serverConfigs.get(environment.environmentId)?.settings,
+        projects,
+      });
       navigation.dispatch(
         StackActions.push("AddProjectDestination", {
           environmentId: environment.environmentId,

@@ -1,5 +1,10 @@
-import type { PullRequestActivity, PullRequestCheck, PullRequestComment } from "@t3tools/contracts";
-import { describe, expect, it, vi } from "vite-plus/test";
+import { vi } from "vite-plus/test";
+import type {
+  PullRequestActivity,
+  PullRequestCheck,
+  PullRequestComment,
+} from "@t3tools/contracts/pullRequest";
+import { describe, expect, it } from "vite-plus/test";
 import { pullRequestChecksSummary, pullRequestReviewSummary } from "./pullRequestStatus";
 
 const author = { login: "julius", name: null, avatarUrl: null };

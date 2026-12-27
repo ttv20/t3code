@@ -1,6 +1,8 @@
+import { minuteTick } from "@t3tools/client-runtime/clock";
 import { useIsFocused } from "@react-navigation/native";
-import { minuteTick, secondTick, durationClock } from "@t3tools/client-runtime/clock";
-import { useSyncExternalStore, useMemo } from "react";
+import { durationClock, secondTick } from "@t3tools/client-runtime/clock";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { useMemo, useSyncExternalStore } from "react";
 
 import { usePaneRole } from "../../components/ui/Pane";
 import { useAppActive } from "../../lib/appState";
@@ -19,10 +21,14 @@ export function useVisibleSecondClock(
   return useVisibleClock(periodMs >= 60_000 ? minuteTick : secondTick, enabled, select);
 }
 
-export function useVisibleElapsedClock(startedAtMs: number | null): number {
+/** The environment's clock, ticking while `startedAtMs`, stamped by its host, is set. */
+export function useVisibleElapsedClock(
+  environmentId: EnvironmentId,
+  startedAtMs: number | null,
+): number {
   const clock = useMemo(
-    () => (startedAtMs === null ? secondTick : durationClock(startedAtMs)),
-    [startedAtMs],
+    () => durationClock(environmentId, startedAtMs ?? Number.NaN),
+    [environmentId, startedAtMs],
   );
   return useVisibleClock(clock, startedAtMs !== null);
 }

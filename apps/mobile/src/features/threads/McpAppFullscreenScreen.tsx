@@ -1,7 +1,8 @@
 import { useIsFocused, useNavigation, type StaticScreenProps } from "@react-navigation/native";
+import { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import { turnItemDetailRevision } from "@t3tools/client-runtime/work-log/item-detail";
-import { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts";
+
 import { mcpAppFromToolItem } from "@t3tools/shared/toolOutput";
 import { T, useGT } from "gt-react-native";
 import { useEffect, useRef, useState } from "react";

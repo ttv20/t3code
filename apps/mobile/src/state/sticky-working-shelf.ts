@@ -1,6 +1,6 @@
 import * as Effect from "effect/Effect";
 import * as Semaphore from "effect/Semaphore";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import * as MobileSecureStorage from "../persistence/mobile-secure-storage";
 
 const KEY = "t3code.sticky-working-shelf.v1";

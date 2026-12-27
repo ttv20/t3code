@@ -14,18 +14,12 @@ import { T, useGT, useLocale, useMessages, plural, part } from "gt-react-native"
 import * as Dialog from "../../components/ui/Dialog";
 import { createV5StackNavigator as createNativeStackNavigator } from "../../native/createV5StackNavigator";
 import { useSheetStackOptions } from "../layout/nested-stacks";
-import {
-  DEFAULT_SERVER_SETTINGS,
-  ProviderInstanceId,
-  type EnvironmentId,
-  type ModelSelection,
-  type ProjectId,
-  type ProviderOptionDescriptor,
-  type ProviderOptionSelection,
-  type RuntimeMode,
-  type ServerSettings,
-  type ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts/model";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
 import {
   modelFavoriteChanges,
   modelPreferencesMigrationPatch,
@@ -39,8 +33,7 @@ import {
 } from "@t3tools/shared/model";
 
 import * as Haptics from "expo-haptics";
-import { AsyncResult } from "effect/reactivity";
-
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
   createContext,
   use,
@@ -1355,13 +1348,14 @@ export function ExistingThreadSettingsRouteScreen({
       reportedModelSelection={reportedModelSelection}
       onSelectModel={(option) => {
         const selection = withStoredThreadModelOptions(option, selectedThread.modelSelection);
-        rememberModelOptions(selection.instanceId, selection.model, selection.options ?? []);
+        rememberModelOptions(selection);
         updateModelSelection(selection);
       }}
       restoreSelection={withRememberedModelOptions}
       onUpdateOptionSelections={(options) => {
-        rememberModelOptions(modelSelection.instanceId, modelSelection.model, options ?? []);
-        updateModelSelection({ ...modelSelection, options });
+        const selection = { ...modelSelection, options };
+        rememberModelOptions(selection);
+        updateModelSelection(selection);
       }}
       runtimeMode={threadDraftSettings.runtimeMode ?? selectedThread.runtimeMode}
       onUpdateRuntimeMode={(runtimeMode) => updateComposerDraftSettings(threadKey, { runtimeMode })}

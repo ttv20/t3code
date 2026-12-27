@@ -1,12 +1,13 @@
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-
+import { atomCommandFailureMessage } from "@t3tools/client-runtime/state/runtime";
+import type { ThreadMoveDestination } from "../threads/threadOrder";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 
 import { getThreadListOrderedSection } from "@t3tools/client-runtime/state/thread-list";
 import * as ThreadUndo from "@t3tools/client-runtime/state/thread-undo";
 import { showThreadUndoNotice } from "./thread-undo-notice";
 import { canSnooze } from "@t3tools/client-runtime/state/thread-settled";
-import { AuthOrchestrationOperateScope } from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import * as Cause from "effect/Cause";
 import * as Haptics from "expo-haptics";
 import { type M, useMessages, msg, part, plural } from "gt-react-native";
@@ -38,7 +39,6 @@ import { refreshArchivedThreadsForEnvironment } from "../archive/useArchivedThre
 import { resolveThreadTitleRename } from "../threads/thread-title-rename";
 
 import {
-  type ThreadMoveDestination,
   createPendingThreadOrder,
   createThreadMovePlanner,
   threadDropLifecycle,
@@ -942,7 +942,7 @@ export function useThreadListActions(): {
             input: { threadId: thread.id, ...(orderKey === undefined ? {} : { orderKey }) },
           });
           if (result._tag === "Failure") {
-            Dialog.alert(m(msg("Could not pin thread")), String(Cause.squash(result.cause)));
+            Dialog.alert(m(msg("Could not pin thread")), atomCommandFailureMessage(result, m));
             return false;
           }
         } else {

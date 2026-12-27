@@ -1,10 +1,7 @@
-// oxlint-disable-next-line effecttsgo/node-builtin-import -- The HTTPS test server needs certificate bytes.
-import * as NodeFS from "node:fs";
-// oxlint-disable-next-line effecttsgo/node-builtin-import -- A peer with a certificate this machine does not trust.
-import * as NodeHttps from "node:https";
-import { NodeHttpClient, NodeHttpServer } from "@effect/platform-node";
-import * as Undici from "@effect/platform-node/Undici";
-import { type ExecutionEnvironmentDescriptor, OrchestratorMcpFailure } from "@t3tools/contracts";
+import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
+import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import type * as Undici from "undici";
 import { expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -18,21 +15,20 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as TestClock from "effect/testing/TestClock";
-import { Tool, Toolkit } from "effect/ai";
-import {
-  FetchHttpClient,
-  HttpClient,
-  HttpServer,
-  HttpServerRequest,
-  HttpServerResponse,
-} from "effect/http";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpServer from "effect/http/HttpServer";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
+import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
+import { loadUndici } from "../outboundHttp.ts";
 import * as McpHttpServer from "../mcp/McpHttpServer.ts";
 import * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
 import * as McpToolAccess from "../mcp/McpToolAccess.ts";
 import * as PeerLinks from "./PeerLinks.ts";
-import { layerReaderDatabase, traceSqlRouting } from "../persistence/testkit/SqliteRouting.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import {
   descriptorOf,
@@ -88,9 +84,9 @@ const serveB = (descriptor: ExecutionEnvironmentDescriptor) =>
 const makeA = (
   descriptor: ExecutionEnvironmentDescriptor,
   secrets?: typeof ServerSecretStore.layer,
-  machine?: Layer.Layer<never>,
+  httpClient?: Layer.Layer<HttpClient.HttpClient>,
 ) =>
-  layerLinkingEnvironment(descriptor, secrets, undefined, undefined, machine).pipe(
+  layerLinkingEnvironment(descriptor, secrets, undefined, undefined, httpClient).pipe(
     Layer.build,
     Effect.map((context) => ({
       links: Context.get(context, PeerLinks.PeerLinks),
@@ -99,6 +95,53 @@ const makeA = (
       settings: Context.get(context, ServerSettings.ServerSettingsService),
     })),
   );
+
+/**
+ * Routes TCP connections for `host` to 127.0.0.1 while keeping the original Host header.
+ * `beforeRequest` runs before each request there, with its path.
+ */
+const layerRouteHostToLoopback = (
+  host: string,
+  beforeRequest: (path: string) => Effect.Effect<void>,
+) =>
+  Layer.effect(
+    HttpClient.HttpClient,
+    Effect.gen(function* () {
+      const undici = loadUndici();
+      const connect = undici.buildConnector({});
+      const dispatcher = yield* Effect.acquireRelease(
+        Effect.sync(
+          () =>
+            new undici.Agent({
+              allowH2: false,
+              connect: (options, callback) =>
+                connect(
+                  {
+                    ...options,
+                    hostname: options.hostname === host ? "127.0.0.1" : options.hostname,
+                  },
+                  callback,
+                ),
+            }),
+        ),
+        (agent) => Effect.promise(() => agent.destroy()),
+      );
+      const routedFetch = ((input, init) =>
+        undici.fetch(
+          input as Undici.RequestInfo,
+          { ...init, dispatcher } as Undici.RequestInit,
+        )) as typeof globalThis.fetch;
+      const base = yield* HttpClient.HttpClient;
+      return HttpClient.transform(base, (effect, request) => {
+        const url = new URL(request.url);
+        return Effect.provideService(
+          url.hostname === host ? Effect.andThen(beforeRequest(url.pathname), effect) : effect,
+          FetchHttpClient.Fetch,
+          routedFetch,
+        );
+      });
+    }),
+  ).pipe(Layer.provide(FetchHttpClient.layer));
 
 const laptop = descriptorOf("environment-laptop", "Laptop");
 const box = descriptorOf("environment-box", "Box");
@@ -122,57 +165,6 @@ const serveApart = (descriptor: ExecutionEnvironmentDescriptor) =>
   Layer.build(Layer.fresh(NodeHttpServer.layerTest)).pipe(
     Effect.flatMap((server) => serveB(descriptor).pipe(Effect.provideContext(server))),
   );
-
-/** Connections to `host` reach 127.0.0.1 instead, as a LAN route would reach the peer. */
-const layerRouteHostToLoopback = (host: string) => {
-  const connect = Undici.buildConnector({});
-  return NodeHttpClient.layerUndiciOptions({
-    connect: (options, callback) =>
-      connect(
-        { ...options, hostname: options.hostname === host ? "127.0.0.1" : options.hostname },
-        callback,
-      ),
-  });
-};
-
-it.effect("routes peer reads to readers and sees uncommitted link updates", () =>
-  Effect.gen(function* () {
-    const context = yield* layerLinkingEnvironment(
-      laptop,
-      ServerSecretStore.layer,
-      layerReaderDatabase,
-    ).pipe(Layer.build);
-    const links = Context.get(context, PeerLinks.PeerLinks);
-    const sql = Context.get(context, SqlClient.SqlClient);
-    yield* sql`
-      INSERT INTO peer_environment_links (
-        environment_id, secret_name, label, urls_json, access, linked_at, expires_at, fenced
-      ) VALUES (
-        ${box.environmentId}, 'test-secret', 'Box', '[]', 'auto',
-        '2026-01-01T00:00:00.000Z', '2026-01-02T00:00:00.000Z', 1
-      )
-    `;
-    const { queries, trace } = traceSqlRouting();
-    yield* links.list.pipe(trace);
-    expect(Option.getOrThrow(yield* links.get(box.environmentId).pipe(trace)).label).toBe("Box");
-    const reads = queries.filter(({ query }) =>
-      query.includes("SELECT * FROM peer_environment_links"),
-    );
-    expect(reads).toHaveLength(2);
-    expect(reads.map((row) => row.connection)).toEqual(["reader", "reader"]);
-    yield* sql.withTransaction(
-      Effect.gen(function* () {
-        yield* sql`UPDATE peer_environment_links SET label = 'Uncommitted box'`;
-        expect(Option.getOrThrow(yield* links.get(box.environmentId)).label).toBe(
-          "Uncommitted box",
-        );
-        expect((yield* links.list)[0]?.label).toBe("Uncommitted box");
-      }),
-    );
-    expect(yield* links.unlink(box.environmentId)).toEqual({ removed: true, endedThere: false });
-    expect(yield* links.list).toEqual([]);
-  }),
-);
 
 it.effect("links with a pairing code, and the peer holds its agents to the limits they carry", () =>
   Effect.scoped(
@@ -642,19 +634,18 @@ it.effect(
           })
           .pipe(Effect.flip);
         expect(exposedAlternate.message).toContain("plain http");
-        // So could a name, whatever it looks like: a search domain or unicast
-        // DNS can resolve it to a public address. And carrier-grade NAT's shared
-        // space and the benchmarking range aren't a LAN either.
+        // A name can resolve to a public address; CGNAT, link-local and
+        // IPv4-mapped IPv6 are not private LAN IPv4 literals.
         for (const url of [
-          "http://box:3773",
           "http://box.local:3773",
           "http://100.100.1.2:3773",
-          "http://198.18.0.5:3773",
+          "http://169.254.169.254:3773",
+          "http://[::ffff:192.168.1.20]:3773",
         ]) {
-          const named = yield* a.links
+          const refused = yield* a.links
             .link({ url, pairingCode: pairing.credential, access: "auto" })
             .pipe(Effect.flip);
-          expect(named.message).toContain("plain http");
+          expect(refused.message).toContain("plain http");
         }
 
         yield* Ref.set(b.descriptor, laptop);
@@ -669,44 +660,168 @@ it.effect(
 );
 
 it.effect(
-  "links over plain http on a private network, but never moves a link made over an encrypted address onto it",
+  "links over plain http on a private network, but never downgrades an encrypted route or link onto it",
   () =>
     Effect.scoped(
       Effect.gen(function* () {
         const b = yield* serveB(box);
-        const lan = `http://172.30.96.1:${new URL(b.url).port}`;
-        const a = yield* makeA(laptop, undefined, layerRouteHostToLoopback("172.30.96.1"));
+        const asleepEncrypted = yield* serveApart(box);
+        const port = new URL(b.url).port;
+        const lan = `http://192.168.1.20:${port}`;
+        const lanRequests = yield* Ref.make(0);
+        const tokenAsked = yield* Queue.unbounded<void>();
+        const tokenGate = yield* Ref.make(Effect.void);
+        const a = yield* makeA(
+          laptop,
+          undefined,
+          layerRouteHostToLoopback("192.168.1.20", (path) =>
+            Effect.gen(function* () {
+              yield* Ref.update(lanRequests, (count) => count + 1);
+              if (path !== "/oauth/mcp/token") return;
+              yield* Queue.offer(tokenAsked, undefined);
+              yield* yield* Ref.get(tokenGate);
+            }),
+          ),
+        );
 
-        // The address `t3 pair` prints for a server on a LAN.
+        // Duplicate spellings deduplicate before probing, and own-loopback
+        // alternates are never kept alongside a remote LAN address.
+        yield* Ref.set(b.probes, 0);
         const linked = yield* a.links.link({
           url: lan,
+          alternateUrls: [`${lan}/`, `http://localhost:${port}`],
           pairingCode: (yield* b.auth.issuePairingCredential()).credential,
           access: "auto",
         });
         expect(linked.urls).toEqual([lan]);
+        expect(yield* Ref.get(b.probes)).toBe(1);
         yield* probe(a);
         expect((yield* Ref.get(b.bearers)).length).toBeGreaterThan(0);
 
-        // Linked through an address that encrypts, the token never falls back
-        // to the LAN one, whether the address was typed or the machine picked.
-        // An address alone never moves a link, so the typed one starts afresh.
-        yield* a.links.unlink(box.environmentId);
-        const typed = yield* a.links.link({
-          url: lan,
-          alternateUrls: [b.url],
-          pairingCode: (yield* b.auth.issuePairingCredential()).credential,
-          access: "auto",
-        });
-        expect(typed.urls).toEqual([b.url]);
-        const picked = yield* a.links.link({
+        // If an encrypted address is offered and unreachable, never silently fall
+        // back to plain http or send the fresh pairing code there.
+        const sessionsBeforeFallback = (yield* linkedSessions(b)).length;
+        yield* Ref.set(b.probes, 0);
+        yield* Ref.set(asleepEncrypted.asleep, true);
+        const fallbackAttempt = yield* a.links
+          .link({
+            url: asleepEncrypted.url,
+            alternateUrls: [lan],
+            pairingCode: (yield* b.auth.issuePairingCredential()).credential,
+            access: "auto",
+            expectedEnvironmentId: box.environmentId,
+          })
+          .pipe(Effect.flip, Effect.forkScoped);
+        yield* Queue.take(asleepEncrypted.unanswered);
+        yield* TestClock.adjust(Duration.seconds(3));
+        const refusedFallback = yield* Fiber.join(fallbackAttempt);
+        expect(refusedFallback.reason).toBe("unreachable");
+        expect(refusedFallback.message).toContain("Refused to fall back to plain http");
+        expect(yield* Ref.get(b.probes)).toBe(0);
+        expect((yield* linkedSessions(b)).length).toBe(sessionsBeforeFallback);
+
+        // Upgrading a LAN link when an encrypted address answers drops the LAN route,
+        // and ends the old session without sending its token there again.
+        yield* Ref.set(lanRequests, 0);
+        const upgraded = yield* a.links.link({
           url: lan,
           alternateUrls: [b.url],
           pairingCode: (yield* b.auth.issuePairingCredential()).credential,
           access: "auto",
           expectedEnvironmentId: box.environmentId,
         });
-        expect(picked.urls).toEqual([b.url]);
+        expect(upgraded.urls).toEqual([b.url]);
+        expect(yield* Ref.get(lanRequests)).toBe(0);
+        expect((yield* linkedSessions(b)).length).toBe(1);
         expect((yield* a.links.resolve(box.environmentId)).url).toBe(b.url);
+
+        // Renewing an encrypted link over plain http is refused even when
+        // expectedEnvironmentId is supplied or the link has expired, leaving
+        // the stored encrypted link intact until forgotten.
+        const sessionsBeforeDowngrade = (yield* linkedSessions(b)).length;
+        const refusedDowngrade = yield* a.links
+          .link({
+            url: lan,
+            pairingCode: (yield* b.auth.issuePairingCredential()).credential,
+            access: "auto",
+            expectedEnvironmentId: box.environmentId,
+          })
+          .pipe(Effect.flip);
+        expect(refusedDowngrade.reason).toBe("pairing_rejected");
+        expect(refusedDowngrade.message).toContain("already linked over an encrypted address");
+        expect((yield* linkedSessions(b)).length).toBe(sessionsBeforeDowngrade);
+        expect(Option.getOrUndefined(yield* a.links.get(box.environmentId))?.urls).toEqual([b.url]);
+
+        yield* TestClock.adjust(Duration.days(31));
+        const refusedExpiredDowngrade = yield* a.links
+          .link({
+            url: lan,
+            pairingCode: (yield* b.auth.issuePairingCredential()).credential,
+            access: "auto",
+            expectedEnvironmentId: box.environmentId,
+          })
+          .pipe(Effect.flip);
+        expect(refusedExpiredDowngrade.reason).toBe("pairing_rejected");
+        expect(refusedExpiredDowngrade.message).toContain(
+          "already linked over an encrypted address",
+        );
+        expect(yield* linkedSessions(b)).toEqual([]);
+        expect(Option.getOrUndefined(yield* a.links.get(box.environmentId))?.urls).toEqual([b.url]);
+
+        // Typed encrypted primary drops a LAN alternate and keeps a local tunnel.
+        const encryptedPrimary = yield* a.links.link({
+          url: b.url,
+          alternateUrls: [lan, `http://localhost:${port}`],
+          pairingCode: (yield* b.auth.issuePairingCredential()).credential,
+          access: "auto",
+        });
+        expect(encryptedPrimary.urls).toEqual([b.url, `http://localhost:${port}`]);
+
+        // Renewing ends the old session without offering its token to an alternate.
+        yield* Ref.set(asleepEncrypted.probes, 0);
+        yield* a.links.link({
+          url: b.url,
+          alternateUrls: [asleepEncrypted.url],
+          pairingCode: (yield* b.auth.issuePairingCredential()).credential,
+          access: "auto",
+        });
+        expect(yield* Ref.get(asleepEncrypted.probes)).toBe(0);
+        expect((yield* linkedSessions(b)).length).toBe(1);
+
+        // An encrypted alternate is used even when the LAN address typed first is offline.
+        yield* a.links.unlink(box.environmentId);
+        const typed = yield* a.links.link({
+          url: "http://192.168.1.99:3773",
+          alternateUrls: [b.url],
+          pairingCode: (yield* b.auth.issuePairingCredential()).credential,
+          access: "auto",
+        });
+        expect(typed.urls).toEqual([b.url]);
+
+        // An encrypted link that lands while a LAN one is signing in is not replaced by it.
+        yield* a.links.unlink(box.environmentId);
+        yield* Queue.clear(tokenAsked);
+        const release = yield* Deferred.make<void>();
+        yield* Ref.set(tokenGate, Deferred.await(release));
+        const racing = yield* a.links
+          .link({
+            url: lan,
+            pairingCode: (yield* b.auth.issuePairingCredential()).credential,
+            access: "auto",
+          })
+          .pipe(Effect.flip, Effect.forkScoped);
+        yield* Queue.take(tokenAsked);
+        yield* a.links.link({
+          url: b.url,
+          pairingCode: (yield* b.auth.issuePairingCredential()).credential,
+          access: "auto",
+        });
+        yield* Ref.set(lanRequests, 0);
+        yield* Deferred.succeed(release, undefined);
+        expect((yield* Fiber.join(racing)).message).toContain("did not replace it");
+        expect(yield* Ref.get(lanRequests)).toBe(0);
+        expect(Option.getOrUndefined(yield* a.links.get(box.environmentId))?.urls).toEqual([b.url]);
+        expect((yield* linkedSessions(b)).length).toBe(1);
       }),
     ).pipe(Effect.provide(NodeHttpServer.layerTest)),
 );
@@ -759,113 +874,4 @@ it.effect(
         ).toMatchObject({ urls: [b.url] });
       }),
     ).pipe(Effect.provide(NodeHttpServer.layerTest)),
-);
-
-it.effect("linking a picked machine that answers nowhere names it and links nothing", () =>
-  Effect.scoped(
-    Effect.gen(function* () {
-      const impostor = yield* serveApart(descriptorOf("environment-impostor", "Impostor"));
-      const a = yield* makeA(laptop);
-      const failed = yield* a.links
-        .link({
-          url: impostor.url,
-          alternateUrls: ["http://203.0.113.7:3773"],
-          pairingCode: "unused",
-          access: "auto",
-          expectedEnvironmentId: box.environmentId,
-          expectedLabel: "Box",
-        })
-        .pipe(Effect.flip);
-      expect(failed.reason).toBe("unreachable");
-      expect(failed.answeredAs).toBe("Impostor");
-      expect(failed.message).toBe(
-        `This environment could not reach Box: ${new URL(impostor.url).origin} answered as another environment, Impostor. http://203.0.113.7:3773 is plain http to an address outside the private LAN ranges (10.x, 172.16-31.x, 192.168.x), so the link's credentials could travel unencrypted across networks you don't control. Use its https address, its Tailscale name (.ts.net), or its address on your LAN.`,
-      );
-      expect(yield* a.links.list).toEqual([]);
-      expect(yield* linkedSessions(impostor)).toEqual([]);
-
-      // Every address refused: the message says why.
-      const refused = yield* a.links
-        .link({
-          url: "http://203.0.113.7:3773",
-          pairingCode: "unused",
-          access: "auto",
-          expectedEnvironmentId: box.environmentId,
-          expectedLabel: "Box",
-        })
-        .pipe(Effect.flip);
-      expect(refused.message).toContain("could not reach Box");
-      expect(refused.message).toContain("plain http");
-    }),
-  ).pipe(Effect.provide(NodeHttpServer.layerTest)),
-);
-
-it.live("linking an address with nothing listening says so, unlike one that is not T3 Code", () =>
-  Effect.scoped(
-    Effect.gen(function* () {
-      // Any test worker can reuse a closed ephemeral port; port 2 is privileged and outside that range.
-      const closed = "http://127.0.0.1:2";
-      const notT3 = yield* serveRaw(() =>
-        Effect.succeed(
-          HttpServerResponse.text("<h1>Not Found</h1>", { status: 404, contentType: "text/html" }),
-        ),
-      );
-      const a = yield* makeA(laptop);
-      const linking = (url: string) =>
-        a.links.link({ url, pairingCode: "unused", access: "auto" }).pipe(Effect.flip);
-      expect((yield* linking(closed)).message).toBe(`${closed} did not answer (ECONNREFUSED).`);
-      expect((yield* linking(notT3)).message).toBe(
-        `${notT3} answered, but not as a T3 Code environment this version understands.`,
-      );
-      expect(yield* a.links.list).toEqual([]);
-    }),
-  ).pipe(Effect.provide(NodeHttpServer.layerTest)),
-);
-
-/** An https listener whose certificate this machine does not trust. */
-const serveUntrusted = Layer.build(
-  Layer.fresh(
-    NodeHttpServer.layerServer(
-      () =>
-        NodeHttps.createServer({
-          key: NodeFS.readFileSync(new URL("./fixtures/localhost-key.pem", import.meta.url)),
-          cert: NodeFS.readFileSync(new URL("./fixtures/localhost-cert.pem", import.meta.url)),
-        }),
-      { port: 0, host: "127.0.0.1" },
-    ),
-  ),
-).pipe(
-  Effect.map((server) => {
-    const address = Context.get(server, HttpServer.HttpServer).address;
-    if (address._tag === "UnixPathAddress") throw new Error("expected a TCP address");
-    return `https://127.0.0.1:${address.port}`;
-  }),
-);
-
-it.effect("names an untrusted certificate instead of calling the peer something else", () =>
-  Effect.scoped(
-    Effect.gen(function* () {
-      const untrusted = yield* serveUntrusted;
-      const a = yield* makeA(laptop);
-      const failed = yield* a.links
-        .link({ url: untrusted, pairingCode: "unused", access: "auto" })
-        .pipe(Effect.flip);
-      expect(failed.reason).toBe("unreachable");
-      expect(failed.message).toContain("certificate this machine rejected");
-      expect(failed.message).toContain("DEPTH_ZERO_SELF_SIGNED_CERT");
-      expect(yield* a.links.list).toEqual([]);
-
-      // A stored link tries its next address past an untrusted one.
-      const b = yield* serveB(box);
-      const pairing = yield* b.auth.issuePairingCredential();
-      yield* a.links.link({ url: b.url, pairingCode: pairing.credential, access: "auto" });
-      yield* a.sql`
-        UPDATE peer_environment_links
-        SET urls_json = ${JSON.stringify([untrusted, b.url])}
-        WHERE environment_id = ${box.environmentId}
-      `;
-      expect((yield* a.links.resolve(box.environmentId)).url).toBe(b.url);
-      expect((yield* a.links.list).map((link) => link.status)).toEqual(["reachable"]);
-    }),
-  ).pipe(Effect.provide(NodeHttpServer.layerTest)),
 );

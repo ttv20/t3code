@@ -1,3 +1,4 @@
+import { useControlTheme } from "./useControlTheme";
 import { useGT } from "gt-react-native";
 import { cn } from "../../lib/cn";
 import { MOBILE_MOTION, MOBILE_SHAPE } from "../../lib/designTokens";
@@ -30,13 +31,16 @@ import { AppText } from "./AppText";
 import { Button } from "./Button";
 import { GlassSurface } from "./GlassSurface";
 import { IconButton } from "./IconButton";
-import { useControlTheme } from "./useControlTheme";
+
+import { type AppSymbolName } from "./AppSymbol";
 
 export type ToastProps = {
   readonly message: string;
   readonly description?: string;
   readonly singleLine?: boolean;
   readonly tone?: "default" | "success" | "warning" | "danger";
+  /** Replaces the icon the tone gives. */
+  readonly icon?: AppSymbolName;
   readonly busy?: boolean;
   readonly action?: { readonly label: string; readonly onPress: () => void };
   /** Details a chevron beside the message reveals below it while `expanded`. */
@@ -112,9 +116,10 @@ function ToastContent(props: ToastProps & { readonly glassReady?: boolean }) {
           ) : (
             <SymbolView
               name={
-                props.tone === "danger" || props.tone === "warning"
+                props.icon ??
+                (props.tone === "danger" || props.tone === "warning"
                   ? "exclamationmark.triangle"
-                  : "checkmark.circle"
+                  : "checkmark.circle")
               }
               size={20}
               tintColorClassName={

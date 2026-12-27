@@ -1,7 +1,7 @@
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useAtomValue } from "@effect/atom-react";
 import { INTERFACE_DIRECTIONS, INTERFACE_LANGUAGES } from "@t3tools/client-runtime/i18n";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { View } from "react-native";
 import { useUiLanguage } from "../../i18n";
 

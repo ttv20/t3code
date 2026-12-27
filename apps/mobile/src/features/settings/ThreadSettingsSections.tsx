@@ -1,3 +1,4 @@
+import { useUiLanguage } from "../../i18n";
 import {
   stickyWorkingShelfAtom,
   updateStickyWorkingShelfAtom,
@@ -7,24 +8,20 @@ import { backgroundCompactionDescription } from "@t3tools/client-runtime/contrac
 import { T, useGT, useMessages } from "gt-react-native";
 import { Button } from "../../components/ui/Button";
 import { Notice } from "../../components/ui/Notice";
-import {
-  AuthSettingsWriteScope,
-  isManagedSettingPath,
-  type ServerSettingsPatch,
-} from "@t3tools/contracts";
+import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+import { type ServerSettingsPatch, DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import { useEnvironmentsWithScope } from "../../state/session";
 import { AutoSettleDaysField } from "./components/AutoSettleDaysField";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { ComponentProps } from "react";
 import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useUiLanguage } from "../../i18n";
-
 import { supportsSharedSettingsSync } from "@t3tools/client-runtime/state/shared-settings";
-import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts";
+
 import { AppText as Text } from "../../components/ui/AppText";
 import { useEnvironments } from "../../state/environments";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
@@ -95,6 +92,19 @@ export function SettingsLabsRouteScreen() {
             {gt`Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.`}
           </Text>
         </View>
+        <View className="gap-3">
+          <SettingsSection title={gt`Chat`}>
+            <SettingsSwitchRow
+              icon="text.bubble"
+              label={gt`Fold background updates`}
+              value={preferences.value.foldBackgroundUpdates === true}
+              onValueChange={(value) => void savePreferences({ foldBackgroundUpdates: value })}
+            />
+          </SettingsSection>
+          <Text className="px-2 text-sm text-foreground-muted">
+            {gt`Fold short subagent and pull request updates once a newer reply replaces them. Expand the work duration to see them again.`}
+          </Text>
+        </View>
         <MachineBetaSection
           title={gt`Thread groups`}
           icon="square.grid.2x2"
@@ -111,7 +121,7 @@ export function SettingsLabsRouteScreen() {
           icon="bolt.circle"
           capability="fastWorktreeCheckout"
           setting="fastWorktreeCheckout"
-          description={gt`On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.`}
+          description={gt`On Windows and Linux, prepares a new thread’s worktree while you type. If you don’t send, it’s deleted after five minutes. On a Mac, clones new worktrees from a cached checkout, which is deleted when you turn this off.`}
         />
         <MachineBetaSection
           title={gt`Delete old tool calls`}
@@ -125,12 +135,6 @@ export function SettingsLabsRouteScreen() {
           icon="arrow.down.right.and.arrow.up.left"
           setting="backgroundCompactionEnabled"
           description={m(backgroundCompactionDescription)}
-        />
-        <MachineBetaSection
-          title={gt`MCP gateway`}
-          icon="server.rack"
-          setting="mcpGatewayEnabled"
-          description={gt`T3 Code handles HTTP MCP sign-in. Sign in again here if you signed in elsewhere. Once T3 Code knows the tools, Claude starts command servers on first use. To start a server every session, use Settings → Tools. Changes apply when the agent restarts.`}
         />
       </ScrollView>
     </SettingsScreen>
@@ -356,8 +360,7 @@ type MachineBetaSetting =
   | "fastWorktreeCheckout"
   | "deleteOldToolCalls"
   | "threadGroupsEnabled"
-  | "backgroundCompactionEnabled"
-  | "mcpGatewayEnabled";
+  | "backgroundCompactionEnabled";
 
 /** One switch per connected machine that offers the beta, since each machine's own setting decides. */
 function MachineBetaSection({

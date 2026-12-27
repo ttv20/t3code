@@ -1,3 +1,5 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
@@ -13,15 +15,14 @@ import {
 import {
   AuthFilesystemReadScope,
   sessionGrantsScope,
-  type EnvironmentId,
   type SessionGrantInput,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+} from "@t3tools/contracts/auth";
+
+import { normalizeNativeMarkdownUrl } from "../lib/markdownLinks";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Haptics from "expo-haptics";
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Platform, ToastAndroid } from "react-native";
-
-import { normalizeNativeMarkdownUrl } from "../lib/markdownLinks";
 
 import {
   downloadAndShareAttachment,
@@ -271,7 +272,7 @@ export function useMediaActions(
                     navigation.navigate("ThreadFile", {
                       environmentId: String(source.environmentId),
                       threadId: String(threadId),
-                      path: relativePath.split("/"),
+                      path: projectPanelPath(relativePath).split("/"),
                     });
                   },
                 },

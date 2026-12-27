@@ -1,3 +1,4 @@
+import { readUiTranslator } from "./ui-language";
 import { scopedThreadKey } from "../lib/scopedEntities";
 import {
   isAtomCommandInterrupted,
@@ -5,13 +6,9 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  type ModelSelection,
-  type ThreadId,
-} from "@t3tools/contracts";
-import { readUiTranslator } from "./ui-language";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 
 import * as Dialog from "../components/ui/Dialog";
 import { type M, msg } from "gt-react-native";

@@ -1,5 +1,6 @@
 import { resolveSettingsScope } from "./settingsScope";
-import { EnvironmentId, ProviderInstanceId, ScheduledTaskId } from "@t3tools/contracts";
+import { EnvironmentId, ScheduledTaskId } from "@t3tools/contracts/baseSchemas";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import {
   createMemoryHistory,
   createRootRoute,

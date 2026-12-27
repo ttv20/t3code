@@ -1,5 +1,6 @@
-import { ThreadId } from "@t3tools/contracts";
-import { describe, expect, it, vi } from "vite-plus/test";
+import { vi } from "vite-plus/test";
+import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { describe, expect, it } from "vite-plus/test";
 
 import { fileChipMenu, fileChipShareSource, resolveFileChipTarget } from "./fileChipMenu";
 

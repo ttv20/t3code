@@ -1,7 +1,8 @@
 import { resolveDefaultBranchActionDialogCopy } from "./GitActionsControl.logic";
 import { createUiMessageResolver } from "@t3tools/client-runtime/i18n";
-import { SourceControlProviderKind, type VcsStatusResult } from "@t3tools/contracts";
+import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import type { VcsStatusResult } from "@t3tools/contracts/git";
 import { resolveAutoFeatureBranchName } from "@t3tools/shared/git";
 import { assert, describe, it } from "vite-plus/test";
 import {

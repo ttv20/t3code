@@ -1,9 +1,6 @@
-import {
-  COMPOSER_CONTEXT_TERMINAL_TEXT_MAX_CHARS,
-  ComposerContextId,
-  type EnvironmentId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import { ComposerContextId } from "@t3tools/contracts/composerContext";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { COMPOSER_CONTEXT_TERMINAL_TEXT_MAX_CHARS } from "@t3tools/contracts/composerContext";
 import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
 import { useMessages, msg, T, useGT } from "gt-react-native";
 import { useState } from "react";

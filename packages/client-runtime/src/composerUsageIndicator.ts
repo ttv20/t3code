@@ -1,4 +1,6 @@
-import type { ServerProvider, ServerProviderUsageWindow } from "@t3tools/contracts";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ServerProviderUsageWindow } from "@t3tools/contracts/providerUsageLimits";
+
 import { antigravityModelPool } from "@t3tools/shared/usageLimits";
 
 export interface ComposerUsageWindows {

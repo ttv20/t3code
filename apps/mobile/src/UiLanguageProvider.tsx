@@ -5,7 +5,7 @@ import {
   resolveUiDirection,
   resolveUiLocale,
 } from "@t3tools/client-runtime/i18n";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMemo, type ReactNode } from "react";
 import { View } from "react-native";
 import { UiLanguageContext } from "./i18n";

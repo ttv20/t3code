@@ -1,8 +1,10 @@
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
 import { enabledEnvironmentIds } from "@t3tools/client-runtime/state/connections";
 import { isShownUnderParent } from "@t3tools/client-runtime/state/threads";
-import { EnvironmentId, type OrchestrationV2ThreadShell } from "@t3tools/contracts";
+
 import * as Option from "effect/Option";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Notifications from "expo-notifications";
 import { AppState, Platform } from "react-native";
 import { environmentCatalog } from "../../connection/catalog";

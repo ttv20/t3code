@@ -70,7 +70,7 @@ Translation scope and the reasons behind these choices are recorded in [Translat
 
 ## Linked environments on a private network
 
-- The fork includes [upstream PR #29709](https://github.com/pingdotgg/t3code/pull/29709), allowing a server-to-server link over HTTP to an RFC 1918 IPv4 address. This works for agents linking Windows and WSL through their private addresses when the target listens on that interface. A link established through HTTPS, loopback, or Tailscale retains only routes that keep its credentials off plain network HTTP.
+- The upstream [private LAN link support](https://github.com/pingdotgg/t3code/pull/52416) replaces the earlier fork patch and allows a server-to-server link over HTTP to an RFC 1918 IPv4 address. This works for agents linking Windows and WSL through their private addresses when the target listens on that interface. A link established through HTTPS, loopback, or Tailscale retains only routes that keep its credentials off plain network HTTP.
 
 ## Web and desktop chat bidirectional text
 

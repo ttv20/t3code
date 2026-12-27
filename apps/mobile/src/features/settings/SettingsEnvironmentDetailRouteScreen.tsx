@@ -1,23 +1,24 @@
-import { AuthProvidersManageScope } from "@t3tools/contracts";
+import { providerUpdateCheckFailed } from "@t3tools/client-runtime/provider-update";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
-import { serverUpdateFailureText } from "@t3tools/client-runtime/state/server";
+import {
+  refusedUpdateReason,
+  serverUpdateFailureText,
+  splitMoreInfoLink,
+} from "@t3tools/client-runtime/state/server";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
+import { AuthProvidersManageScope, AuthOrchestrationReadScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import {
-  AuthOrchestrationReadScope,
-  type EnvironmentId,
-  type ServerProvider,
-} from "@t3tools/contracts";
-
 import { managedUpdatesDenial } from "@t3tools/client-runtime/contract-labels";
 import { sessionPermissionsUnavailableMessage } from "@t3tools/shared/authScopeOptions";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useRef, useState } from "react";
 import { View } from "react-native";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
@@ -34,6 +35,11 @@ import { environmentSession, readEnvironmentScope, useEnvironmentScope } from ".
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useRemoteConnections } from "../../state/use-remote-environment-registry";
 import { ConnectionEnvironmentRow } from "../connection/ConnectionEnvironmentRow";
+import { EnvironmentRoutesSection } from "./EnvironmentRoutesSection";
+import { OutdatedServerUpdateSection } from "./OutdatedServerUpdateSection";
+import { SharedThreadsSection } from "./SharedThreadsSection";
+
+import { ListRow } from "../../components/ui/ListRow";
 import { SettingsScreen } from "./components/SettingsScreen";
 import { SettingsSection } from "./components/SettingsSection";
 import { SettingsSwitchRow } from "./components/SettingsSwitchRow";
@@ -42,9 +48,8 @@ import {
   canUpdateEnvironmentProvider,
   supportsEnvironmentUpdate,
 } from "./environment-maintenance";
-import { EnvironmentRoutesSection } from "./EnvironmentRoutesSection";
+
 import { environmentReleaseCheckAtom, releaseCheckValue } from "./environmentUpdateCheck";
-import { OutdatedServerUpdateSection } from "./OutdatedServerUpdateSection";
 
 export function SettingsEnvironmentDetailRouteScreen({
   route,
@@ -114,6 +119,16 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
   const supportUrl = managedPolicy?.supportUrl;
   // The server refuses checks and installs; say so instead of offering them.
   const updatesDenial = managedUpdatesDenial(managedPolicy, messages);
+  const parsedError = error ? splitMoreInfoLink(error) : null;
+  const refusal = checkedRelease?.targetVersion
+    ? refusedUpdateReason(config, checkedRelease.targetVersion)
+    : null;
+  const updateFailure =
+    updateState.status === "failed"
+      ? splitMoreInfoLink(serverUpdateFailureText(updateState, messages))
+      : refusal !== null
+        ? splitMoreInfoLink(refusal)
+        : null;
 
   async function run(label: string, action: () => Promise<void>) {
     if (pendingRef.current) return;
@@ -250,6 +265,15 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                 navigation.navigate("SettingsEnvironmentNew", { routeFor: environmentId })
               }
             />
+            <SettingsSection>
+              <ListRow
+                icon="person.2"
+                label={gt`Sharing & access`}
+                description={gt`Clients and pairing links`}
+                onPress={() => navigation.navigate("SettingsAccess", { scope: environmentId })}
+              />
+            </SettingsSection>
+            {connected ? <SharedThreadsSection environmentId={environmentId} /> : null}
             {outdated ? (
               <OutdatedServerUpdateSection
                 environmentId={environmentId}
@@ -274,9 +298,21 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                   : gt`This connection does not have permission to manage the environment.`}
               </Text>
             ) : null}
-            {error ? (
+            {parsedError ? (
               <Text selectable className="px-2 text-sm text-danger-foreground">
-                {error}
+                {parsedError.text}
+                {parsedError.moreInfoUrl ? (
+                  <>
+                    {" "}
+                    <Text
+                      accessibilityRole="link"
+                      className="underline"
+                      onPress={() => void tryOpenExternalUrl(parsedError.moreInfoUrl!)}
+                    >
+                      {gt`More info`}
+                    </Text>
+                  </>
+                ) : null}
               </Text>
             ) : null}
             {notice ? <Text className="px-2 text-sm text-foreground-muted">{notice}</Text> : null}
@@ -305,9 +341,9 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                           ? gt`Restarting and reconnecting…`
                           : gt`Downloading update…`}
                       </Text>
-                    ) : updateState.status === "failed" ? (
+                    ) : updateFailure ? (
                       <Text selectable className="text-sm text-danger-foreground">
-                        {serverUpdateFailureText(updateState, messages)}
+                        {updateFailure.text}
                       </Text>
                     ) : null}
                     {checkedRelease && !updatesDenial ? (
@@ -327,6 +363,13 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                       </Text>
                     ) : null}
                   </View>
+                  {updateFailure?.moreInfoUrl ? (
+                    <SettingsActionRow
+                      icon="safari"
+                      label={gt`More info`}
+                      onPress={() => void tryOpenExternalUrl(updateFailure.moreInfoUrl!)}
+                    />
+                  ) : null}
                   {supportUrl ? (
                     <SettingsActionRow
                       icon="questionmark.bubble"
@@ -353,6 +396,7 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                   )}
                   {checkedRelease?.targetVersion &&
                   !updatesDenial &&
+                  refusal === null &&
                   supportsEnvironmentUpdate(config.environment.capabilities) ? (
                     <SettingsActionRow
                       icon="arrow.up.circle"
@@ -399,7 +443,11 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                             </Text>
                           </View>
                           <Text className="text-sm text-foreground-muted">
-                            {provider.versionAdvisory?.latestVersion
+                            {provider.versionAdvisory?.latestVersion &&
+                            !providerUpdateCheckFailed(
+                              provider.versionAdvisory,
+                              provider.compatibilityAdvisory,
+                            )
                               ? gt`${{
                                   version: provider.installed
                                     ? (provider.version ?? gt`Version unknown`)
@@ -432,6 +480,14 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                                   failed: gt`Update failed`,
                                   unchanged: gt`Update unchanged`,
                                 }[provider.updateState.status]}
+                            </Text>
+                          ) : null}
+                          {providerUpdateCheckFailed(
+                            provider.versionAdvisory,
+                            provider.compatibilityAdvisory,
+                          ) ? (
+                            <Text className="text-sm text-foreground-muted">
+                              {gt`Could not check for updates`}
                             </Text>
                           ) : null}
                           {provider.compatibilityAdvisory?.message ? (

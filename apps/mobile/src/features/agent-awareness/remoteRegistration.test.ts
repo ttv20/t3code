@@ -1,3 +1,6 @@
+import Constants from "expo-constants";
+import { beforeEach } from "vite-plus/test";
+import { vi } from "vite-plus/test";
 import * as ManagedRelayLayer from "../cloud/managedRelayLayer";
 
 import * as Dpop from "../cloud/dpop";
@@ -13,11 +16,9 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
-import { FetchHttpClient } from "effect/http";
-import Constants from "expo-constants";
-import { beforeEach, vi } from "vite-plus/test";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { RelayAgentActivityAggregateState } from "@t3tools/contracts/relay";
 import { verifyDpopProof } from "@t3tools/shared/dpop";
 import { Platform } from "react-native";

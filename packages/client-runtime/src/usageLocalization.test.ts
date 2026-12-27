@@ -1,5 +1,7 @@
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderInstanceId, UsageLimitSourceId } from "@t3tools/contracts";
+
 import {
   formatUiResetCreditChoices,
   formatUiResetCredits,

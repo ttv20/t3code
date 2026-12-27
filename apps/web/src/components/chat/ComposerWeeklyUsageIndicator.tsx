@@ -1,14 +1,13 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ServerProviderUsageLimits } from "@t3tools/contracts/providerUsageLimits";
+import type { ServerProviderUsageWindow } from "@t3tools/contracts/providerUsageLimits";
 import {
   formatUiResetCreditChoices,
   formatUiUsageReset,
   formatUiUsageWindowLabel,
 } from "@t3tools/client-runtime/usage-localization";
-import type {
-  EnvironmentId,
-  ServerProvider,
-  ServerProviderUsageLimits,
-  ServerProviderUsageWindow,
-} from "@t3tools/contracts";
+
 import { Fragment, useState } from "react";
 import { useMessages } from "gt-react";
 
@@ -219,13 +218,13 @@ function ComposerUsagePanel({
                     type="button"
                     size="xs"
                     variant="outline"
-                    disabled={reset.busy || !reset.canManageProviders}
+                    disabled={reset.busyKey !== null || !reset.canManageProviders}
                     onClick={() => {
                       setOpen(false);
                       reset.confirm(choice);
                     }}
                   >
-                    {reset.busy ? uiT("Using…") : choice.actionLabel}
+                    {reset.busyKey === choice.key ? uiT("Using…") : choice.actionLabel}
                   </Button>
                 ) : null}
               </div>
@@ -255,7 +254,7 @@ function ComposerUsagePanel({
         open={reset.confirming}
         onOpenChange={reset.setConfirming}
         onConfirm={() => void reset.redeem()}
-        disabled={reset.busy || !reset.canManageProviders}
+        disabled={reset.busyKey !== null || !reset.canManageProviders}
       />
       {reset.status ? (
         <p role="status" className="mt-2 text-xs">

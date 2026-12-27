@@ -1,54 +1,17 @@
-import { QrCode } from "@t3tools/shared/qrCode";
-import { memo } from "react";
 import { useUiLanguage } from "../../i18n";
+import { memo } from "react";
+import { qrCodePath, type QrCodeLevel } from "@t3tools/client-runtime/qr-code-path";
 
 type QRCodeSvgProps = {
   value: string;
   size?: number;
-  level?: "L" | "M" | "Q" | "H";
+  level?: QrCodeLevel;
   marginSize?: number;
   title?: string;
   className?: string;
   foregroundColor?: string;
   backgroundColor?: string;
 };
-
-const ERROR_CORRECTION_LEVELS = {
-  L: QrCode.Ecc.LOW,
-  M: QrCode.Ecc.MEDIUM,
-  Q: QrCode.Ecc.QUARTILE,
-  H: QrCode.Ecc.HIGH,
-} as const;
-
-function buildQrPathData(qrCode: ReturnType<typeof QrCode.encodeText>, marginSize: number): string {
-  const commands: Array<string> = [];
-
-  for (let y = 0; y < qrCode.size; y += 1) {
-    let runStart = -1;
-
-    for (let x = 0; x <= qrCode.size; x += 1) {
-      const isDark = x < qrCode.size && qrCode.getModule(x, y);
-
-      if (isDark) {
-        if (runStart === -1) {
-          runStart = x;
-        }
-        continue;
-      }
-
-      if (runStart === -1) {
-        continue;
-      }
-
-      commands.push(
-        `M${runStart + marginSize} ${y + marginSize}h${x - runStart}v1H${runStart + marginSize}z`,
-      );
-      runStart = -1;
-    }
-  }
-
-  return commands.join("");
-}
 
 export const QRCodeSvg = memo(function QRCodeSvg({
   value,
@@ -61,8 +24,7 @@ export const QRCodeSvg = memo(function QRCodeSvg({
   backgroundColor = "#fff",
 }: QRCodeSvgProps) {
   const { t: uiT } = useUiLanguage();
-  const qrCode = QrCode.encodeText(value, ERROR_CORRECTION_LEVELS[level]);
-  const viewBoxSize = qrCode.size + marginSize * 2;
+  const { path, size: viewBoxSize } = qrCodePath(value, level, marginSize);
 
   return (
     <svg
@@ -78,7 +40,7 @@ export const QRCodeSvg = memo(function QRCodeSvg({
     >
       {title ? <title>{uiT(title)}</title> : null}
       <rect width={viewBoxSize} height={viewBoxSize} fill={backgroundColor} />
-      <path d={buildQrPathData(qrCode, marginSize)} fill={foregroundColor} />
+      <path d={path} fill={foregroundColor} />
     </svg>
   );
 });

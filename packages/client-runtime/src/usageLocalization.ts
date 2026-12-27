@@ -1,8 +1,7 @@
-import type {
-  ProviderConsumeResetCreditInput,
-  ServerProviderResetCredits,
-  ServerProviderUsageWindow,
-} from "@t3tools/contracts";
+import type { ProviderConsumeResetCreditInput } from "@t3tools/contracts/providerUsageLimits";
+import type { ServerProviderResetCredits } from "@t3tools/contracts/providerUsageLimits";
+import type { ServerProviderUsageWindow } from "@t3tools/contracts/providerUsageLimits";
+
 import { formatDuration, resetCreditChoices } from "@t3tools/shared/usageLimitsCopy";
 import { createUiTranslator, type UiLocale } from "./i18n.ts";
 

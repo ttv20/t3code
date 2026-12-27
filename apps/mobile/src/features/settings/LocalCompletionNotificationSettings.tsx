@@ -1,6 +1,6 @@
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useState } from "react";
 import { Linking, Platform } from "react-native";
 import * as Dialog from "../../components/ui/Dialog";

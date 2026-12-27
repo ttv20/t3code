@@ -1,6 +1,6 @@
 import { formatDiffCount } from "@t3tools/client-runtime/diff-count";
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { FitSheet } from "../../../components/ui/FitSheet";
 import { SheetHeader } from "../../../components/ui/SheetHeader";
 import { Button } from "../../../components/ui/Button";
@@ -315,7 +315,7 @@ export function GitCommitSheet(props: GitCommitSheetProps) {
                 <View
                   className={cn(
                     "size-5 items-center justify-center rounded-full",
-                    included ? "bg-primary" : "border border-input-border",
+                    included ? "bg-primary" : "border border-foreground/55",
                   )}
                 >
                   {included ? (

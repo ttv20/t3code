@@ -1,4 +1,5 @@
-import type { ContextMenuItem } from "@t3tools/contracts";
+import type { ContextMenuItem } from "@t3tools/contracts/ipc";
+
 import type * as Electron from "electron";
 
 import { EDIT_CONTEXT_MENU_CHANNEL } from "../ipc/channels.ts";

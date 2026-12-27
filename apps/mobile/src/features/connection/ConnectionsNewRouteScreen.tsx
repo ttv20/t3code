@@ -1,3 +1,6 @@
+import * as Haptics from "expo-haptics";
+import { CameraView } from "expo-camera";
+import { useCameraPermissions } from "expo-camera";
 import { extractPairingUrlFromQrPayload, buildPairingUrl, parsePairingUrl } from "./pairing";
 
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
@@ -14,9 +17,7 @@ import {
   useNavigation,
   type StaticScreenProps,
 } from "@react-navigation/native";
-import type { EnvironmentId } from "@t3tools/contracts";
-import { CameraView, useCameraPermissions } from "expo-camera";
-import * as Haptics from "expo-haptics";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 
 import { useEffect, useRef, useState } from "react";
 import { Linking, Pressable, StyleSheet, View } from "react-native";

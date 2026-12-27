@@ -1,5 +1,6 @@
+import type { DesktopUpdateChannel } from "@t3tools/contracts/ipc";
 import { useAtomValue } from "@effect/atom-react";
-import type { DesktopUpdateChannel } from "@t3tools/contracts";
+
 import {
   CLI_ARCHIVE_PLATFORM_KEYS,
   CLI_RELEASE_CHECKSUMS_FILE,
@@ -10,8 +11,11 @@ import {
 } from "@t3tools/shared/cliRelease";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 const Release = Schema.Struct({
   tag_name: Schema.String,

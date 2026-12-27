@@ -1,7 +1,8 @@
 import { useGT, useMessages } from "gt-react-native";
 import { OPTIONAL_NAVIGATION_ENTRIES } from "@t3tools/client-runtime/navigation-entries";
 import { useAtomValue } from "@effect/atom-react";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import { useAdaptiveWorkspaceLayout } from "../layout/adaptive-workspace-context";
 import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SymbolView } from "../../components/ui/AppSymbol";
@@ -11,7 +12,7 @@ import { IconButton } from "../../components/ui/IconButton";
 import { ScreenScrollView } from "../../components/ui/ScreenScrollView";
 
 import { mobilePreferencesAtom } from "../../state/preferences";
-import { useAdaptiveWorkspaceLayout } from "../layout/adaptive-workspace-context";
+
 import {
   moveNavigationTab,
   navigationCustomizationAvailable,

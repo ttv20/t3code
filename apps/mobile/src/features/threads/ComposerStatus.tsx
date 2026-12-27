@@ -1,3 +1,6 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { useAtomValue } from "@effect/atom-react";
 import { useIsFocused } from "@react-navigation/native";
 import { resolveComposerUsageWindows } from "@t3tools/client-runtime/composer-usage-indicator";
@@ -10,8 +13,8 @@ import {
   formatUiUsageReset,
   formatUiUsageWindowLabel,
 } from "@t3tools/client-runtime/usage-localization";
-import type { EnvironmentId, ServerProvider, ScopedThreadRef } from "@t3tools/contracts";
-import { Atom } from "effect/reactivity";
+
+import * as Atom from "effect/reactivity/Atom";
 import { useMemo } from "react";
 import { Pressable, View } from "react-native";
 
