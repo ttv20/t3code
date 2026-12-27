@@ -188,6 +188,7 @@ function roundRect(
 }
 
 function drawScene(ctx: CanvasRenderingContext2D, scene: Scene) {
+  ctx.direction = "ltr";
   for (const p of scene.prims) {
     if (p.k === "rect") {
       roundRect(ctx, p.x, p.y, p.w, p.h, p.r);

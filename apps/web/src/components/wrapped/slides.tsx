@@ -304,7 +304,11 @@ function Count({
     return () => cancelAnimationFrame(raf);
   }, [to, ms, dur, ease, formatValue]);
 
-  return <span ref={spanRef}>{initialText}</span>;
+  return (
+    <span dir="auto" ref={spanRef}>
+      {initialText}
+    </span>
+  );
 }
 
 /** A total that counts up inside a sentence. The final number holds the width. */
@@ -434,7 +438,7 @@ function Slide({
         <h2
           style={{
             margin: 0,
-            marginLeft: "-0.03em",
+            marginInlineStart: "-0.03em",
             fontSize: headlineSize(vp),
             fontWeight: 700,
             lineHeight: 1,
@@ -489,7 +493,9 @@ function Slide({
           </div>
         ) : null}
       </div>
+      {/* The plotted x coordinates, axes and pointer positions share a physical left origin. */}
       <div
+        dir="ltr"
         style={{
           flex: 1,
           minHeight: 0,
@@ -520,6 +526,7 @@ function Label({
 }) {
   return (
     <span
+      dir="auto"
       style={{
         fontSize: labelSize(vp),
         fontWeight: 600,
@@ -554,6 +561,8 @@ function Named({
 }) {
   return (
     <span
+      dir="ltr"
+      className="hz-name"
       style={{
         color,
         ...(long
@@ -3511,7 +3520,12 @@ const LAPS_TIME = 2700;
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
 
 /** A clock that keeps going round: one lap is all the hours a day has. */
-export function WorkdaySlide({ report, vp, threadTitle }: SlideProps) {
+export function WorkdaySlide({
+  report,
+  vp,
+  threadTitle,
+  rtl,
+}: SlideProps & { readonly rtl: boolean }) {
   const locale = useLocale();
   const { w, h, m, portrait } = vp;
   const workday = report.workday!;
@@ -3586,7 +3600,8 @@ export function WorkdaySlide({ report, vp, threadTitle }: SlideProps) {
     setPointed(partAt(layLaps(workday), radius, event.clientX - box.left, event.clientY - box.top));
   };
   const center = pointed ? middleOf(pointed, laps, radius) : null;
-  const left = portrait ? (w - radius * 2) / 2 : w - m - radius * 2;
+  const inset = portrait ? (w - radius * 2) / 2 : m;
+  const clockLeft = rtl ? inset : w - inset - radius * 2;
   const title = pointed ? threadTitle(threads[pointed.thread]!.threadId) : undefined;
   const hours = pointed ? threads[pointed.thread]!.hours : 0;
   return (
@@ -3594,12 +3609,16 @@ export function WorkdaySlide({ report, vp, threadTitle }: SlideProps) {
       <div
         ref={textRef}
         className="hz-abs"
-        style={{ left: m, top: vp.top, width: portrait ? w - m * 2 : left - m - 40 }}
+        style={{
+          insetInlineStart: m,
+          top: vp.top,
+          width: w - m * 2 - (portrait ? 0 : radius * 2 + 40),
+        }}
       >
         <h2
           style={{
             margin: 0,
-            marginLeft: "-0.03em",
+            marginInlineStart: "-0.03em",
             fontSize: headlineSize(vp),
             fontWeight: 700,
             lineHeight: 1,
@@ -3634,7 +3653,7 @@ export function WorkdaySlide({ report, vp, threadTitle }: SlideProps) {
       <div
         className="hz-abs"
         style={{
-          left,
+          left: clockLeft,
           top: portrait ? top : top + (h - top - bottom - radius * 2) / 2,
           width: radius * 2,
           height: radius * 2,
@@ -3690,9 +3709,9 @@ export function WorkdaySlide({ report, vp, threadTitle }: SlideProps) {
             style={{
               left: 0,
               top: 0,
-              maxWidth: 360,
-              // Close to the edge of the screen, the label moves in as far as it is wide.
-              transform: `translate(${center.x}px, ${center.y - 10}px) translate(-${clamp(50, (100 * (center.x + 200 - (w - left))) / 360 + 50, 100)}%, -100%)`,
+              width: "max-content",
+              maxWidth: Math.min(360, w - 40),
+              transform: `translate(clamp(${20 - clockLeft}px, calc(${center.x}px - 50%), calc(${w - clockLeft - 20}px - 100%)), ${center.y - 10}px) translateY(-100%)`,
             }}
           >
             <div>
@@ -3772,7 +3791,7 @@ function useQualification(report: WrappedReport): string {
 const tagSize = (vp: Vp) => (vp.portrait ? 24 : clamp(24, vp.w * 0.026, 46));
 
 /** The person's title over their year as a city. The day that earned it goes up last. */
-export function TitleSlide({ report, vp }: SlideProps) {
+export function TitleSlide({ report, vp, rtl }: SlideProps & { readonly rtl: boolean }) {
   const gt = useGT();
   const locale = useLocale();
   const name = useWrappedTitle(report.title);
@@ -3805,7 +3824,7 @@ export function TitleSlide({ report, vp }: SlideProps) {
     tag.dataset.pointed = String(pointedRef.current !== null);
     const half = tag.offsetWidth / 2;
     const x = clamp(m + half, (lot[0][0] + lot[2][0]) / 2, w - m * 0.5 - half);
-    tag.style.transform = `translate(${x}px, ${top - 12}px) translate(-50%, -100%)`;
+    tag.style.transform = `translate(${rtl ? w - x : x}px, ${top - 12}px) translate(-50%, -100%)`;
   });
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- one pass of requestAnimationFrame paints the city on its canvas, and a new size lays it out again
@@ -3816,7 +3835,7 @@ export function TitleSlide({ report, vp }: SlideProps) {
       report,
       vp,
       {
-        right: text.offsetLeft + text.offsetWidth + 40,
+        right: (rtl ? w - text.offsetLeft : text.offsetLeft + text.offsetWidth) + 40,
         // Room for the record's own label, with air above it.
         bottom:
           text.offsetTop +
@@ -3843,7 +3862,7 @@ export function TitleSlide({ report, vp }: SlideProps) {
     show(0);
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [report, vp, show]);
+  }, [report, vp, show, w, rtl]);
 
   const point = (tower: City["record"] | null) => {
     // Nothing can be read while the city still grows.
@@ -3855,7 +3874,14 @@ export function TitleSlide({ report, vp }: SlideProps) {
   const read = (event: { clientX: number; clientY: number; currentTarget: Element }) => {
     const box = event.currentTarget.getBoundingClientRect();
     const city = cityRef.current;
-    if (city) point(towerAt(city, event.clientX - box.left, event.clientY - box.top));
+    if (city)
+      point(
+        towerAt(
+          city,
+          rtl ? box.right - event.clientX : event.clientX - box.left,
+          event.clientY - box.top,
+        ),
+      );
   };
 
   return (
@@ -3872,13 +3898,13 @@ export function TitleSlide({ report, vp }: SlideProps) {
         ref={canvasRef}
         aria-hidden="true"
         className="hz-abs"
-        style={{ inset: 0, width: "100%", height: "100%" }}
+        style={{ inset: 0, width: "100%", height: "100%", scale: rtl ? "-1 1" : undefined }}
       />
       <div
         ref={textRef}
         className="hz-abs"
         style={{
-          left: m,
+          insetInlineStart: m,
           top: vp.top,
           maxWidth: portrait ? w - m * 2 : w * 0.62,
           pointerEvents: "none",
@@ -3887,7 +3913,7 @@ export function TitleSlide({ report, vp }: SlideProps) {
         <h2
           style={{
             margin: 0,
-            marginLeft: "-0.03em",
+            marginInlineStart: "-0.03em",
             fontSize: portrait
               ? clamp(40, Math.min(w * 0.135, h * 0.074), 96)
               : clamp(44, Math.min(w * 0.076, h * 0.135), 156),

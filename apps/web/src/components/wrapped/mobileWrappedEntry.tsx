@@ -76,6 +76,7 @@ async function mount() {
     <GTProvider>
       <WrappedStory
         report={report}
+        direction={document.documentElement.dir === "rtl" ? "rtl" : "ltr"}
         appearance={appearance}
         shareImage={window.ReactNativeWebView ? shareWithNative : undefined}
         saveImage={window.__WRAPPED_SAVES__ ? saveWithNative : undefined}

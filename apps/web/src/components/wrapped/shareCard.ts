@@ -21,6 +21,7 @@ import * as format from "./format";
 
 export interface ShareCardCopy {
   readonly locale: string;
+  readonly rtl: boolean;
   readonly mainModel: string;
   readonly mainModelDays: string;
   readonly prompts: string;
@@ -109,6 +110,8 @@ export function buildShareCard(
       track: -0.035,
     }),
   );
+
+  const tilesStart = o.length;
 
   /* Main model and the year in Claude and Codex. */
   const hero: Rect = port
@@ -389,6 +392,19 @@ export function buildShareCard(
             ? "rgba(25,20,18,.08)"
             : shades[Math.min(3, Math.ceil((rank / sorted.length) * 4) - 1)]!,
       });
+    }
+  }
+  // Both SVG and PNG use physical anchors. Mirror positions, keeping the wordmark and glyphs intact.
+  if (copy.rtl) {
+    for (let i = tilesStart; i < o.length; i++) {
+      const p = o[i]!;
+      if (p.k === "text") {
+        const anchor = p.anchor === "middle" ? "middle" : p.anchor === "start" ? "end" : "start";
+        o[i] = { ...p, x: W - p.x, anchor };
+      } else {
+        const width = p.k === "rect" ? p.w : p.mark.w * p.scale;
+        o[i] = { ...p, x: W - p.x - width };
+      }
     }
   }
   return { W, H, prims: o };

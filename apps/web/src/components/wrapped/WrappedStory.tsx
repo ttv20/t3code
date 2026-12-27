@@ -65,7 +65,7 @@ const slideVars = (look: SlideLook, vp: Vp) =>
     "--control-radius": "10px",
   });
 
-function useShareCopy(report: WrappedReport): ShareCardCopy {
+function useShareCopy(report: WrappedReport, rtl: boolean): ShareCardCopy {
   const gt = useGT();
   const locale = useLocale();
   const days = report.mainModel?.ranking[0]?.days ?? 0;
@@ -73,6 +73,7 @@ function useShareCopy(report: WrappedReport): ShareCardCopy {
   const agents = Math.max(1, report.peakAgents);
   return {
     locale,
+    rtl,
     mainModel: gt`My main model`,
     mainModelDays: gt`for ${plural(
       { count: days },
@@ -104,6 +105,7 @@ function useShareCopy(report: WrappedReport): ShareCardCopy {
 
 export function WrappedStory({
   report,
+  direction,
   appearance,
   threadTitles,
   shareImage,
@@ -112,6 +114,7 @@ export function WrappedStory({
   onClose,
 }: {
   readonly report: WrappedReport;
+  readonly direction: "ltr" | "rtl";
   readonly appearance: CardFrame;
   /** Titles by thread id, for the slides that show one while a pointer is on it. */
   readonly threadTitles?: Readonly<Record<string, string>> | undefined;
@@ -126,7 +129,8 @@ export function WrappedStory({
   const canvasRef = useRef<HTMLDivElement>(null);
   const [vp, setVp] = useState(() => metrics(window.innerWidth, window.innerHeight));
   const [at, setAt] = useState(() => ({ index: 0, run: 1 }));
-  const shareCopy = useShareCopy(report);
+  const rtl = direction === "rtl";
+  const shareCopy = useShareCopy(report, rtl);
   const slides = slidesOf(report);
   const last = slides.length - 1;
   const [curtain, setCurtain] = useState<{
@@ -146,7 +150,7 @@ export function WrappedStory({
     const index = clamp(0, next, last);
     if (index === at.index) return;
     if (!prefersReducedMotion()) {
-      setCurtain({ look, dir: index > at.index ? "next" : "prev", run: at.run });
+      setCurtain({ look, dir: index > at.index !== rtl ? "next" : "prev", run: at.run });
     }
     setAt({ index, run: at.run + 1 });
   });
@@ -157,6 +161,7 @@ export function WrappedStory({
     } else setPaused((value) => !value);
   });
   const step = useStableCallback((delta: number) => goTo(at.index + delta));
+  const stepRight = rtl ? -1 : 1;
   const close = useStableCallback(onClose);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- slide sizes follow the measured canvas
@@ -184,8 +189,8 @@ export function WrappedStory({
       // The command palette and other dialogs open over the story and keep their own keys.
       if ((event.target as Element).closest?.('[role="dialog"]')) return;
       if (event.key === "Escape") close();
-      else if (event.key === "ArrowRight") step(1);
-      else if (event.key === "ArrowLeft") step(-1);
+      else if (event.key === "ArrowRight") step(stepRight);
+      else if (event.key === "ArrowLeft") step(-stepRight);
       else if (event.key === " ") {
         // A control reached with Tab keeps its own Space.
         if (document.activeElement?.closest("button, a[href], input, select, textarea")) return;
@@ -196,7 +201,7 @@ export function WrappedStory({
     };
     window.addEventListener("keydown", onKey, { capture: true });
     return () => window.removeEventListener("keydown", onKey, { capture: true });
-  }, [close, step, toggle]);
+  }, [close, step, stepRight, toggle]);
 
   const tellTone = useStableCallback((dark: boolean) => onToneChange?.(dark));
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- the phone's status bar follows the slide's colour
@@ -233,9 +238,9 @@ export function WrappedStory({
       case "longestThread":
         return <LongestThreadSlide {...props} />;
       case "workday":
-        return <WorkdaySlide {...props} />;
+        return <WorkdaySlide {...props} rtl={rtl} />;
       case "title":
-        return <TitleSlide {...props} />;
+        return <TitleSlide {...props} rtl={rtl} />;
       case "finale": {
         const layout = vp.portrait ? "port" : "land";
         return (
@@ -264,6 +269,7 @@ export function WrappedStory({
     <div
       className="hz-root hg-root"
       lang={locale}
+      dir={direction}
       onClick={(event) => {
         // A pointer click must not leave a control focused, or the next Space presses it again.
         if (event.detail > 0 && document.activeElement instanceof HTMLButtonElement) {
@@ -289,7 +295,7 @@ export function WrappedStory({
           if (!start) return;
           const dx = event.clientX - start.x;
           if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(event.clientY - start.y) * 1.3) {
-            step(dx < 0 ? 1 : -1);
+            step(dx < 0 ? stepRight : -stepRight);
           }
         }}
         onPointerCancel={() => {

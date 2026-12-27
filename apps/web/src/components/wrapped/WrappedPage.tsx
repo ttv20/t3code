@@ -35,6 +35,7 @@ import { T3_WORDMARK_PATH, T3_WORDMARK_VIEWBOX } from "../t3WordmarkPath";
 import { Button } from "../ui/button";
 import { ENDING } from "./slides";
 import { cssVars } from "./stage";
+import { useUiLanguage } from "../../i18n";
 import { WrappedStory } from "./WrappedStory";
 
 const MARK_BOX = `${T3_WORDMARK_VIEWBOX.x} ${T3_WORDMARK_VIEWBOX.y} ${T3_WORDMARK_VIEWBOX.width} ${T3_WORDMARK_VIEWBOX.height}`;
@@ -88,7 +89,7 @@ function StartSlide({
       <style>{START_CSS}</style>
       <h1
         className={cn(
-          "-ml-[0.03em] max-w-[11em] text-[clamp(40px,min(8.2vw,15vh),150px)] leading-none font-bold tracking-[-0.05em] text-balance",
+          "-ms-[0.03em] max-w-[11em] text-[clamp(40px,min(8.2vw,15vh),150px)] leading-none font-bold tracking-[-0.05em] text-balance",
           isElectron ? "pt-[clamp(54px,8vh,92px)]" : "pt-[clamp(34px,7vh,80px)]",
         )}
       >
@@ -96,9 +97,7 @@ function StartSlide({
       </h1>
       <div className="absolute inset-x-0 bottom-[32vh] flex items-end justify-between gap-8 overflow-hidden px-[inherit]">
         <Mark className="wr-mark text-[#3B1A9E]" />
-        <div className="hidden max-h-[36vh] overflow-y-auto pb-5 text-right sm:block">
-          {machines}
-        </div>
+        <div className="hidden max-h-[36vh] overflow-y-auto pb-5 text-end sm:block">{machines}</div>
       </div>
       <div className="absolute inset-x-0 top-[68vh] bottom-0 overflow-hidden border-t-[3px] border-[#3B1A9E] bg-[#C6B1FA] px-[inherit]">
         <div className="mask-[linear-gradient(rgb(0_0_0/0.42),transparent_44%)] sm:mask-[linear-gradient(rgb(0_0_0/0.42),transparent_72%)]">
@@ -125,7 +124,7 @@ function Machine({ env }: { readonly env: EnvironmentWrappedStatus }) {
   }[env.status];
   return (
     <p className={cn("leading-snug font-semibold", note !== null && "opacity-65")}>
-      {env.label}
+      <bdi>{env.label}</bdi>
       {note === null ? null : ` · ${note}`}
     </p>
   );
@@ -134,6 +133,7 @@ function Machine({ env }: { readonly env: EnvironmentWrappedStatus }) {
 export function WrappedPage() {
   const navigateToMainApp = useNavigateToMainApp();
   const { resolvedTheme } = useTheme();
+  const { direction } = useUiLanguage();
   // The story keeps the report it started with, and nothing follows the machines while it plays.
   const [playing, setPlaying] = useState<WrappedReport | null>(null);
   const [threadTitles, setThreadTitles] = useState<Readonly<Record<string, string>>>({});
@@ -144,6 +144,7 @@ export function WrappedPage() {
       {playing !== null && playing.prompts >= WRAPPED_MIN_PROMPTS ? (
         <WrappedStory
           report={playing}
+          direction={direction}
           threadTitles={threadTitles}
           appearance={resolvedTheme === "light" ? "light" : "dark"}
           onClose={close}
@@ -273,7 +274,7 @@ function StartPage({
             ))}
             {addable.map((env) => (
               <p key={env.environmentId} className="flex items-center gap-2 sm:justify-end">
-                {env.label}
+                <bdi>{env.label}</bdi>
                 <Button
                   size="sm"
                   variant="secondary"

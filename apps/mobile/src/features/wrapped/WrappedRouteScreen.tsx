@@ -34,6 +34,7 @@ import { useWrapped } from "../../state/wrapped";
 import { markWrappedOpened } from "../../state/wrapped-notice";
 import { UsageAccessCard } from "../usage/UsageAccessCard";
 import { T3Reflection } from "./WrappedHorizonVisuals";
+import { useUiLanguage } from "../../i18n";
 import wrappedBundle from "./wrappedWebBundle.generated.json";
 
 const EASE = Easing.bezier(0.22, 1, 0.36, 1);
@@ -106,6 +107,7 @@ function WrappedWebViewStage({
 }) {
   const gt = useGT();
   const locale = useLocale();
+  const { direction } = useUiLanguage();
   const [fileUri, setFileUri] = useState<string | null>(null);
   const [isDarkSlide, setIsDarkSlide] = useState(false);
 
@@ -120,12 +122,13 @@ function WrappedWebViewStage({
     let active = true;
     const dir = FileSystem.cacheDirectory ?? FileSystem.documentDirectory;
     if (!dir) return;
-    const uri = `${dir}t3-wrapped-${report.year}-${appearance}-${locale}-${bundleVersion}.html`;
+    const uri = `${dir}t3-wrapped-${report.year}-${appearance}-${locale}-${direction}-${bundleVersion}.html`;
     const html = wrappedWebDocument({
       bundle: wrappedBundle,
       report,
       appearance,
       locale,
+      direction,
       background: START.bg,
       insets: { top: topInset, bottom: bottomInset },
       savesImages: mediaLibraryKind("image/png") !== null,
@@ -138,7 +141,7 @@ function WrappedWebViewStage({
     return () => {
       active = false;
     };
-  }, [report, topInset, bottomInset, appearance, locale, bundleVersion]);
+  }, [report, topInset, bottomInset, appearance, locale, direction, bundleVersion]);
 
   const filename = `t3-code-wrapped-${report.year}.png`;
   const handleMessage = (event: WebViewMessageEvent) => {
@@ -417,7 +420,7 @@ export function WrappedRouteScreen() {
           ) : null}
         </View>
 
-        <View style={{ marginLeft: "auto" }}>
+        <View style={{ marginStart: "auto" }}>
           {isTooFew ? null : machines.length === 0 && connectable.machines.length > 0 ? (
             <SlideButton
               label={gt`Connect all`}

@@ -174,6 +174,7 @@ function SceneSvg({
   }
   return (
     <svg
+      direction="ltr"
       viewBox={`0 0 ${scene.W} ${scene.H}`}
       role="img"
       aria-label={label}
@@ -300,6 +301,8 @@ export function CardStage({
     ...[gt`Close`, copyLabel, saveLabel].map((label) => 42 + measure(label, 13, 500, 0)),
   );
   const iconsOnly = !bar && widest * 3 + 16 > w - 2 * gridEdge;
+  const replayIconOnly =
+    iconsOnly || (42 + measure(gt`Replay`, 13, 500, 0)) * 3 + 16 > w - 2 * gridEdge;
   const size = bar ? "lg" : "touch";
   const said = (action: "copy" | "save", label: string) =>
     note?.action === action
@@ -389,11 +392,17 @@ export function CardStage({
       </div>
       {bar ? (
         <>
-          <div className="hz-ctl-row hz-fade" style={{ left: edge, bottom: ctlBottom, ...d(620) }}>
+          <div
+            className="hz-ctl-row hz-fade"
+            style={{ insetInlineStart: edge, bottom: ctlBottom, ...d(620) }}
+          >
             {close}
             {frames}
           </div>
-          <div className="hz-ctl-row hz-fade" style={{ right: edge, bottom: ctlBottom, ...d(700) }}>
+          <div
+            className="hz-ctl-row hz-fade"
+            style={{ insetInlineEnd: edge, bottom: ctlBottom, ...d(700) }}
+          >
             {copy}
             {saveButton}
           </div>
@@ -414,7 +423,7 @@ export function CardStage({
           </Button>
           {frames}
           <Button variant="secondary" size={size} aria-label={gt`Replay`} onClick={onReplay}>
-            {iconsOnly ? null : <T>Replay</T>}
+            {replayIconOnly ? null : <T>Replay</T>}
             <RotateCwIcon />
           </Button>
         </div>

@@ -25,6 +25,7 @@ import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
+import { localeDirection } from "../locales.ts";
 import type { EnvironmentPresentation } from "../connection/presentation.ts";
 import { type createServerEnvironmentAtoms, isUnknownRequestTag } from "./server.ts";
 import type { createEnvironmentSessionAtoms } from "./session.ts";
@@ -129,6 +130,7 @@ export function wrappedWebDocument(input: {
   readonly report: WrappedReport;
   readonly appearance: "light" | "dark";
   readonly locale: string;
+  readonly direction?: "ltr" | "rtl";
   readonly background: string;
   readonly insets?: { readonly top: number; readonly bottom: number };
   /** The app can put the card in the photo library, where its web view cannot copy an image. */
@@ -144,7 +146,7 @@ export function wrappedWebDocument(input: {
   const translations = input.bundle.translations[input.locale] ?? "{}";
   // oxlint-disable-next-line t3code/no-untranslated-copy -- page markup, not copy
   return `<!doctype html>
-<html>
+<html dir="${input.direction ?? localeDirection(input.locale)}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />

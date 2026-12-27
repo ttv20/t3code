@@ -5,6 +5,13 @@ import { FRAME_PAIR_WIDTH } from "./stage";
 export const WRAPPED_CSS = `
 .hz-root{position:fixed;inset:0;z-index:50;overflow:hidden;background:#07080B;color:#F5F6F8;font-family:${SANS};font-optical-sizing:auto;font-feature-settings:"cv09" 1,"cv11" 1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .hz-root svg{display:block}
+.hz-root[dir="rtl"] :is(.lucide-chevron-left,.lucide-chevron-right){scale:-1 1}
+.hz-root[dir="rtl"] .hz-pill-prog{transform-origin:right center}
+.hz-root[dir="rtl"] .hz-mask{padding-inline:0 .1em;margin-inline:0 -.1em}
+.hz-root[dir="rtl"] .hz-up{letter-spacing:-.02em}
+.hz-root[dir="rtl"] .hz-name{text-align:right}
+.hz-root .hz-statement{unicode-bidi:isolate}
+.hz-root .hz-statement b{unicode-bidi:isolate}
 /* Korean breaks between words, and Japanese between phrases where the browser can find them. */
 .hz-root:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 .hz-root:lang(ja){word-break:auto-phrase}
