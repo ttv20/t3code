@@ -1402,9 +1402,13 @@ const ConversationTimeline = memo(function ConversationTimeline({
       laneProbeRef.current ??
       viewportElement.querySelector<HTMLElement>("[data-timeline-root]");
     // ChatCanvas can shift the lane off center, so measure the gutter the minimap sits in.
-    const sideGutter = lane
-      ? lane.getBoundingClientRect().left - viewportElement.getBoundingClientRect().left
-      : 0;
+    const laneBounds = lane?.getBoundingClientRect();
+    const viewportBounds = viewportElement.getBoundingClientRect();
+    const sideGutter = !laneBounds
+      ? 0
+      : viewportElement.matches(":dir(rtl)")
+        ? viewportBounds.right - laneBounds.right
+        : laneBounds.left - viewportBounds.left;
     const nextHasPersistentGutter = resolveTimelineMinimapHasPersistentGutter(sideGutter);
     setMinimapHasPersistentGutter((current) =>
       current === nextHasPersistentGutter ? current : nextHasPersistentGutter,
@@ -2033,6 +2037,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
                 hasPersistentGutter={minimapHasPersistentGutter}
                 hitStrip={minimapHitStrip}
                 stripMap={minimapStripMap}
+                onMarksRegroup={scheduleMinimapRefresh}
                 onSelect={(item) => {
                   navigateTimeline();
                   void listRef.current?.scrollToIndex({

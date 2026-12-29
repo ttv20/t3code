@@ -1646,21 +1646,32 @@ describe("MessagesTimeline citations", () => {
       message(`Answer ${index}`, { role: "assistant" }, `assistant-${index}`),
     ]).flat();
     await using screen = await renderElement(
-      <CitationFollowTimeline
-        entries={entries}
-        routeThreadKey={routeThreadKey}
-        citationRequest={null}
-      />,
+      <div dir="rtl" data-chat-canvas className="[--chat-lane-inset-start:64px]">
+        <CitationFollowTimeline
+          entries={entries}
+          routeThreadKey={routeThreadKey}
+          citationRequest={null}
+        />
+      </div>,
     );
     const viewport = screen.container.querySelector<HTMLElement>(".messages-timeline-scroll")!;
     await vi.waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0));
+    const rail = screen.button(/^Jump to message/);
+    await vi.waitFor(() => {
+      const hit = rail.getBoundingClientRect();
+      const mark = screen.container.querySelector("[data-minimap-strip]")!.getBoundingClientRect();
+      expect(mark.width).toBeGreaterThan(0);
+      expect(mark.right).toBeCloseTo(hit.right, 0);
+      expect(mark.left).toBeGreaterThanOrEqual(hit.left);
+      expect(hit.right).toBeLessThan(viewport.getBoundingClientRect().right);
+    });
     const start = viewport.scrollTop;
     const reached: WheelEvent[] = [];
     const record = (event: WheelEvent) => reached.push(event);
     viewport.addEventListener("wheel", record);
     using _listener = { [Symbol.dispose]: () => viewport.removeEventListener("wheel", record) };
 
-    await userEvent.wheel(screen.button(/^Jump to message/), { delta: { x: 180, y: -100 } });
+    await userEvent.wheel(rail, { delta: { x: 180, y: -100 } });
 
     await vi.waitFor(() => expect(viewport.scrollTop).toBeLessThan(start));
     expect(
@@ -3028,6 +3039,7 @@ it("keeps the selected minimap turn on assistive activation without pointer coor
         hitStrip={{ left: 0, width: 24 }}
         items={items}
         stripMap={new Map()}
+        onMarksRegroup={() => {}}
         scrollNode={document.body}
         onSelect={onSelect}
       />
@@ -3073,6 +3085,7 @@ it("restores timeline minimap interactivity after mouse release in a thread pop-
               hitStrip={{ left: 0, width: 24 }}
               items={items}
               stripMap={new Map()}
+              onMarksRegroup={() => {}}
               scrollNode={popoutWindow.document.body}
               onSelect={vi.fn()}
             />
