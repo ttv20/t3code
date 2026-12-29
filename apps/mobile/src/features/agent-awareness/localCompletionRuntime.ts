@@ -1,5 +1,6 @@
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
+import { setBackgroundUse } from "@t3tools/client-runtime/connection";
 import { enabledEnvironmentIds } from "@t3tools/client-runtime/state/connections";
 import { isShownUnderParent } from "@t3tools/client-runtime/state/threads";
 
@@ -24,30 +25,40 @@ import {
   presentLocalCompletionNotification,
   readLocalCompletionNotificationIds,
   supersededLocalCompletionNotificationIds,
+  usesLocalCompletion,
   type LocalCompletionThread,
 } from "./localCompletionNotifications";
-import { hasAgentAwarenessPushRegistration } from "./remoteRegistration";
+import { notificationStatusAtom } from "./notificationStatus";
+import {
+  hasAgentAwarenessPushRegistration,
+  subscribeAgentAwarenessRegistrationStatus,
+} from "./remoteRegistration";
 
 export function installLocalCompletionNotifications(): () => void {
   if (Platform.OS !== "android") return () => undefined;
   let disposed = false;
   const subscriptions = new Map<EnvironmentId, () => void>();
-  const canNotify = (environmentId: string) => {
+  const delivery = (env: EnvironmentId) => {
     const preferences = appAtomRegistry.get(mobilePreferencesAtom);
+    return {
+      enabled:
+        AsyncResult.isSuccess(preferences) &&
+        preferences.value.localCompletionNotificationsEnabled !== false,
+      pushRegistered: hasAgentAwarenessPushRegistration(),
+      publishesActivity: appAtomRegistry.get(serverEnvironment.configValueAtom(env))?.environment
+        .capabilities.agentActivityPublishing,
+    };
+  };
+  const canNotify = (environmentId: string) => {
     const env = EnvironmentId.make(environmentId);
     return (
       !disposed &&
       localCompletionAllowed({
+        ...delivery(env),
         appState: AppState.currentState,
-        enabled:
-          AsyncResult.isSuccess(preferences) &&
-          preferences.value.localCompletionNotificationsEnabled !== false,
         connected:
           appAtomRegistry.get(environmentPresentations.presentationAtom(env))?.connection.phase ===
           "connected",
-        pushRegistered: hasAgentAwarenessPushRegistration(),
-        publishesActivity: appAtomRegistry.get(serverEnvironment.configValueAtom(env))?.environment
-          .capabilities.agentActivityPublishing,
       })
     );
   };
@@ -120,7 +131,26 @@ export function installLocalCompletionNotifications(): () => void {
       string,
       { raw: OrchestrationV2ThreadShell; observation: LocalCompletionThread }
     >();
-    return appAtomRegistry.subscribe(
+    const work = Symbol("local-completion");
+    let working = false;
+    let held = false;
+    const updateConnection = () => {
+      const needed =
+        working &&
+        appAtomRegistry.get(notificationStatusAtom) === "enabled" &&
+        usesLocalCompletion(delivery(environmentId));
+      if (needed === held) return;
+      held = needed;
+      setBackgroundUse(work, held ? [environmentId] : []);
+    };
+    const stopPermission = appAtomRegistry.subscribe(notificationStatusAtom, updateConnection);
+    const stopSettings = appAtomRegistry.subscribe(mobilePreferencesAtom, updateConnection);
+    const stopRegistration = subscribeAgentAwarenessRegistrationStatus(updateConnection);
+    const stopConfig = appAtomRegistry.subscribe(
+      serverEnvironment.configValueAtom(environmentId),
+      updateConnection,
+    );
+    const stopShell = appAtomRegistry.subscribe(
       environmentShell.stateValueAtom(environmentId),
       (shell) => {
         const delegated = appAtomRegistry.get(environmentThreadShells.delegatedUnderParentAtom);
@@ -131,6 +161,7 @@ export function installLocalCompletionNotifications(): () => void {
         const live = shell.status === "live";
         let checkVisits = live && liveGeneration !== shell.generation;
         liveGeneration = live ? shell.generation : undefined;
+        let active = false;
         tracker.observe(environmentId, {
           generation: shell.generation,
           live,
@@ -156,11 +187,17 @@ export function installLocalCompletionNotifications(): () => void {
                     observation.visitedAt !== prior?.observation.visitedAt
                   )
                     checkVisits = true;
+                  if (observation.working && !observation.quiet) active = true;
                   next.set(raw.id, { raw, observation });
                   return observation;
                 })
             : [],
         });
+        // An offline snapshot must not cancel the reconnect needed to observe a running turn.
+        if (live && active !== working) {
+          working = active;
+          updateConnection();
+        }
         previous = next;
         if (checkVisits)
           void dismissRead(environmentId).catch((error) =>
@@ -169,6 +206,14 @@ export function installLocalCompletionNotifications(): () => void {
       },
       { immediate: true },
     );
+    return () => {
+      stopShell();
+      stopPermission();
+      stopSettings();
+      stopRegistration();
+      stopConfig();
+      setBackgroundUse(work, []);
+    };
   };
   const unsubscribe = appAtomRegistry.subscribe(
     environmentCatalog.catalogValueAtom,

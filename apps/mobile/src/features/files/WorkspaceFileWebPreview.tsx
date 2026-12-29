@@ -15,13 +15,13 @@ import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { AppText as Text } from "../../components/ui/AppText";
 import { ControlPill } from "../../components/ui/ControlPill";
 import { LoadingStrip } from "../../components/ui/LoadingStrip";
-import { useContentTopInset } from "../../components/ui/useBarInset";
 import { useHardwareBack } from "../../lib/backHandler";
 import { tryOpenWebLink } from "../../lib/openExternalUrl";
 import { useCutWebViewLoad } from "../../lib/useCutWebViewLoad";
 import { isPdfPreviewUri } from "../../lib/pdfPreview";
 import { webViewDecelerationRate } from "../../lib/webViewDecelerationRate";
 import { FilePreviewLoading } from "./FilePreviewFeedback";
+import { useContentTopInset, useUnadjustedBottomInset } from "../../components/ui/useBarInset";
 
 interface LoadHandlers {
   readonly onLoad?: (() => void) | undefined;
@@ -69,6 +69,7 @@ function DocumentWebPreview(
   props: LoadHandlers & { readonly uri: string; readonly html?: string | null },
 ) {
   const headerInset = useContentTopInset();
+  const bottomInset = useUnadjustedBottomInset();
   const gt = useGT();
   const [loadProgress, setLoadProgress] = useState(0);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -92,7 +93,9 @@ function DocumentWebPreview(
   if (isPdfPreviewUri(props.uri)) {
     return (
       <View className="flex-1" style={{ paddingTop: headerInset }}>
-        <PdfPreview uri={props.uri} />
+        <View className="flex-1 bg-card" style={{ paddingBottom: bottomInset }}>
+          <PdfPreview uri={props.uri} />
+        </View>
       </View>
     );
   }
@@ -111,7 +114,10 @@ function DocumentWebPreview(
           </SafeAreaView>
         </View>
       ) : null}
-      <View className="flex-1" style={linkedPdf ? { display: "none" } : undefined}>
+      <View
+        className="flex-1"
+        style={linkedPdf ? { display: "none" } : { paddingBottom: bottomInset }}
+      >
         <WebView
           source={
             props.html == null ? { uri: props.uri } : { html: props.html, baseUrl: props.uri }

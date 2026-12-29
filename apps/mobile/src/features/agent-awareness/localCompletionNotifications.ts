@@ -1,7 +1,7 @@
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
 import type { NotificationRequestInput } from "expo-notifications";
-import { presentThreadShell } from "@t3tools/client-runtime/state/models";
+import { presentThreadShell, threadFollowsConnection } from "@t3tools/client-runtime/state/models";
 import { WORKING_EXIT_GRACE_MS } from "@t3tools/client-runtime/state/thread-inbox";
 
 import { resolveThreadListStatus } from "@t3tools/client-runtime/state/thread-list";
@@ -10,6 +10,7 @@ export interface LocalCompletionThread {
   readonly id: string;
   readonly runId: string | null;
   readonly completed: boolean;
+  readonly working?: boolean;
   readonly completedAt?: number | null;
   readonly visitedAt?: number | null;
   readonly quiet: boolean;
@@ -245,6 +246,7 @@ export function localCompletionThread(
   const visitedAt = raw.lastVisitedAt?.epochMilliseconds ?? null;
   return {
     id: raw.id,
+    working: threadFollowsConnection(thread),
     runId: raw.latestRunId,
     title: raw.title,
     completedAt,
@@ -261,17 +263,19 @@ export function localCompletionThread(
   };
 }
 
-export function localCompletionAllowed(input: {
-  readonly appState: string | null | undefined;
+export function usesLocalCompletion(input: {
   readonly enabled: boolean;
-  readonly connected: boolean;
   readonly pushRegistered: boolean;
   readonly publishesActivity: boolean | undefined;
 }): boolean {
-  return (
-    input.appState === "background" &&
-    input.enabled &&
-    input.connected &&
-    !(input.pushRegistered && input.publishesActivity !== false)
-  );
+  return input.enabled && !(input.pushRegistered && input.publishesActivity !== false);
+}
+
+export function localCompletionAllowed(
+  input: Parameters<typeof usesLocalCompletion>[0] & {
+    readonly appState: string | null | undefined;
+    readonly connected: boolean;
+  },
+): boolean {
+  return input.appState === "background" && input.connected && usesLocalCompletion(input);
 }

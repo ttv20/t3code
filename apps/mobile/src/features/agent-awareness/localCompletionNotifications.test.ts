@@ -358,6 +358,8 @@ it.each([
     expect(localCompletionThread(EnvironmentId.make("env"), raw)).toMatchObject({
       completed,
       quiet,
+      working:
+        raw.status === "running" || raw.activityRunStatus === "running" || raw.status === "waiting",
     });
   },
 );

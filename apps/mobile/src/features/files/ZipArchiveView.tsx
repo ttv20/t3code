@@ -1,8 +1,6 @@
 import { fetch } from "expo/fetch";
 import { Progress } from "../../components/ui/Progress";
-import { useContentTopInset } from "../../components/ui/useBarInset";
 import { LegendList } from "@legendapp/list/react-native";
-import { useContentBottomInset } from "../../components/ui/useBarInset";
 import { filePreviewResponseSize, readFilePreviewSize } from "@t3tools/client-runtime/file-preview";
 
 import { downloadError, downloadWithRetry } from "@t3tools/client-runtime/file-preview";
@@ -63,6 +61,11 @@ import { attachmentDocumentPresentation } from "../../lib/attachmentDocumentPres
 
 import { PierreEntryIcon } from "../../components/PierreEntryIcon";
 import { AppBar } from "../../components/ui/AppBar";
+import {
+  useContentBottomInset,
+  useContentTopInset,
+  useUnadjustedBottomInset,
+} from "../../components/ui/useBarInset";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
@@ -534,6 +537,7 @@ function ZipArchiveList(props: {
     });
   const fileCount = archive.fileCount;
   const bottomInset = useContentBottomInset();
+  const unadjustedBottomInset = useUnadjustedBottomInset();
   return (
     <View className="flex-1 bg-sheet">
       <LegendList
@@ -549,7 +553,7 @@ function ZipArchiveList(props: {
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
         extraData={collapsed}
-        contentContainerStyle={{ paddingBottom: 4 }}
+        contentContainerStyle={{ paddingBottom: 4 + unadjustedBottomInset }}
         ListHeaderComponent={
           <View className="px-4 pt-3 pb-2.5">
             <View className="h-[38px] flex-row items-center gap-2 rounded-[10px] bg-subtle px-3">
