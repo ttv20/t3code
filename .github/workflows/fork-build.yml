@@ -101,7 +101,7 @@ jobs:
             '</details>',
             '### הורדות',
             'קובצי ההתקנה ל־Windows ול־Linux וקובץ ה־APK לאנדרואיד מצורפים עם סיום הבנייה. חבילות npm זמינות כקובצי tgz.',
-            'קובץ ה־APK חתום במפתח הפרויקט. קובצי Windows אינם חתומים אלא אם הוגדרה חתימה בבנייה.',
+            'קובץ ה־APK חתום במפתח הפרויקט. קובצי Windows חתומים על ידי SMART N.P.V LTD.',
           ].join('\n\n') + '\n';
           writeFileSync(join(temp, 'fork-release-notes.md'), notes);
           NODE
@@ -236,6 +236,9 @@ jobs:
 
   desktop_linux_x64:
     name: Desktop Linux x64
+    permissions:
+      actions: read
+      contents: read
     needs: [build_linux_x64]
     if: ${{ !cancelled() && needs.build_linux_x64.result == 'success' }}
     uses: ./.github/workflows/release-desktop.yml
@@ -260,10 +263,18 @@ jobs:
   desktop_windows_x64:
     name: Desktop Windows x64
     needs: [build_linux_x64]
-    if: ${{ !cancelled() && needs.build_linux_x64.result == 'success' }}
+    # fork: windows signing via OIDC
+    if: >-
+      !cancelled() && needs.build_linux_x64.result == 'success' &&
+      github.repository == 'ttv20/t3code' && github.ref == 'refs/heads/patched' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
     uses: ./.github/workflows/release-desktop.yml
-    secrets: inherit
     with:
+      signing_environment: windows-signing
       version: ${{ needs.build_linux_x64.outputs.version }}
       ref: ${{ needs.build_linux_x64.outputs.ref }}
       release_channel: nightly
@@ -284,6 +295,9 @@ jobs:
 
   desktop_macos:
     name: Desktop macOS ${{ matrix.arch }}
+    permissions:
+      actions: read
+      contents: read
     needs: [build_linux_x64]
     if: ${{ !cancelled() && needs.build_linux_x64.result == 'success' && vars.APPLE_TEAM_ID != '' }}
     strategy:
@@ -416,3 +430,32 @@ jobs:
           )
           gh release upload "$tag" release-desktop/* --clobber --repo "$GITHUB_REPOSITORY"
           gh release edit "$tag" --title "T3 Code RTL $version" --notes-file release-metadata/fork-release-notes.md --prerelease=false --latest --repo "$GITHUB_REPOSITORY"
+
+  # fork: windows signing via OIDC
+  verify_windows_download:
+    name: Verify published Windows installer
+    needs: [build_linux_x64, publish_desktop]
+    runs-on: windows-2025
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - name: Download the released installer and verify with SignTool
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build_linux_x64.outputs.tag }}
+        run: |
+          gh release download $env:TAG --repo $env:GITHUB_REPOSITORY --pattern '*.exe'
+          if ($LASTEXITCODE) { throw 'Installer download failed' }
+          $installer = @(Get-ChildItem -File -Filter '*.exe')
+          if ($installer.Count -ne 1) { throw 'Expected one Windows installer' }
+          $sdk = "${env:ProgramFiles(x86)}\Windows Kits\10\bin"
+          $tool = Get-ChildItem "$sdk\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          if (!$tool) { throw 'SignTool not found' }
+          $output = & $tool.FullName verify /pa /v $installer[0].FullName
+          $output
+          if ($LASTEXITCODE -or !($output -cmatch '^\s*Issued to: SMART N\.P\.V LTD\s*$') -or
+              !($output -match 'The signature is timestamped')) {
+            throw 'Invalid publisher, trust chain or timestamp on the released installer'
+          }

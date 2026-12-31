@@ -38,6 +38,14 @@ on:
       AZURE_TRUSTED_SIGNING_PUBLISHER_NAME:
         required: false
     inputs:
+      # fork: windows signing via OIDC
+      # Accept the upstream release.yml callers. The fork already waits for the bundle.
+      bundle_job:
+        type: string
+        default: ""
+      signing_environment:
+        type: string
+        default: ""
       label:
         required: true
         type: string
@@ -129,15 +137,17 @@ on:
 env:
   UNPACKED_DIR: ${{ inputs.platform }}-${{ inputs.arch != 'x64' && format('{0}-', inputs.arch) || '' }}unpacked
 
-permissions:
-  # Windows builds read this run's artifact list to wait for the Linux CLI archive.
-  actions: read
-  contents: read
-
+# fork: windows signing via OIDC
+# Inherit caller permissions. Only the patched Windows caller grants id-token: write.
 jobs:
   build:
     name: Build ${{ inputs.label }}
     runs-on: ${{ inputs.runner }}
+    environment: >-
+      ${{ github.repository == 'ttv20/t3code' && github.ref == 'refs/heads/patched' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          inputs.platform == 'win' && inputs.signing_environment == 'windows-signing' &&
+          inputs.signing_environment || '' }}
     # Windows waits for the Linux CLI archive inside its own budget (see
     # "Wait for Linux CLI archive"), so it gets that wait on top of the usual 30.
     timeout-minutes: ${{ inputs.platform == 'win' && 70 || 30 }}
@@ -150,6 +160,24 @@ jobs:
       T3CODE_CLERK_CLI_OAUTH_CLIENT_ID: ${{ inputs.clerk_cli_oauth_client_id }}
       T3CODE_RELAY_URL: ${{ inputs.relay_url }}
     steps:
+      # fork: windows signing via OIDC
+      - name: Reject non-release signing requests before checkout
+        if: inputs.signing_environment != '' || (github.repository == 'ttv20/t3code' && inputs.platform == 'win' && inputs.release_channel == 'nightly')
+        shell: bash
+        env:
+          SIGNING_ENVIRONMENT: ${{ inputs.signing_environment }}
+          BUILD_REF: ${{ inputs.ref }}
+          OFFICIAL_WINDOWS: ${{ inputs.platform == 'win' && runner.os == 'Windows' && inputs.cli_archive && !inputs.untrusted_bundle && inputs.release_channel == 'nightly' }}
+          HAS_SECRET: ${{ secrets.AZURE_CLIENT_SECRET != '' }}
+        run: |
+          if [[ "$SIGNING_ENVIRONMENT" != windows-signing || "$OFFICIAL_WINDOWS" != true || "$HAS_SECRET" != false ||
+                "$GITHUB_REPOSITORY" != ttv20/t3code || "$GITHUB_REF" != refs/heads/patched ||
+                "$GITHUB_WORKFLOW_REF" != ttv20/t3code/.github/workflows/fork-build.yml@refs/heads/patched ||
+                "$BUILD_REF" != "$GITHUB_SHA" || ( "$GITHUB_EVENT_NAME" != push && "$GITHUB_EVENT_NAME" != workflow_dispatch ) ]]; then
+            echo "::error::Windows OIDC signing requires the official patched release at its triggering SHA."
+            exit 1
+          fi
+
       # The launch check and the CLI archive smoke test both run the bundle.
       - name: Reject running an untrusted bundle
         if: inputs.untrusted_bundle && (inputs.launch_check || inputs.cli_archive)
@@ -158,7 +186,7 @@ jobs:
           echo "::error::untrusted_bundle cannot be combined with launch_check or cli_archive, which run the bundle."
           exit 1
 
-      # Only the personal fork distributes unsigned Windows nightlies.
+      # The fork validates its Windows OIDC settings before signing the CLI.
       - name: Require signing for stable and nightly releases
         if: >-
           (inputs.release_channel == 'stable' || inputs.release_channel == 'nightly') &&
@@ -543,6 +571,33 @@ jobs:
         shell: bash
         run: command -v patchelf || { sudo apt-get update && sudo apt-get install -y patchelf; }
 
+      # fork: windows signing via OIDC
+      # The CLI invokes the module before electron-builder installs it.
+      - name: Prepare Windows signing
+        if: inputs.signing_environment != '' && inputs.platform == 'win'
+        shell: pwsh
+        env:
+          ENDPOINT: ${{ vars.AZURE_TRUSTED_SIGNING_ENDPOINT }}
+          ACCOUNT: ${{ vars.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
+          PROFILE: ${{ vars.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME }}
+          PUBLISHER: ${{ vars.AZURE_TRUSTED_SIGNING_PUBLISHER_NAME }}
+        run: |
+          if ($env:ENDPOINT -cne 'https://neu.codesigning.azure.net' -or $env:ACCOUNT -cne 'smartnpv-signing' -or
+              $env:PROFILE -cne 'smartnpv-public' -or $env:PUBLISHER -cne 'SMART N.P.V LTD') {
+            throw 'Missing or unexpected Windows signing configuration'
+          }
+          Install-Module TrustedSigning -MinimumVersion 0.5.0 -Repository PSGallery -Scope CurrentUser -Force
+          Get-Command Invoke-TrustedSigning -ErrorAction Stop
+
+      - name: Azure login for Windows signing
+        id: azure_login
+        if: inputs.signing_environment != '' && inputs.platform == 'win'
+        uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2.3.2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
       - name: Build CLI archive
         id: build_cli
         if: inputs.cli_archive
@@ -554,12 +609,12 @@ jobs:
           APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID || vars.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID || vars.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-          AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ secrets.AZURE_TRUSTED_SIGNING_ENDPOINT }}
-          AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
-          AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME }}
+          AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ secrets.AZURE_TRUSTED_SIGNING_ENDPOINT || vars.AZURE_TRUSTED_SIGNING_ENDPOINT }}
+          AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME || vars.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
+          AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME || vars.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME }}
         run: |
           set -euo pipefail
           extra_args=()
@@ -734,6 +789,8 @@ jobs:
       - name: Build desktop artifact
         shell: bash
         env:
+          # fork: windows signing via OIDC
+          WINDOWS_OIDC: ${{ steps.azure_login.outcome == 'success' }}
           # pnpm only goes to the registry for packages or versions the cache lacks.
           pnpm_config_cache_dir: ${{ steps.stage_pnpm.outputs.dir }}/cache
           pnpm_config_store_dir: ${{ steps.stage_pnpm.outputs.dir }}/store
@@ -749,13 +806,13 @@ jobs:
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
           MACOS_PROVISIONING_PROFILE: ${{ secrets.MACOS_PROVISIONING_PROFILE }}
           T3CODE_CLERK_PASSKEY_RP_DOMAINS: ${{ vars.CLERK_PASSKEY_RP_DOMAINS }}
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID || vars.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID || vars.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-          AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ secrets.AZURE_TRUSTED_SIGNING_ENDPOINT }}
-          AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
-          AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME }}
-          AZURE_TRUSTED_SIGNING_PUBLISHER_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_PUBLISHER_NAME }}
+          AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ secrets.AZURE_TRUSTED_SIGNING_ENDPOINT || vars.AZURE_TRUSTED_SIGNING_ENDPOINT }}
+          AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME || vars.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
+          AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME || vars.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME }}
+          AZURE_TRUSTED_SIGNING_PUBLISHER_NAME: ${{ secrets.AZURE_TRUSTED_SIGNING_PUBLISHER_NAME || vars.AZURE_TRUSTED_SIGNING_PUBLISHER_NAME }}
         run: |
           args=(
             --platform "${{ inputs.platform }}"
@@ -765,7 +822,7 @@ jobs:
             --skip-build
             --verbose
           )
-          if [[ -n "${{ inputs.verify_runner }}" ]]; then
+          if [[ -n "${{ inputs.verify_runner }}" || "$WINDOWS_OIDC" == true ]]; then
             args+=(--keep-stage)
           fi
 
@@ -807,14 +864,18 @@ jobs:
             if has_all \
               "$AZURE_TENANT_ID" \
               "$AZURE_CLIENT_ID" \
-              "$AZURE_CLIENT_SECRET" \
               "$AZURE_TRUSTED_SIGNING_ENDPOINT" \
               "$AZURE_TRUSTED_SIGNING_ACCOUNT_NAME" \
               "$AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME" \
-              "$AZURE_TRUSTED_SIGNING_PUBLISHER_NAME"; then
+              "$AZURE_TRUSTED_SIGNING_PUBLISHER_NAME" &&
+              [[ -n "$AZURE_CLIENT_SECRET" || "$WINDOWS_OIDC" == true ]]; then
               echo "Windows signing enabled (Azure Trusted Signing)."
               args+=(--signed)
             else
+              if [[ "$WINDOWS_OIDC" == true ]]; then
+                echo "::error::Incomplete Windows OIDC signing configuration."
+                exit 1
+              fi
               echo "Windows signing disabled (missing one or more Azure Trusted Signing secrets)."
             fi
           else
@@ -822,6 +883,12 @@ jobs:
           fi
 
           vp run dist:desktop:artifact "${args[@]}"
+
+      # fork: windows signing via OIDC
+      - name: Verify Windows publisher and timestamps
+        if: inputs.signing_environment != '' && steps.azure_login.outcome == 'success'
+        shell: pwsh
+        run: ./.github/scripts/verify-windows-signing.ps1
 
       # The CLI was submitted without waiting so Apple reviews it while the
       # desktop builds. Notarization does not change the archive bytes, but

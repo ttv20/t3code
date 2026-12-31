@@ -61,7 +61,15 @@ Configure `t3` on npm with GitHub Actions Trusted Publishing for `.github/workfl
 
 ### Azure Trusted Signing (Windows)
 
-Set secrets `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TRUSTED_SIGNING_ENDPOINT`, `AZURE_TRUSTED_SIGNING_ACCOUNT_NAME`, `AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME`, and `AZURE_TRUSTED_SIGNING_PUBLISHER_NAME` with an Entra service principal granted Trusted Signing permissions.
+For upstream releases, set secrets `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TRUSTED_SIGNING_ENDPOINT`, `AZURE_TRUSTED_SIGNING_ACCOUNT_NAME`, `AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME`, and `AZURE_TRUSTED_SIGNING_PUBLISHER_NAME` with an Entra service principal granted Trusted Signing permissions.
+
+<!-- fork: windows signing via OIDC -->
+
+**ttv20/t3code** uses Azure Artifact Signing with GitHub OIDC only. Never create a client secret or commit credentials. Only the Windows job in `fork-build.yml` on a push or manual run of `patched` signs that exact commit. Pull requests (including `pull_request_target`), other refs and other repositories must never sign. Only that caller grants `id-token: write` to the desktop workflow.
+
+Keep the `windows-signing` environment restricted to the single branch `patched`. **Never change that restriction or add branches without Elkana's approval, even for tests.** The Azure subject is `repo:ttv20/t3code:environment:windows-signing`. Set the tenant, client and subscription IDs and the four signing settings above as environment variables in GitHub, using `https://neu.codesigning.azure.net`, `smartnpv-signing`, `smartnpv-public` and the exact publisher `SMART N.P.V LTD`. Both signers timestamp through `http://timestamp.acs.microsoft.com`.
+
+The first signed install pins that publisher for future updates via `app-update.yml`. Plan a migration before any publisher change. Reject missing, invalid, untimestamped or mismatched signatures. Stop and notify Elkana on any suspicious result. Check the verified file count and Azure usage against the 5,000 monthly allowance, including retries and intermediate signatures. After publication, the Windows verification job downloads the installer and runs `signtool verify /pa /v`.
 
 ## Ongoing stable release checklist
 
